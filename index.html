@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Fliperama">
 <title>Fliperama</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#b5441f"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
@@ -102,6 +102,13 @@ body.final:before{content:'';position:fixed;inset:0;pointer-events:none;backgrou
 #mid p{margin:0;font-size:14px}
 @media(max-width:560px){.two{grid-template-columns:1fr}#qr{width:200px;margin:auto}}
 @media(max-height:560px){.panel{padding:14px 22px}.panel h1{font-size:28px;margin-bottom:8px}#gm{margin-bottom:10px}#gm svg{width:40px;height:40px}#pl li{padding:4px 12px;margin-bottom:4px}.two{grid-template-columns:200px minmax(0,1fr)}}
+/* áreas do entalhe da tela, início do aplicativo e dica do iPhone */
+#tool,#loja{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+body.solo #hud{left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
+#app,#dica{position:fixed;inset:0;z-index:9;background:#3a1a12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center;overflow:auto;touch-action:pan-y}
+#app h1,#dica h2{margin:0;color:var(--y);font-size:clamp(26px,7vmin,40px);line-height:1.1}#app p,#dica p{margin:0;max-width:34ch}#dica ol{margin:0;text-align:left;max-width:340px}#dica li{padding:4px 0}
+#app input{width:200px;font:800 32px/1 Rubik,system-ui,sans-serif;letter-spacing:.2em;text-align:center;text-transform:uppercase;border:0;border-radius:12px;padding:12px 6px;background:#fff;color:var(--b);user-select:text;-webkit-user-select:text}#app button,#dica button{width:min(280px,100%)}
+#cod{font-size:18px}#cod b{font-size:28px;letter-spacing:.14em;color:var(--y)}body.solo #cod{display:none}
 /* só no celular: o controle fica por cima do jogo */
 #sj,#sb,#gira{display:none}
 body.solo #ctl{background:none!important;display:none;pointer-events:none}body.solo.jogando #ctl{display:block}
@@ -134,7 +141,7 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
   <canvas id="cv"></canvas><div id="hud"></div><canvas id="map" width="340" height="340" hidden></canvas><div id="big"></div>
   <div id="lobby" class="panel"><h1>Fliperama</h1><div id="gm"></div><div class="two">
     <div id="qr"></div>
-    <div><p id="net">Conectando…</p><ul id="pl"></ul>
+    <div><p id="net">Conectando…</p><p id="cod" hidden></p><ul id="pl"></ul>
       <div class="row"><button id="start">Começar</button><button id="nj" style="background:#ff4fa3;color:#fff">Noite de jogos</button><button id="so" class="alt" hidden>Jogar só neste celular</button><button id="kb" class="alt">Entrar com teclado</button><button id="dif" class="alt">Rivais: normal</button><button id="opt" class="alt" hidden></button></div>
       <p id="keys"></p><p id="off" hidden></p></div></div></div>
   <div id="end" class="panel" hidden><p id="wr" hidden></p><h1 id="win"></h1><ol id="rk"></ol><div class="row"><button id="again">Jogar de novo</button><button id="back" class="alt">Voltar ao menu</button></div></div>
@@ -152,7 +159,7 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
     <p id="nt">Conectando…</p>
     <input id="nm" maxlength="12" placeholder="Seu nome" aria-label="Seu nome" autocomplete="off">
     <button id="go">Ligar sensor</button><button id="b4" hidden>Especial</button><button id="run" hidden>Começar</button>
-    <button id="fig" class="alt" hidden></button><button id="oth" class="alt" hidden>Trocar jogo</button><button id="cal" class="alt" hidden>Centralizar</button>
+    <button id="fig" class="alt" hidden></button><button id="oth" class="alt" hidden>Trocar jogo</button><button id="cal" class="alt" hidden>Centralizar</button><button id="tc" class="alt" hidden>Tela cheia no iPhone</button><button id="oc" class="alt" hidden>Outro código</button>
   </div>
   <button id="b1"></button><button id="b2"></button>
   <div id="tool" hidden>
@@ -169,6 +176,8 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
       <span data-k="9" style="left:32.5%;top:0;color:#63d68b">△</span><span data-k="8" style="right:0;top:32.5%;color:#ff7a7a">○</span><span data-k="0" style="left:32.5%;bottom:0;color:#8fb8ff">✕</span><span data-k="1" style="left:0;top:32.5%;color:#ff9fd2">□</span></div></div>
   </div>
 </div>
+<div id="app" hidden><h1>Fliperama</h1><p>Usar como controle: digite o código que aparece na TV ou no PC.</p><input id="ac" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Código da TV"><button id="ab">Conectar</button><button id="as" class="alt">Jogar só neste celular</button></div>
+<div id="dica" hidden><h2>Tela cheia no iPhone</h2><p>O iPhone só tira a barra do navegador quando o jogo abre por um ícone. É uma vez só:</p><ol><li><b>1.</b> No Safari, toque em Compartilhar.</li><li><b>2.</b> Toque em Adicionar à Tela de Início.</li><li><b>3.</b> Abra o Fliperama pelo ícone novo.</li><li><b>4.</b> Digite o código <b id="dc"></b></li></ol><button id="dk">Jogar assim mesmo</button></div>
 <div id="sb"><button id="sm">Menu</button><button id="si">Inclinar: não</button></div><div id="gira">Vire o celular de lado</div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>const GAMES={};</script><script src="gfx.js"></script><script src="som.js"></script><script src="gente.js"></script><script src="kart.js"></script><script src="luta.js"></script><script src="ps1.js"></script><script src="sinuca.js"></script><script src="tenis.js"></script><script src="boliche.js"></script><script src="tiro.js"></script><script src="zumbi.js"></script><script src="assalto.js"></script><script src="cozinha.js"></script><script src="podio.js"></script><script src="mini.js"></script>
@@ -201,10 +210,11 @@ const CAT=[
   {id:'cozinha',name:'Cozinha',sub:'Cozinhem juntos, contra o tempo',btn:[],tool:'coz',tilt:'Sacuda para cortar',keys:{' ':0},opt:['Cozinha',['Restaurante','Navio','Espaço']],help:'Sem celular: W A S D anda, espaço pega e solta, segure E para cortar, lavar e apagar fogo, Q corre, G joga.',pic:'<path fill="#fff" d="M12 24q-8-2-7-9 2-7 9-6 3-6 10-6t10 6q7-1 9 6 1 7-7 9v12H12z"/><path fill="#e8604c" d="M12 32h24v5H12z"/><path stroke="#b8c6d8" stroke-width="2" d="M19 22v8M24 21v9M29 22v8"/>'},
   {id:'assalto',name:'Assalto',sub:'Roubo e fuga, em equipe',btn:[],tool:'gun',tilt:'Aponte como uma arma',keys:{},opt:['Parceiro robô',['sim','não']],help:'Sem celular: W A S D anda, mouse mira, clique atira, R recarrega, Q troca, G granada. Dirigindo: A e D viram, espaço dá turbo.',pic:'<path fill="#c98a4b" d="M17 14h14q11 12 11 21 0 9-18 9T6 35q0-9 11-21z"/><path fill="#8a5a2e" d="M15 5q9 5 18 0l-3 9H18z"/><path stroke="#ffe27a" stroke-width="3.500" fill="none" d="M30 25q-6-4-10 0t4 5 5 5-11 1M24 20v20"/>'},
   {id:'tiro',name:'Tiro',sub:'Um contra o outro',btn:[],tool:'gun',tilt:'Aponte como uma arma',keys:{},help:'Sem celular: clique na tela, W A S D anda, o mouse mira e o clique atira.',pic:'<circle cx="24" cy="24" r="16" fill="none" stroke="#fff" stroke-width="3"/><path stroke="#e23b2e" stroke-width="3" d="M24 3v13M24 32v13M3 24h13M32 24h13"/><circle cx="24" cy="24" r="3" fill="#ffc531"/>'}];
-const isCtl=location.hash.startsWith('#c=');
+const isCtl=/^#c=./.test(location.hash);
 addEventListener('hashchange',()=>location.reload());
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 // modo "só neste celular": a tela e o controle rodam juntos e conversam direto, sem internet
+const APP=location.hash==='#app',PWA=navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches&&!document.fullscreenElement;
 const SOLO=location.hash==='#solo',LINK={},copia=o=>JSON.parse(JSON.stringify(o));
 if(SOLO)document.body.classList.add('solo');
 const keep=p=>p.on('disconnected',()=>setTimeout(()=>{if(!p.destroyed&&p.disconnected)p.reconnect()},2000));
@@ -218,7 +228,15 @@ const REGRAS=[
   {id:'ponta',nome:'Ponta-cabeça',txt:'A tela virou de cabeça para baixo.',j:['luta','sinuca']},
   {id:'vidro',nome:'Todo mundo de vidro',txt:'Cada golpe vale o dobro.',j:['luta','tiro']}];
 CAT.sort((a,b)=>{const o=['kart','luta','cozinha','zumbi','assalto','tiro','sinuca'],n=g=>(o.indexOf(g.id)+10)%10;return n(a)-n(b)});
-if(isCtl)controller();else{screenSide();if(SOLO)controller()}
+// tela cheia: entra no primeiro toque e volta sozinha no toque seguinte se o celular sair dela
+const EL=document.documentElement,pedeCheia=EL.requestFullscreen||EL.webkitRequestFullscreen,emCheia=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const vira=m=>{try{screen.orientation?.lock?.(m)?.catch?.(()=>{})}catch{}};
+const cheia=async m=>{try{if(!PWA&&!emCheia()&&pedeCheia)await pedeCheia.call(EL,{navigationUI:'hide'})}catch{}if(emCheia()||PWA)vira(m())};
+if(APP){ // aberto pelo ícone da tela inicial
+  $('app').hidden=false;const i=$('ac');try{i.value=(localStorage.cod||'').toUpperCase()}catch{}
+  const vai=()=>{const c=i.value.toLowerCase().replace(/[^a-z]/g,'');if(c.length===4)location.hash='c='+c;else i.focus()};
+  $('ab').onclick=vai;i.onkeydown=e=>{if(e.key==='Enter')vai()};$('as').onclick=()=>{location.hash='solo'};
+}else if(isCtl)controller();else{screenSide();if(SOLO)controller()}
 
 /* ================= CELULAR ================= */
 function controller(){
@@ -230,6 +248,16 @@ function controller(){
   const push=x=>{if(conn?.open)try{conn.send({q:++q,p:{...me,...x}})}catch{}};
   $('nm').oninput=e=>{me.nm=e.target.value.trim();try{localStorage.nm=me.nm}catch{}push()};
   const skin=g=>{G=g;item=undefined;for(let i=0;i<4;i++){$('b'+i).textContent=g.btn[i]||'';$('b'+i).hidden=!g.btn[i]}$('b0').className=g.btn[3]?'':'all'};skin(CAT[0]);
+  const modo=()=>G&&(G.tool)?'portrait':'landscape';
+  if(!SOLO){
+    addEventListener('pointerup',e=>{if(e.target.closest?.('input,#dica'))return;if(!emCheia()&&!PWA)cheia(modo)},true);
+    try{localStorage.cod=code}catch{}
+    if(PWA){$('oc').hidden=false;$('oc').onclick=()=>{location.hash='app'}}
+    if(/iPhone|iPod/.test(navigator.userAgent)&&!PWA){
+      $('dc').textContent=code.toUpperCase();$('tc').hidden=false;$('tc').onclick=()=>{$('dica').hidden=false};
+      $('dk').onclick=()=>{$('dica').hidden=true;try{localStorage.dica=1}catch{}};let viu;try{viu=localStorage.dica}catch{}if(!viu)$('dica').hidden=false}
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen)navigator.wakeLock?.request('screen').catch(()=>{})});
+  }
   if(SOLO){noSensor=true;conn={open:true,send:m=>LINK.pc?.(copia(m))};LINK.cel=m=>{if(m.p)recv(m.p)};setInterval(()=>push(),300)}
   else{
   if(!window.Peer)return say('Sem internet. Recarregue a página.');
@@ -243,13 +271,14 @@ function controller(){
     c.on('data',m=>{if(c!==conn||!m||!(m.q>got)||!m.p)return;got=m.q;lastAt=Date.now();recv(m.p)});
   };
   peer.on('open',dial);setInterval(dial,1000);
-  peer.on('error',e=>say(e.type==='peer-unavailable'?'PC não encontrado. Leia o QR code de novo.':'Erro de conexão: '+e.type));
+  peer.on('error',e=>say(e.type==='peer-unavailable'?'PC não encontrado. Confira o código na TV ou leia o QR code de novo.':'Erro de conexão: '+e.type));
   setInterval(()=>{if(conn&&Date.now()-lastAt>4000){const c=conn;lost();c.close()}else push()},400);
   }
   function recv(p){
     if(p.full)return say('Já tem 4 jogadores nesta tela.');
     push({pong:p.ping});
-    const g=[...CAT,MINI].find(g=>g.id===p.gm)||CAT[0];if(g!==G){skin(g);if(document.fullscreenElement)screen.orientation?.lock?.(g.tool?'portrait':'landscape')?.catch?.(()=>{})}
+    const g=[...CAT,MINI].find(g=>g.id===p.gm)||CAT[0];if(g!==G){skin(g);if(!SOLO&&(emCheia()||PWA))vira(modo())}
+    if(!SOLO){const l=p.st==='race'||p.st==='count';$('oc').hidden=l||!PWA;$('tc').hidden=l||PWA||!/iPhone|iPod/.test(navigator.userAgent)}
     if(COL.includes(p.c))$('ctl').style.background=p.c==='#ffc531'?'#b5441f':p.c;
     if(bz!==null&&p.bz!==bz)navigator.vibrate?.([80,30,60]);bz=p.bz;
     const x=p.x||{},ant=live;live=p.st==='race'||p.st==='count';if(SOLO)document.body.classList.toggle('jogando',!!p.x&&live);if(live&&!ant)zero=raw;
@@ -341,7 +370,7 @@ function controller(){
     try{if(window.DeviceMotionEvent?.requestPermission)await DeviceMotionEvent.requestPermission();if(window.DeviceOrientationEvent?.requestPermission)await DeviceOrientationEvent.requestPermission()}catch{}
     addEventListener('deviceorientation',onOri);
     addEventListener('devicemotion',onMotion);setTimeout(()=>{if(!seen){noSensor=true;$('go').hidden=true}},1800);
-    try{await document.documentElement.requestFullscreen?.();if(!G.tool)await screen.orientation?.lock?.('landscape')}catch{}
+    await cheia(modo);
     try{await navigator.wakeLock?.request('screen')}catch{}
     zero=null;
   };
@@ -364,7 +393,7 @@ function controller(){
   P.onpointerdown=e=>{if(e.target.closest('#tl'))return;e.preventDefault();try{e.target.releasePointerCapture(e.pointerId)}catch{}
     touches.set(e.pointerId,{x:e.clientX,y:e.clientY,dp:!!e.target.closest('#dp')});paint()};
   addEventListener('pointermove',e=>{const t=touches.get(e.pointerId);if(t){t.x=e.clientX;t.y=e.clientY;paint()}});
-  const up=e=>{if(!full&&!$('pad').hidden){full=true;document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});navigator.wakeLock?.request('screen').catch(()=>{})}
+  const up=e=>{if(!full&&!$('pad').hidden){full=true;navigator.wakeLock?.request('screen').catch(()=>{})}
     if(touches.delete(e.pointerId))paint()};
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
   $('tl').onclick=()=>{tilt=!tilt;$('tl').textContent='Inclinar: '+(tilt?'ligado':'desligado');$('tl').className=tilt?'on':'';if(tilt){if(!seen)$('go').click();zero=raw}paint()};$('run').onclick=()=>{zero=raw;me.g++;push()};$('oth').onclick=()=>{me.u++;push()};$('fig').onclick=()=>{me.f++;push()};
@@ -497,14 +526,14 @@ async function screenSide(){
       if(p.conn.open)try{p.conn.send({q:++p.q,p:{ping:Math.round(performance.now()),gm:cur===made.mini?'mini':cat.id,st:U.state,c:COL[p.c],f:p.f,bz:p.bz,nt:recado(),x:idle()?null:cur.info(p)}})}catch{}
     }
   },100);
-  const newCode=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');
-  function host(code){
+  const newCode=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'abcdefghjkmnpqrstuvwxyz'[v%23]).join('');
+  function host(code,tent=0){ // o código fica guardado neste PC, para o celular lembrar dele
     if(!window.Peer){$('net').textContent='Conexão com celular indisponível.';return}
-    try{sessionStorage.kart=code}catch{}
+    try{sessionStorage.kart=code;if(!localStorage.kart)localStorage.kart=code}catch{}$('cod').hidden=false;$('cod').innerHTML='Código: <b>'+code.toUpperCase()+'</b>';
     const q=qrcode(0,'M');q.addData(location.href.split('#')[0]+'#c='+code);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});
     const peer=new Peer(PRE+code,OPT);keep(peer);
-    peer.on('open',()=>$('net').textContent='Leia o QR code com a câmera. Até 4 celulares.');peer.on('connection',attach);
-    peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();host(newCode())}else $('net').textContent='Erro de conexão: '+e.type});
+    peer.on('open',()=>$('net').textContent='Leia o QR code com a câmera ou, no aplicativo do celular, digite o código. Até 4 celulares.');peer.on('connection',attach);
+    peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();tent<2?setTimeout(()=>host(code,tent+1),2000):host(newCode())}else $('net').textContent='Erro de conexão: '+e.type});
   }
 
   /* ---- teclado, botões e som ---- */
@@ -537,14 +566,14 @@ async function screenSide(){
   if(SOLO){
     $('so').hidden=false;$('so').textContent='Voltar ao modo TV/PC';
     const off=$('off');off.hidden=false;off.textContent='Guardando o jogo para usar sem internet…';
-    if('serviceWorker'in navigator)navigator.serviceWorker.ready.then(()=>off.textContent='Pronto: já funciona sem internet.');else off.textContent='Este navegador não deixa jogar sem internet.';$('so').onclick=()=>{location.href=location.href.split('#')[0]};
+    if('serviceWorker'in navigator)navigator.serviceWorker.ready.then(()=>off.textContent='Pronto: já funciona sem internet.');else off.textContent='Este navegador não deixa jogar sem internet.';$('so').onclick=()=>{if(PWA)location.hash='app';else location.href=location.href.split('#')[0]};if(PWA)$('so').textContent='Usar como controle';
     CAT.forEach((g,i)=>{if(g.id==='tiro'||g.id==='ps1')$('gm').children[i].hidden=true});
     const c={metadata:{pid:'solo'},open:true,on(e,f){this['_'+e]=f},send:m=>LINK.cel?.(copia(m)),close(){}};
     attach(c);c._open();LINK.pc=m=>c._data(m);LINK.menu=menu;
-    const cheia=()=>document.documentElement.requestFullscreen?.().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
-    for(const i of['start','again'])$(i).addEventListener('click',()=>{cheia();navigator.wakeLock?.request('screen').catch(()=>{})});
+    addEventListener('pointerup',()=>{if(U.state!=='lobby')cheia(()=>'landscape')},true);
+    for(const i of['start','again'])$(i).addEventListener('click',()=>{cheia(()=>'landscape');navigator.wakeLock?.request('screen').catch(()=>{})});
   }else{
-    let old='';try{old=sessionStorage.kart||''}catch{}host(old||newCode());
+    let old='';try{old=sessionStorage.kart||localStorage.kart||''}catch{}host(/^[a-z]{4}$/.test(old)?old:newCode());
     if(matchMedia('(pointer:coarse)').matches){$('so').hidden=false;$('so').onclick=()=>{location.hash='solo'}}
   }
   requestAnimationFrame(frame);
