@@ -11,11 +11,13 @@ const GFX=T=>{
       for(let i=0;i<a.length;i+=3){p.push(a[i],a[i+1],a[i+2]);n.push(b[i],b[i+1],b[i+2]);c.push(k.r,k.g,k.b)}}
     const g=new T.BufferGeometry();for(const[s,v]of[['position',p],['color',c],['normal',n]])g.setAttribute(s,new T.Float32BufferAttribute(v,3));return g};
   // caixa arredondada
-  const rb=(w,h,d,r=.12,s=3)=>{r=Math.min(r,w/2,h/2,d/2);const g=new T.BoxGeometry(2,2,2,s,s,s),p=g.attributes.position,n=g.attributes.normal,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const X=Math.sign(v.x)*(w/2-r),Y=Math.sign(v.y)*(h/2-r),Z=Math.sign(v.z)*(d/2-r);v.normalize();n.setXYZ(i,v.x,v.y,v.z);p.setXYZ(i,X+v.x*r,Y+v.y*r,Z+v.z*r)}return g};
-  const ball=(r,a=16,b=12)=>new T.SphereGeometry(r,a,b),cyl=(a,b,h,s=16)=>new T.CylinderGeometry(a,b,h,s);
-  const egg=(x,y,z,a=16,b=12)=>{const g=new T.SphereGeometry(1,a,b);g.scale(x,y,z);return g}; // bola esticada
+  // modo leve: peças pequenas usam menos triângulos (para bonecos repetidos e celular)
+  const leve={on:false},seg=(r,a,b)=>{if(!leve.on)return[a,b];const k=r<.06?[5,4]:r<.12?[6,5]:r<.24?[8,6]:r<.42?[10,7]:[12,9];return[Math.min(a,k[0]),Math.min(b,k[1])]};
+  const rb=(w,h,d,r=.12,s=3)=>{if(leve.on){const m=[w,h,d].sort((a,b)=>b-a);s=m[1]<.3||m[2]<.1?1:2}r=Math.min(r,w/2,h/2,d/2);const g=new T.BoxGeometry(2,2,2,s,s,s),p=g.attributes.position,n=g.attributes.normal,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const X=Math.sign(v.x)*(w/2-r),Y=Math.sign(v.y)*(h/2-r),Z=Math.sign(v.z)*(d/2-r);v.normalize();n.setXYZ(i,v.x,v.y,v.z);p.setXYZ(i,X+v.x*r,Y+v.y*r,Z+v.z*r)}return g};
+  const ball=(r,a=16,b=12)=>new T.SphereGeometry(r,...seg(r,a,b)),cyl=(a,b,h,s=16)=>new T.CylinderGeometry(a,b,h,leve.on?Math.min(s,seg(Math.max(a,b)*.8,16,9)[0]+2):s);
+  const egg=(x,y,z,a=16,b=12)=>{const g=new T.SphereGeometry(1,...seg(Math.max(x,y,z)*.85,a,b));g.scale(x,y,z);return g}; // bola esticada
   // membro: tubo com pontas redondas, do ponto 0 para baixo
-  const limb=(a,b,h,s=12)=>{const P=[];for(let i=0;i<=4;i++){const t=i/4*Math.PI/2;P.push(new T.Vector2(b*Math.sin(t),-h-b*Math.cos(t)))}for(let i=0;i<=4;i++){const t=i/4*Math.PI/2;P.push(new T.Vector2(a*Math.cos(t),a*Math.sin(t)))}const g=new T.LatheGeometry(P,s);return g};
+  const limb=(a,b,h,s=12)=>{const P=[],n=leve.on?2:4;if(leve.on)s=Math.min(s,seg(Math.max(a,b),12,9)[0]);for(let i=0;i<=n;i++){const t=i/n*Math.PI/2;P.push(new T.Vector2(b*Math.sin(t),-h-b*Math.cos(t)))}for(let i=0;i<=n;i++){const t=i/n*Math.PI/2;P.push(new T.Vector2(a*Math.cos(t),a*Math.sin(t)))}const g=new T.LatheGeometry(P,s);return g};
   // céu em degradê com sol ou lua, nuvens e estrelas
   function sky(S,o){o={a:0x3d93e0,b:0xcdeefc,sol:0xfff3c4,dir:[60,70,-60],nuvem:1,estrela:0,luz:.6,amb:.6,chao:0x8a7a6a,...o};
     const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d'),h=v=>'#'+v.toString(16).padStart(6,'0'),g=x.createLinearGradient(0,0,0,540);g.addColorStop(0,h(o.a));g.addColorStop(1,h(o.b));x.fillStyle=g;x.fillRect(0,0,2048,1024);let sd=o.seed||5;const r=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -35,5 +37,5 @@ const GFX=T=>{
     const m=new T.Points(g,new T.ShaderMaterial({uniforms:{vh},transparent:true,depthWrite:false,vertexShader:'attribute vec4 k;attribute float z;uniform float vh;varying vec4 c;void main(){c=k;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=min(z*projectionMatrix[1][1]*vh*.5/max(.3,-p.z),vh*.4);}',fragmentShader:'varying vec4 c;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(c.rgb*(r>.36?.82:1.),c.a);}'}));m.frustumCulled=false;m.renderOrder=5;S.add(m);const col=new T.Color(),r=q=>(Math.random()*2-1)*q;
     return{emit(x,y,z,o){col.set(o.cor??0xffffff);const v=o.v||[0,0,0],e=o.esp??2,q=o.raio||0;for(let i=0;i<(o.n||1);i++){if(a.length>=max)a.shift();const l=(o.vida||.5)*(.6+Math.random()*.6);a.push({x:x+r(q),y:y+r(q),z:z+r(q),vx:v[0]+r(e),vy:v[1]+r(e),vz:v[2]+r(e),t:l,l,s:(o.tam||.5)*(.6+Math.random()*.7),g:o.grav||0,c:o.cresce||0,r:col.r,q:col.g,b:col.b,al:o.alfa??1})}},
       step(dt){a=a.filter(p=>(p.t-=dt)>0);a.forEach((p,i)=>{p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.g>0&&p.y<.05){p.y=.05;p.vy*=-.35}p.s+=p.c*dt;P.set([p.x,p.y,p.z],i*3);K.set([p.r,p.q,p.b,p.al*Math.min(1,p.t/p.l*2.5)],i*4);Z[i]=p.s*Math.min(1,p.t/p.l*2.5)});g.setDrawRange(0,a.length);for(const n of['position','k','z'])g.attributes[n].needsUpdate=true},clear(){a=[];g.setDrawRange(0,0)}}}
-  return{VM,out,OUT,FINA,glow,mg,rb,ball,cyl,egg,limb,sky,tex,spots,parts,vh};
+  return{leve,VM,out,OUT,FINA,glow,mg,rb,ball,cyl,egg,limb,sky,tex,spots,parts,vh};
 };

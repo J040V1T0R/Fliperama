@@ -1,6 +1,6 @@
 // Tiro: arena em primeira pessoa, cada um com sua visão, todos contra todos
 GAMES.tiro=U=>{
-  const{$,T,R,VM,flat,mg,box,rb,ball,cyl,egg,limb,glow,out,boneco,arma,tex,spots,parts,FINA,clamp,rand,pick,sfx,COL,nameOf}=U,S=new T.Scene(),FX=U.parts(S,300),A=40,GOAL=8,TIME=180,EYE=4.2;
+  const{$,T,R,VM,flat,mg,box,rb,ball,cyl,egg,limb,glow,out,boneco,arma,maos,tex,spots,parts,FINA,clamp,rand,pick,sfx,COL,nameOf}=U,S=new T.Scene(),FX=U.parts(S,300),A=40,GOAL=8,TIME=180,EYE=4.2;
   U.sky(S,{dir:[-40,50,-50],nuvem:1.3});S.fog=new T.Fog(0xcdeefc,70,190);const H=Math.PI/2;
   // blocos: x, z, largura, altura, fundo
   const B=[[0,0,10,7,10],[-22,-20,12,6,3],[22,20,12,6,3],[-20,18,3,6,14],[20,-18,3,6,14],[0,-27,14,3,3],[0,27,14,3,3],[-30,0,6,8,6],[30,0,6,8,6],[-11,12,4,3,4],[11,-12,4,3,4]];
@@ -14,7 +14,7 @@ GAMES.tiro=U=>{
   const AW={pistola:{n:'Pistola',d:25,r:.3,m:8,e:0},escopeta:{n:'Escopeta',d:13,b:7,r:.8,m:5,e:.06},smg:{n:'Submetralhadora',d:11,r:.09,m:30,e:.03,auto:1},fuzil:{n:'Fuzil',d:34,r:.45,m:8,e:0}},PKS=[[-12,-8],[12,8],[-33,26],[33,-26],[0,-34],[0,34],[26,33],[-26,-33]].map(([x,z],i)=>({x,z,t:['escopeta','smg','fuzil','kit'][i%4],v:0,m:null}));
   const kitG=mg([[rb(1.7,1.3,1,.25),0xffffff],[rb(.3,.9,.1,.04),0xe8352c,0,0,.5],[rb(.9,.3,.1,.04),0xe8352c,0,0,.5]]);PKS.forEach(p=>{p.m=out(new T.Mesh(p.t==='kit'?kitG:arma(p.t),VM));if(p.t!=='kit')p.m.scale.setScalar(2);S.add(p.m);S.add(new T.Mesh(mg([[cyl(1.4,1.6,.3,20),0x7a8aa8,p.x,.15,p.z],[cyl(1.1,1.1,.34,20),glow(0x7fe0ff),p.x,.16,p.z]]),VM))});
   const tracers=[],tg=mg([[box(.08,.08,1),glow(0xffe890),0,0,.5]]);
-  const views=[0,1,2,3].map(()=>{const c=new T.PerspectiveCamera(70,1,.1,300),gun=new T.Group();gun.m=out(new T.Mesh(arma('pistola'),VM),FINA);gun.add(gun.m,out(new T.Mesh(mg([[egg(.17,.19,.2),0x2b2f3a,0,-.16,.12],[limb(.17,.2,.9),0x5a6a88,.03,-.2,.25,-1.9,0,.1]]),VM),FINA));c.rotation.order='YXZ';gun.position.set(.52,-.5,-1.05);gun.scale.setScalar(.72);c.add(gun);S.add(c);return{c,gun}});
+  const views=[0,1,2,3].map(()=>{const c=new T.PerspectiveCamera(70,1,.1,300),gun=new T.Group();gun.m=out(new T.Mesh(arma('pistola'),VM),FINA);gun.add(gun.m,gun.mao=out(new T.Mesh(maos('pistola'),VM),FINA));c.rotation.order='YXZ';gun.position.set(.52,-.5,-1.05);gun.scale.setScalar(.72);c.add(gun);S.add(c);return{c,gun}});
   const SPAWN=[[-33,-33],[33,33],[-33,33],[33,-33],[0,-35],[0,35]];
   let pl=[],humans=[],els=[],clock=TIME;
   const isBot=k=>!k.p||!U.live(k.p),inBox=(x,z,m)=>B.some(([bx,bz,w,,d])=>Math.abs(x-bx)<w/2+m&&Math.abs(z-bz)<d/2+m);
@@ -86,7 +86,7 @@ GAMES.tiro=U=>{
       if(U.state!=='race'){const a=U.full(),v=views[0];v.gun.visible=false;const t=performance.now()/9000;v.c.aspect=a;v.c.fov=55;v.c.position.set(Math.cos(t)*62,38,Math.sin(t)*62);v.c.lookAt(0,0,0);v.c.updateProjectionMatrix();R.render(S,v.c);return}
       const rs=rects(humans.length),W=innerWidth,H=innerHeight;if(humans.length===3){R.setViewport(0,0,W,H);R.setScissor(W/2,0,W/2,H/2);R.setClearColor(0x15171f);R.clear()}
       humans.forEach((k,i)=>{const[x,y,w,h]=rs[i],v=views[i],r=[x*W,(1-y-h)*H,w*W,h*H];R.setViewport(...r);R.setScissor(...r);v.c.aspect=r[2]/r[3];v.c.fov=v.c.aspect>1.2?70:Math.min(90,2*Math.atan(.8/v.c.aspect)*57.3);v.c.updateProjectionMatrix();
-        v.c.position.set(k.x,k.dead>0?1.5:EYE,k.z);v.c.rotation.set(k.pitch+k.kick*.04,k.yaw,k.dead>0?.5:0);v.gun.visible=!k.dead;if(v.a!==k.w){v.a=k.w;v.gun.m.geometry=v.gun.m.out.geometry=arma(k.w)}v.gun.position.z=-1.05+k.kick*.18;v.gun.rotation.x=k.kick*.3-(k.reload>0?1:0);
+        v.c.position.set(k.x,k.dead>0?1.5:EYE,k.z);v.c.rotation.set(k.pitch+k.kick*.04,k.yaw,k.dead>0?.5:0);v.gun.visible=!k.dead;if(v.a!==k.w){v.a=k.w;v.gun.m.geometry=v.gun.m.out.geometry=arma(k.w);v.gun.mao.geometry=v.gun.mao.out.geometry=maos(k.w,0x5a6a88)}v.gun.position.z=-1.05+k.kick*.18;v.gun.rotation.x=k.kick*.3-(k.reload>0?1:0);
         k.m.visible=false;const others=views.map(q=>q.gun);others.forEach(g=>{if(g!==v.gun)g.visible=false});R.render(S,v.c);k.m.visible=k.dead<=0||k.dead>1.4});
       for(const k of humans){const[a,b,c,d]=k.el,set=(e,v)=>{if(e._v!==v){e._v=v;e.textContent=v}};set(a,String(Math.max(0,k.hp)));set(b,`${k.kills}/${GOAL} acertos`);set(c,AW[k.w].n+': '+(k.reload>0?'recarregando':k.ammo)+` · ${Math.floor(clock/60)}:${String(Math.floor(clock%60)).padStart(2,'0')}`);
         set(d,k.dead>0?k.killer+' te acertou':k.p.id!=='kb'&&!k.p.conn?'Celular desconectado':k.mt>0?k.msg:'');k.box.firstChild.style.borderColor=k.hit>0?'#ff5a4a':'#fff';k.box.firstChild.style.transform=k.hit>0?'scale(1.4)':'';k.box.style.boxShadow=k.hurt>0?`inset 0 0 90px rgba(230,30,30,${k.hurt*2})`:''}

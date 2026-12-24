@@ -123,6 +123,7 @@ body.solo #t2{position:fixed;left:30vw;right:30vw;bottom:13vh;font-size:13px;tex
 body.solo #loja{pointer-events:auto}body.solo #li{grid-template-columns:repeat(3,1fr)}body.solo #li button{min-height:44px}
 body.solo.jogando #sb{display:flex;gap:8px;position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:4}
 #sb button{min-height:34px;font-size:12px;padding:0 10px;background:#3a1a12bb;color:#fff}#sb button.on{background:var(--y);color:var(--b)}
+body.solo:has(#loja:not([hidden])):has(#tool:not([hidden])) #sb{display:none!important}
 body.solo.jogando #snd,body.solo.ferr #sj,body.solo.ferr #si{display:none}
 body.solo #qr,body.solo #kb,body.solo #nj,body.solo #net{display:none}body.solo .two{grid-template-columns:1fr}
 body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important;top:20vh!important;right:auto!important;bottom:auto!important;width:24vh!important;height:24vh!important}
@@ -175,9 +176,9 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>Number.isFinite(+v)?+v:0;
 const PRE='kart-jv-',OPT=window.__peerOpts||{},COL=['#ffc531','#2f7fe0','#e23b2e','#3fae49','#9b5de0','#f07fb0'];
 const ITEMS={ // nome, o que faz, desenho
-  cafe:['Turbo','acelera','<path fill="#ffc531" d="M6 8l18 16L6 40zM24 8l18 16-18 16z"/>'],
+  cafe:['Nitro','acelera','<path fill="#5bd0ff" d="M24 1q7 7 0 12-7-5 0-12z"/><rect x="20" y="11" width="8" height="6" fill="#aab4c4"/><rect x="13" y="15" width="22" height="31" rx="9" fill="#2f8fe8"/><path fill="#fff" d="M13 25h22v11H13z"/><path fill="#e23b2e" d="m26 23-7 9h4l-2 7 8-10h-4z"/>'],
   rojao:['Míssil','persegue quem está na frente','<path fill="#fff" d="M24 3q9 10 8 28H16q-1-18 8-28z"/><path fill="#e23b2e" d="M16 24 8 38l8-4zM32 24l8 14-8-4z"/><path fill="#ffc531" d="M18 33h12l-6 13z"/>'],
-  queijo:['Óleo','deixa na pista e escorrega','<path fill="#14161c" stroke="#fff" stroke-width="2" d="M24 5q14 18 14 25a14 14 0 0 1-28 0q0-7 14-25z"/>'],
+  queijo:['Banana','deixa na pista e escorrega','<path fill="#ffd23a" stroke="#6b4a22" stroke-width="2" stroke-linejoin="round" d="M20 14 22 4l5 1-1 9q3 8 9 13 6 5 10 11-9 1-15-5l-2 11q-6-3-7-11-7 8-18 6 3-6 9-10 7-6 8-15z"/><path stroke="#c9931a" stroke-width="2" fill="none" d="M23 15q0 10-2 17"/>'],
   panela:['Escudo','protege','<path fill="#5bd0ff" stroke="#fff" stroke-width="3" d="M24 4 41 11q0 24-17 33Q7 35 7 11z"/>'],
   trio:['Trio','três mísseis','<path fill="#e23b2e" d="M12 14q5 8 4 22H8q-1-14 4-22zM36 14q5 8 4 22h-8q-1-14 4-22z"/><path fill="#fff" d="M24 5q6 10 5 26H19Q18 15 24 5z"/><path fill="#ffc531" d="M9 38h6l-3 7zM33 38h6l-3 7zM20 33h8l-4 10z"/>'],
   bomba:['Bomba','joga lá na frente','<circle cx="22" cy="29" r="15" fill="#2b2f3a" stroke="#fff" stroke-width="2"/><path stroke="#fff" stroke-width="3" fill="none" d="M31 17q3-8 9-7"/><circle cx="41" cy="9" r="5" fill="#ffc531"/>'],
@@ -187,7 +188,7 @@ const icon=k=>`<svg viewBox="0 0 48 48">${ITEMS[k][2]}</svg>`;
 // Para somar um jogo novo: crie o arquivo dele e uma linha aqui.
 // btn: botões do celular 0 (esq. cima), 1 (dir. cima), 2 (dir. baixo), 3 (esq. baixo), 4 (centro). shake: botão acionado pelo tranco.
 const CAT=[
-  {id:'kart',name:'Kart',opt:['Pista',['Vale','Deserto','Cidade','Batalha']],sub:'Corrida com itens',btn:['Freio','Item','Drift'],shake:1,tilt:'Incline para virar',keys:{ArrowDown:0,' ':1,Shift:2},help:'Teclado: setas dirigem, Shift faz drift, Espaço usa o item. No ar, Espaço faz manobra.',
+  {id:'kart',name:'Kart',opt:['Pista',['Vale','Deserto','Cidade','Batalha']],sub:'Corrida com itens',btn:['Freio','Item','Drift','Câmera'],shake:1,tilt:'Incline para virar',fig:['Normal','Veloz','Demolidor','Bruto'],fn:'Kart',keys:{ArrowDown:0,' ':1,Shift:2,c:3},help:'Teclado: setas dirigem, Shift faz drift, Espaço usa o item, C troca para a visão do volante. No ar, Espaço faz manobra. Clique no jogador para trocar o kart.',
    pic:'<path fill="#e23b2e" d="M6 26h36l-4-9H22l-4-6h-6l2 6H6z"/><circle cx="14" cy="32" r="7" fill="#222"/><circle cx="35" cy="32" r="7" fill="#222"/><circle cx="14" cy="32" r="2.500" fill="#fff"/><circle cx="35" cy="32" r="2.500" fill="#fff"/><circle cx="19" cy="10" r="5" fill="#ffc531"/>'},
   {id:'luta',name:'Luta',sub:'Todos contra todos',btn:['Pular','Soco','Chute','Defender','Especial'],shake:4,tilt:'Incline para andar',fig:['Max','Bia','Léo','Bruno','Kira','Titã'],opt:['Arena',['Praça','Telhado','Vulcão','Chefão']],keys:{ArrowUp:0,z:1,x:2,ArrowDown:3,' ':4},help:'Teclado: setas andam e pulam, seta para baixo defende, Z soco, X chute, Espaço especial. Defender + soco agarra. Clique no jogador para trocar o lutador.',
    pic:'<path fill="#e23b2e" d="M10 14q0-9 10-9h10q10 0 10 10v8q0 8-8 9H16q-6 0-6-6z"/><path fill="#b52a20" d="M10 18q-6 0-6 5t7 5h9v-6h-8z"/><path fill="#fff" d="M14 34h20v9H14z"/><path stroke="#2f7fe0" stroke-width="3" d="M14 38.500h20"/>'},
@@ -255,7 +256,7 @@ function controller(){
     if(g.id==='kart'&&x.it!==item){item=x.it;const I=Object.hasOwn(ITEMS,item||'')&&ITEMS[item];$('b1').innerHTML=I?icon(item)+I[0]+`<small>${I[1]}</small>`:item==='?'?'Sorteando…':'Item'}
     $('ps').hidden=!live||!x.t1;$('ps').textContent=x.t1||'';$('nm').hidden=live;$('b4').hidden=!live||!x.sp;
     const rd=seen||noSensor||g.id==='ps1';tool(g,p,x);$('run').hidden=$('oth').hidden=live||!rd;$('run').textContent=p.nt?p.nt[1]:p.st==='end'?'Jogar de novo':'Começar';if(p.nt)$('oth').hidden=true;
-    $('fig').hidden=live||!g.fig;if(g.fig)$('fig').textContent='Lutador: '+(g.fig[p.f]||'');$('wheel').style.display=(live||!rd)&&g.id!=='ps1'&&!g.tool?'':'none';
+    $('fig').hidden=live||!g.fig;if(g.fig)$('fig').textContent=(g.fn||'Lutador')+': '+g.fig[p.f%g.fig.length];$('wheel').style.display=(live||!rd)&&g.id!=='ps1'&&!g.tool?'':'none';
     const pad=g.id==='ps1'&&live;if(pad!==!$('pad').hidden){$('pad').hidden=!pad;if(!pad){touches.clear();paint()}}
     if(pad)$('who').textContent=x.n?`Jogador ${x.n}`+(x.on?'':'. Escolha o jogo no PC.'):'Só 2 jogam. Espere a vez.';
     say(p.nt&&!live&&rd?p.nt[0]:g.id==='ps1'&&!live?'PlayStation. Toque em Começar.':!rd?'Conectado. Ligue o sensor.':live?(x.t2||'Espere a próxima partida.'):noSensor?'Sem sensor. Arraste o dedo no centro.':g.name+'. '+g.tilt+'.');
@@ -405,7 +406,7 @@ async function screenSide(){
   const size=()=>{R.setSize(innerWidth,innerHeight,false);cur?.layout?.()};addEventListener('resize',size);
   const opt=()=>{$('opt').hidden=!cat.opt;if(cat.opt)$('opt').textContent=cat.opt[0]+': '+cat.opt[1][cat.on||=0]};
   $('opt').onclick=()=>{cat.on=(cat.on+1)%cat.opt[1].length;opt();cur.option?.(cat.on);$('opt').blur()};
-  function select(g){cur?.stop();$('hud').replaceChildren();cat=g;cur=made[g.id]||(made[g.id]=GAMES[g.id](U));$('keys').textContent=g.help;opt();if(SOLO)$('keys').textContent='Os botões aparecem por cima do jogo. Deite o celular.';[...$('gm').children].forEach((b,i)=>b.className=CAT[i]===g?'on':'');list();size()}
+  function select(g){cur?.stop();$('hud').replaceChildren();cat=g;cur=made[g.id]||(made[g.id]=GAMES[g.id](U));$('keys').textContent=g.help;opt();if(SOLO)$('keys').textContent='Os botões aparecem por cima do jogo. Deite o celular.'+(g.fig?' Toque no seu nome para trocar '+(g.fn?'o kart':'o lutador')+'.':'');[...$('gm').children].forEach((b,i)=>b.className=CAT[i]===g?'on':'');list();size()}
   $('gm').replaceChildren(...CAT.map(g=>{const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 48 48">${g.pic}</svg><span>${g.name}<small>${g.sub}</small></span>`;b.onclick=()=>{select(g);b.blur()};return b}));
   const menu=()=>{noite=null;limpaRegra();U.state='lobby';for(const i of['noite','sorte','camp','wr'])$(i).hidden=true;$('again').textContent='Jogar de novo';$('back').textContent='Voltar ao menu';if(cur&&cur!==made[cat.id])select(cat);$('end').hidden=true;$('lobby').hidden=false;list()};
   function begin(){
@@ -513,7 +514,7 @@ async function screenSide(){
   addEventListener('keyup',e=>{K[kn(e)]=0;keyIn()});addEventListener('blur',()=>{for(const k in K)K[k]=0;keyIn()});
   const ms=(type,e)=>{const p=kbP();if(p&&!idle()&&cur.mouse&&e.target===$('cv'))cur.mouse(p,type,e)};
   for(const t of['pointerdown','pointermove','pointerup'])addEventListener(t,e=>ms(t.slice(7),e));
-  addEventListener('keydown',e=>{const p=kbP(),k=kn(e);if(e.repeat||!p||idle()||!cur.acao)return;if(k==='q')cur.acao(p,'troca');if(k==='g')cur.acao(p,'granada');if(k==='r')cur.acao(p,'recarga');if(k==='Enter')cur.acao(p,'compra','ok');if(/^[1-9]$/.test(k))cur.acao(p,'compra',+k)});
+  addEventListener('keydown',e=>{const p=kbP(),k=kn(e);if(e.repeat||!p||idle()||!cur.acao)return;if(k==='q')cur.acao(p,'troca');if(k==='g')cur.acao(p,'granada');if(k==='r')cur.acao(p,'recarga');if(k==='Enter')cur.acao(p,'compra','ok');if(/^[0-9-]$/.test(k))cur.acao(p,'compra',k==='0'?10:k==='-'?11:+k)});
   $('kb').onclick=()=>{const p=kbP();if(p)players=players.filter(x=>x!==p);else if(players.length<4)addP('kb',null);list();$('kb').blur()};
   $('dif').onclick=()=>{U.level=(U.level+1)%3;$('dif').textContent='Rivais: '+['fáceis','normal','difíceis'][U.level]};
   $('start').onclick=$('again').onclick=()=>{audio();document.activeElement?.blur();avanca()};$('back').onclick=menu;

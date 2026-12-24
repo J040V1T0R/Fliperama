@@ -1,6 +1,6 @@
 // Assalto ao banco: 1) roubo a pé em primeira pessoa; 2) fuga, um dirige e os outros atiram
 GAMES.assalto=U=>{
-  const{$,T,R,VM,flat,mg,box,rb,ball,cyl,egg,limb,glow,out,FINA,boneco,partes,arma,sky,tex,spots,parts,clamp,rand,pick,sfx,hiss,COL,nameOf}=U,ME=U.CAT.find(g=>g.id==='assalto'),H=Math.PI/2,EYE=4,MAXR=22;
+  const{$,T,R,VM,flat,mg,box,rb,ball,cyl,egg,limb,glow,out,FINA,boneco,partes,arma,maos,sky,tex,spots,parts,clamp,rand,pick,sfx,hiss,COL,nameOf}=U,ME=U.CAT.find(g=>g.id==='assalto'),H=Math.PI/2,EYE=4,MAXR=22;
   const inst=(g,l,S,o=new T.Object3D())=>{const m=new T.InstancedMesh(g,VM,l.length);l.forEach((q,i)=>{o.position.set(q[0],q[3]||0,q[1]);o.rotation.y=q[2]||0;o.scale.setScalar(q[4]||1);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;S.add(m);return m};
   const CEU={a:0x2a2a6a,b:0xf0a07a,sol:0xffe0a0,dir:[-40,16,60],nuvem:1,nc:0xc97a8a,nb:0x8a5a86,estrela:60,luz:.55,amb:.68,chao:0x9a7a8a,cor:0xfff0dc};
   const furgao=(c=0x3a3f58)=>[[rb(6,5.4,9.5,.7),c,0,4,1.6],[rb(5.8,3.4,4.4,.9),c,0,3,-4.6],[rb(5.2,1.8,2.2,.5),0x9fdcf0,0,4.7,-4.4],[rb(6.1,.5,10,.2),0xffd23a,0,3.1,1.3],[rb(6.2,.8,14.4,.3),0x23263a,0,1.3,-.2],...[-2,2].flatMap(x=>[[ball(.5),glow(0xfff3b0),x,2.6,-6.8],[ball(.4),glow(0xff4a3a),x,2.4,6.3]]),[egg(1.5,1.3,.3),0xffd23a,-3,4.6,2,0,H,0],[egg(1.5,1.3,.3),0xffd23a,3,4.6,2,0,H,0],...[-2.9,2.9].flatMap(x=>[-4.2,4].map(z=>[cyl(1.15,1.15,.9,18),0x1c1f2a,x,1.15,z,0,0,H])),...[-3.4,3.4].flatMap(x=>[-4.2,4].map(z=>[cyl(.6,.6,.1,12),0xd8dce8,x,1.15,z,0,0,H]))];
@@ -182,7 +182,7 @@ GAMES.assalto=U=>{
   function limpa1(){for(const l of[bolts,gran,sacos])l.forEach(o=>S1.remove(o.m));rs=[];desenhaR();bolts=[];gran=[];sacos=[];F1.clear()}
   function limpa(){limpa1();for(const o of[...cars,...obst])S2.remove(o.m);rastro.forEach(r=>r.s.remove(r.m));rastro=[];cars=[];obst=[];F2.clear();heli.visible=false;hs=null}
   /* ---- visão ---- */
-  const views=[0,1,2,3].map(()=>{const c=new T.PerspectiveCamera(72,1,.1,620),g=new T.Group(),m=out(new T.Mesh(arma('pistola'),VM),FINA);c.rotation.order='YXZ';g.add(m,out(new T.Mesh(mg([[egg(.17,.19,.2),0x2b2f3a,0,-.16,.12],[limb(.17,.2,.9),0x2b2f45,.03,-.2,.25,-1.9,0,.1]]),VM),FINA));g.scale.setScalar(.72);c.add(g);g.visible=false;return{c,g,m,a:''}});
+  const views=[0,1,2,3].map(()=>{const c=new T.PerspectiveCamera(72,1,.1,620),g=new T.Group(),m=out(new T.Mesh(arma('pistola'),VM),FINA);c.rotation.order='YXZ';g.add(m,g.mao=out(new T.Mesh(maos('pistola'),VM),FINA));g.scale.setScalar(.72);c.add(g);g.visible=false;return{c,g,m,a:''}});
   const rects=n=>n<2?[[0,0,1,1]]:n===2?[[0,0,.5,1],[.5,0,.5,1]]:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]].slice(0,n);
   function pose(k){const m=k.m,j=m.j,f2=fase==='fuga';if(m.g.parent!==SC())SC().add(m.g);m.g.visible=!k.fora&&!(k.emb&&!f2)&&!(f2&&k===driver);let r=0;const s=Math.sin(k.passo);if(f2){const o=olho(k);m.g.position.set(o.x,o.y-3.7,o.z);m.g.rotation.set(0,k.yaw+vp().h+Math.PI,0)}else{r=k.passo!==k.pa?1:0;k.pa=k.passo;m.g.position.set(k.x,k.down?-1:0,k.z);m.g.rotation.set(0,k.yaw+Math.PI,0)}m.b.rotation.x=k.down?-1.5:0;m.t.rotation.set(0,.3,0);m.hd.rotation.set(-k.pitch*.6,-.3,0);[-1.45-k.pitch,-.15,-1.3-k.pitch,-.5,r?s*.8:.05,r?.3+Math.max(0,-s)*.7:.05,r?-s*.8:-.05,r?.3+Math.max(0,s)*.7:.05].forEach((v,i)=>j[i].rotation.x=v);j[2].rotation.y=-.5;if(m.a!==k.arma){m.a=k.arma;m.arm.geometry=m.arm.out.geometry=arma(k.arma)}m.sac.visible=k.leva.length>0;m.sac.scale.setScalar(.8+k.leva.length*.12)}
   function draw(now,dt){
@@ -198,7 +198,7 @@ GAMES.assalto=U=>{
       else if(f2){const o=olho(k);c.position.set(o.x+rand(-t,t),o.y+rand(-t,t),o.z);c.rotation.set(k.pitch+k.kick*.03,k.yaw+vp().h,0)}
       else if(k.fora||k.emb){arm=false;const o=pl.find(q=>ativo(q)&&!q.emb);if(o&&!k.emb){c.position.set(o.x+Math.sin(o.yaw)*7,7,o.z+Math.cos(o.yaw)*7);c.rotation.set(-.3,o.yaw,0)}else{c.position.set(14,9,46);c.rotation.set(-.18,.45,0)}}
       else{c.position.set(k.x+rand(-t,t),k.down?1.3:EYE+Math.sin(k.passo*2)*.09,k.z+rand(-t,t));c.rotation.set(k.pitch+k.kick*.035,k.yaw,k.down?.5:0);arm=!k.down}c.updateProjectionMatrix();
-      if(q.a!==k.arma){q.a=k.arma;q.m.geometry=q.m.out.geometry=arma(k.arma)}esc(arm?q:null);q.g.position.set(.52+Math.sin(k.passo)*.02,-.5-(k.rec>0?.28:0)+Math.abs(Math.cos(k.passo))*.02,-1.05+k.kick*.16);q.g.rotation.set(k.kick*.16-(k.rec>0?.7:0),0,k.rec>0?.3:0);
+      if(q.a!==k.arma){q.a=k.arma;q.m.geometry=q.m.out.geometry=arma(k.arma);q.g.mao.geometry=q.g.mao.out.geometry=maos(k.arma,0x2b2f45)}esc(arm?q:null);q.g.position.set(.52+Math.sin(k.passo)*.02,-.5-(k.rec>0?.28:0)+Math.abs(Math.cos(k.passo))*.02,-1.05+k.kick*.16);q.g.rotation.set(k.kick*.16-(k.rec>0?.7:0),0,k.rec>0?.3:0);
       const vis=k.m.g.visible;if(!(f2&&k===driver)&&!k.fora&&!k.emb||f2&&k!==driver)k.m.g.visible=false;R.render(S,c);k.m.g.visible=vis});
     const set=(e,v)=>{if(e._v!==v){e._v=v;e.textContent=v}};
     for(const k of humans){const e=k.el,dr=f2&&k===driver,vd=f2?v.hp/100:k.hp/k.max;e.s.style.transform=`scaleX(${Math.max(0,vd)})`;e.s.style.background=vd<.35?'#ff5a4a':f2?'#5ab8ff':'#5bd86a';set(e.din,dinheiro(k.din));
