@@ -102,6 +102,20 @@ body.final:before{content:'';position:fixed;inset:0;pointer-events:none;backgrou
 #mid p{margin:0;font-size:14px}
 @media(max-width:560px){.two{grid-template-columns:1fr}#qr{width:200px;margin:auto}}
 @media(max-height:560px){.panel{padding:14px 22px}.panel h1{font-size:28px;margin-bottom:8px}#gm{margin-bottom:10px}#gm svg{width:40px;height:40px}#pl li{padding:4px 12px;margin-bottom:4px}.two{grid-template-columns:200px minmax(0,1fr)}}
+/* controle de joystick: alavanca onde o dedo toca e botões grandes */
+#joy{position:fixed;inset:0;background:#20232e;touch-action:none;z-index:2;overflow:hidden}#joy[hidden]{display:none}
+#jz,#jr{position:absolute;top:0;bottom:0;touch-action:none}#jz{left:0;width:46%}#jr{right:0;width:46%}#jr[hidden]{display:none}
+.jo{position:absolute;width:44vmin;height:44vmin;margin:-22vmin;border-radius:50%;background:#ffffff1f;border:3px solid #ffffff55;left:calc(30vmin + env(safe-area-inset-left));top:calc(100% - 32vmin);pointer-events:none}.jo i{position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;background:var(--y)}
+#jr .jo{left:auto;right:calc(30vmin - 22vmin + env(safe-area-inset-right));margin-right:0}#jr .jo i{background:#ff5a4a}
+#jb button{position:absolute;border-radius:50%;padding:4px;line-height:1.05;color:#1c1c24;border:3px solid #ffffffb0;font-weight:800;touch-action:none;min-height:0}#jb button.on{filter:brightness(.7);transform:scale(.94)}#jb button[hidden]{display:none}
+#jb button:nth-child(1){right:calc(5vmin + env(safe-area-inset-right));bottom:7vmin;width:33vmin;height:33vmin;font-size:5.4vmin;background:#ffc531}
+#jb button:nth-child(2){right:calc(41vmin + env(safe-area-inset-right));bottom:5vmin;width:26vmin;height:26vmin;font-size:4.300vmin;background:#ff6a5a}
+#jb button:nth-child(3){right:calc(7vmin + env(safe-area-inset-right));bottom:43vmin;width:26vmin;height:26vmin;font-size:4.300vmin;background:#5bc8ff}
+#jb button:nth-child(4){right:calc(36vmin + env(safe-area-inset-right));bottom:35vmin;width:24vmin;height:24vmin;font-size:4.100vmin;background:#7de08a}
+#joy.dois #jb button{bottom:auto;top:16vmin;width:21vmin;height:21vmin;font-size:4vmin}#joy.dois #jb button:nth-child(1){right:calc(5vmin + env(safe-area-inset-right))}#joy.dois #jb button:nth-child(2){right:calc(29vmin + env(safe-area-inset-right))}#joy.dois #jb button:nth-child(3){right:calc(53vmin + env(safe-area-inset-right))}
+#jt{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));text-align:center;pointer-events:none}#jt b{display:block;font-size:max(18px,5.500vmin);line-height:1.15}#jt span{font-size:max(13px,3.600vmin)}
+body.solo #joy{background:none;pointer-events:none}body.solo #jz,body.solo #jr,body.solo #jb button{pointer-events:auto}body.solo #joy .jo{width:36vmin;height:36vmin;margin:-18vmin;left:calc(25vmin + env(safe-area-inset-left));top:calc(100% - 25vmin)}body.solo #jr .jo{left:auto;margin-right:0;right:calc(7vmin + env(safe-area-inset-right))}body.solo #jb button{opacity:.8;zoom:.82}body.solo #jt{display:none}
+.pl4{position:absolute;left:12px;top:10px;font-weight:800;font-size:clamp(15px,3vh,26px)}.pl4 b{display:block;font-size:1.700em;line-height:1}.pr4{position:absolute;right:12px;top:10px;text-align:right;font-weight:800;font-size:clamp(14px,2.600vh,22px)}.pr4 b{display:block;font-size:1.500em;line-height:1}.pc4{position:absolute;left:0;right:0;bottom:9%;text-align:center;font-weight:800;font-size:clamp(16px,3.400vh,32px);white-space:pre-line}.pc4,.pl4,.pr4,.hint{text-shadow:0 0 4px #15121c,0 2px 0 #15121c,2px 0 0 #15121c,-2px 0 0 #15121c,0 -2px 0 #15121c}
 /* áreas do entalhe da tela, início do aplicativo e dica do iPhone */
 #tool,#loja{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 body.solo #hud{left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
@@ -132,6 +146,7 @@ body.solo.jogando #sb{display:flex;gap:8px;position:fixed;left:50%;bottom:6px;tr
 #sb button{min-height:34px;font-size:12px;padding:0 10px;background:#3a1a12bb;color:#fff}#sb button.on{background:var(--y);color:var(--b)}
 body.solo:has(#loja:not([hidden])):has(#tool:not([hidden])) #sb{display:none!important}
 body.solo.jogando #snd,body.solo.ferr #sj,body.solo.ferr #si{display:none}
+body.solo:has(#joy:not([hidden])) .hint{display:block;bottom:auto;top:66px;left:22%;right:22%;font-size:14px}
 body.solo #qr,body.solo #kb,body.solo #nj,body.solo #net{display:none}body.solo .two{grid-template-columns:1fr}
 body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important;top:20vh!important;right:auto!important;bottom:auto!important;width:24vh!important;height:24vh!important}
 #gira{position:fixed;inset:0;z-index:5;background:#3a1a12;place-items:center;text-align:center;font-size:24px;font-weight:800;padding:24px}
@@ -169,6 +184,7 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
     <button id="act">Ação</button>
     <div id="loja" hidden><h2 id="lj"></h2><div id="li"></div><button id="lp">Pronto, pode vir</button></div>
   </div>
+  <div id="joy" hidden><div id="jz"><div class="jo"><i></i></div></div><div id="jr" hidden><div class="jo"><i></i></div></div><div id="jb"><button></button><button></button><button></button><button></button></div><div id="jt"><b></b><span></span></div></div>
   <div id="pad" hidden>
     <div><div class="sh"><span data-k="12">L2</span><span data-k="10">L1</span></div><div id="dp"><i></i><i></i><i></i><i></i></div></div>
     <div class="md"><div id="who"></div><span data-k="2">Select</span><span data-k="3">Start</span><button id="tl">Inclinar: desligado</button></div>
@@ -180,7 +196,7 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
 <div id="dica" hidden><h2>Tela cheia no iPhone</h2><p>O iPhone só tira a barra do navegador quando o jogo abre por um ícone. É uma vez só:</p><ol><li><b>1.</b> No Safari, toque em Compartilhar.</li><li><b>2.</b> Toque em Adicionar à Tela de Início.</li><li><b>3.</b> Abra o Fliperama pelo ícone novo.</li><li><b>4.</b> Digite o código <b id="dc"></b></li></ol><button id="dk">Jogar assim mesmo</button></div>
 <div id="sb"><button id="sm">Menu</button><button id="si">Inclinar: não</button></div><div id="gira">Vire o celular de lado</div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script>const GAMES={};</script><script src="gfx.js"></script><script src="som.js"></script><script src="gente.js"></script><script src="kart.js"></script><script src="luta.js"></script><script src="ps1.js"></script><script src="sinuca.js"></script><script src="tenis.js"></script><script src="boliche.js"></script><script src="tiro.js"></script><script src="zumbi.js"></script><script src="assalto.js"></script><script src="cozinha.js"></script><script src="podio.js"></script><script src="mini.js"></script>
+<script>const GAMES={};</script><script src="gfx.js"></script><script src="som.js"></script><script src="gente.js"></script><script src="base.js"></script><script src="kart.js"></script><script src="luta.js"></script><script src="ps1.js"></script><script src="sinuca.js"></script><script src="tenis.js"></script><script src="boliche.js"></script><script src="tiro.js"></script><script src="zumbi.js"></script><script src="assalto.js"></script><script src="cozinha.js"></script><script src="moles.js"></script><script src="tanque.js"></script><script src="corrida.js"></script><script src="dupla.js"></script><script src="podio.js"></script><script src="mini.js"></script>
 <script>{
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>Number.isFinite(+v)?+v:0;
 const PRE='kart-jv-',OPT=window.__peerOpts||{},COL=['#ffc531','#2f7fe0','#e23b2e','#3fae49','#9b5de0','#f07fb0'];
@@ -197,6 +213,11 @@ const icon=k=>`<svg viewBox="0 0 48 48">${ITEMS[k][2]}</svg>`;
 // Para somar um jogo novo: crie o arquivo dele e uma linha aqui.
 // btn: botões do celular 0 (esq. cima), 1 (dir. cima), 2 (dir. baixo), 3 (esq. baixo), 4 (centro). shake: botão acionado pelo tranco.
 const CAT=[
+  {id:'moles',name:'Moles',sub:'Agarre e jogue para fora',btn:[],joy:1,tilt:'Agarre e arremesse',keys:{' ':0,j:1,k:2,l:3},opt:['Arena',['Telhado','Caminhões','Fábrica','Gangue']],help:'Teclado: W A S D anda, Espaço pula, J soco, segure K para agarrar, L cabeçada. Segurando alguém, J ergue e soltar K arremessa. Em Gangue vocês lutam juntos.',pic:'<path fill="#ffc531" d="M7 41V20q0-11 9-11t9 11v21z"/><path fill="#2f7fe0" d="M25 41V22q0-9 8-9t8 9v19z"/><circle cx="13" cy="19" r="2.200" fill="#111"/><circle cx="20" cy="19" r="2.200" fill="#111"/><circle cx="30" cy="22" r="2" fill="#111"/><circle cx="37" cy="22" r="2" fill="#111"/><path stroke="#ffc531" stroke-width="6" stroke-linecap="round" d="M19 29h13"/>'},
+  {id:'tanque',name:'Tanques',sub:'Missões juntos ou duelo',btn:[],joy:1,tilt:'Dirija e mire',keys:{' ':0,e:1,q:2},opt:['Modo',['Missões','Duelo']],help:'Teclado: W A S D dirige, o mouse mira, clique ou Espaço atira, E solta mina, Q usa o turbo. Os tiros ricocheteiam na parede.',pic:'<path fill="#3fae49" d="M7 26h34l-4 12H11z"/><path fill="#2b8035" d="M14 16h17v11H14z"/><path stroke="#2b8035" stroke-width="5" d="M28 20 45 13"/><circle cx="14" cy="36" r="4" fill="#222"/><circle cx="24" cy="36" r="4" fill="#222"/><circle cx="34" cy="36" r="4" fill="#222"/>'},
+  {id:'corrida',name:'Obstáculos',sub:'Corra, pule e empurre',btn:[],joy:1,tilt:'Corra até a chegada',keys:{' ':0,j:1,k:2},opt:['Percurso',['Doces','Gelo','Vulcão','Último de pé']],help:'Teclado: W A S D corre, Espaço pula, J mergulha, K empurra. As pistas mudam a cada partida.',pic:'<path fill="#ff5fa8" d="M4 36h12v8H4zM18 29h12v15H18zM32 21h12v23H32z"/><circle cx="24" cy="9" r="5" fill="#ffc531"/><path stroke="#ffc531" stroke-width="4.500" stroke-linecap="round" d="M23 14l-3 8 7 4M20 22l-8 4M22 16l8 1"/>'},
+  {id:'dupla',name:'Dupla',sub:'Aventura para dois',btn:[],joy:1,tilt:'Um ajuda o outro',keys:{' ':0,j:1,k:2},opt:['Capítulo',['1. Oficina','2. Jardim gelado','3. Nas nuvens','4. Rei Sucata']],help:'Teclado: W A S D anda, Espaço pula, segure J para usar o poder, K chama o parceiro. Sozinho, um robô joga com você.',pic:'<circle cx="16" cy="13" r="7" fill="#4fc3ff"/><circle cx="33" cy="13" r="7" fill="#ff8a3a"/><path fill="#4fc3ff" d="M8 40V28q0-7 8-7t8 7v12z"/><path fill="#ff8a3a" d="M25 40V28q0-7 8-7t8 7v12z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M20 31h9"/>'},
+
   {id:'kart',name:'Kart',opt:['Pista',['Vale','Deserto','Cidade','Batalha']],sub:'Corrida com itens',btn:['Freio','Item','Drift','Câmera'],shake:1,tilt:'Incline para virar',fig:['Normal','Veloz','Demolidor','Bruto'],fn:'Kart',keys:{ArrowDown:0,' ':1,Shift:2,c:3},help:'Teclado: setas dirigem, Shift faz drift, Espaço usa o item, C troca para a visão do volante. No ar, Espaço faz manobra. Clique no jogador para trocar o kart.',
    pic:'<path fill="#e23b2e" d="M6 26h36l-4-9H22l-4-6h-6l2 6H6z"/><circle cx="14" cy="32" r="7" fill="#222"/><circle cx="35" cy="32" r="7" fill="#222"/><circle cx="14" cy="32" r="2.500" fill="#fff"/><circle cx="35" cy="32" r="2.500" fill="#fff"/><circle cx="19" cy="10" r="5" fill="#ffc531"/>'},
   {id:'luta',name:'Luta',sub:'Todos contra todos',btn:['Pular','Soco','Chute','Defender','Especial'],shake:4,tilt:'Incline para andar',fig:['Max','Bia','Léo','Bruno','Kira','Titã'],opt:['Arena',['Praça','Telhado','Vulcão','Chefão']],keys:{ArrowUp:0,z:1,x:2,ArrowDown:3,' ':4},help:'Teclado: setas andam e pulam, seta para baixo defende, Z soco, X chute, Espaço especial. Defender + soco agarra. Clique no jogador para trocar o lutador.',
@@ -204,8 +225,8 @@ const CAT=[
   {id:'ps1',name:'PlayStation',sub:'Seus discos, até 2',btn:[],tilt:'Escolha o jogo no PC',keys:{},help:'O celular vira um controle. O arquivo do jogo você escolhe neste PC.',
    pic:'<path fill="#aab0bd" d="M12 12h24q9 0 9 12t-4 14q-4 1-9-8H16q-5 9-9 8T3 24q0-12 9-12z"/><path stroke="#333" stroke-width="3.500" d="M9 21h10M14 16v10"/><circle cx="34" cy="17" r="2.500" fill="#3fae49"/><circle cx="34" cy="26" r="2.500" fill="#2f7fe0"/><circle cx="29.500" cy="21.500" r="2.500" fill="#f07fb0"/><circle cx="38.500" cy="21.500" r="2.500" fill="#e23b2e"/>'},
   {id:'sinuca',name:'Sinuca',sub:'O celular é o taco',btn:[],tool:'cue',tilt:'Aponte para mirar',keys:{},help:'Sem celular: mova o mouse para mirar e subir a visão, segure o clique para a força e solte.',pic:'<circle cx="24" cy="24" r="16" fill="#111"/><circle cx="24" cy="22" r="7" fill="#fff"/><path stroke="#c98a4b" stroke-width="4" d="M4 44 18 30"/>'},
-  {id:'tenis',name:'Tênis',sub:'O celular é a raquete',btn:[],tool:'swing',tilt:'Balance para bater',keys:{' ':0},help:'Sem celular: Espaço saca e rebate.',pic:'<ellipse cx="29" cy="18" rx="13" ry="15" fill="none" stroke="#e23b2e" stroke-width="4"/><path stroke="#e23b2e" stroke-width="5" d="M20 29 7 43"/><circle cx="12" cy="14" r="5" fill="#d6f23a"/>'},
-  {id:'boliche',name:'Boliche',sub:'Balance o braço',btn:[],tool:'bowl',tilt:'Segure, balance e solte',keys:{},help:'Sem celular: mova o mouse para posicionar, segure o clique para a força e solte.',pic:'<circle cx="18" cy="31" r="13" fill="#2f7fe0"/><circle cx="14" cy="27" r="2" fill="#fff"/><circle cx="21" cy="26" r="2" fill="#fff"/><path fill="#fff" d="M34 6q6 0 4 10 6 10 3 26h-12q-4-16 2-26-3-10 3-10z"/><path stroke="#e23b2e" stroke-width="3" d="M31 17h8"/>'},
+  {id:'tenis',name:'Tênis',sub:'O celular é a raquete',btn:[],tool:'swing',joy:1,tilt:'Balance para bater',keys:{' ':0,j:1,k:2,l:3},opt:['Controle',['Raquete','Joystick']],help:'Raquete: balance o celular. Joystick: você corre e escolhe o golpe. Teclado, no modo Joystick: W A S D corre, Espaço forte, J efeito, K lob, L super golpe.',pic:'<ellipse cx="29" cy="18" rx="13" ry="15" fill="none" stroke="#e23b2e" stroke-width="4"/><path stroke="#e23b2e" stroke-width="5" d="M20 29 7 43"/><circle cx="12" cy="14" r="5" fill="#d6f23a"/>'},
+  {id:'boliche',name:'Boliche',sub:'Balance o braço',btn:[],tool:'bowl',tilt:'Segure, balance e solte',keys:{},opt:['Pista',['Clássica','Maluca']],help:'Sem celular: mova o mouse para posicionar, segure o clique para a força e solte. Com a bola rolando, o mouse dá efeito.',pic:'<circle cx="18" cy="31" r="13" fill="#2f7fe0"/><circle cx="14" cy="27" r="2" fill="#fff"/><circle cx="21" cy="26" r="2" fill="#fff"/><path fill="#fff" d="M34 6q6 0 4 10 6 10 3 26h-12q-4-16 2-26-3-10 3-10z"/><path stroke="#e23b2e" stroke-width="3" d="M31 17h8"/>'},
   {id:'zumbi',name:'Zumbis',sub:'Sobreviva junto, 1 a 4',btn:[],tool:'gun',tilt:'Aponte como uma arma',keys:{},opt:['Parceiro robô',['não','sim']],help:'Sem celular: clique na tela. W A S D anda, mouse mira, clique atira, R recarrega, Q troca de arma, G granada, números compram na loja.',pic:'<path fill="#7ac46a" d="M10 22q0-17 14-17t14 17v8q0 5-5 5v7H15v-7q-5 0-5-5z"/><circle cx="18" cy="23" r="5" fill="#fff"/><circle cx="31" cy="24" r="4" fill="#fff"/><circle cx="18" cy="23" r="2" fill="#e23b2e"/><circle cx="31" cy="24" r="2" fill="#e23b2e"/><path stroke="#3a1016" stroke-width="3" d="M17 34h14"/><path stroke="#3a1016" stroke-width="2" d="M27 7l5 6M31 6l-4 6"/>'},
   {id:'cozinha',name:'Cozinha',sub:'Cozinhem juntos, contra o tempo',btn:[],tool:'coz',tilt:'Sacuda para cortar',keys:{' ':0},opt:['Cozinha',['Restaurante','Navio','Espaço']],help:'Sem celular: W A S D anda, espaço pega e solta, segure E para cortar, lavar e apagar fogo, Q corre, G joga.',pic:'<path fill="#fff" d="M12 24q-8-2-7-9 2-7 9-6 3-6 10-6t10 6q7-1 9 6 1 7-7 9v12H12z"/><path fill="#e8604c" d="M12 32h24v5H12z"/><path stroke="#b8c6d8" stroke-width="2" d="M19 22v8M24 21v9M29 22v8"/>'},
   {id:'assalto',name:'Assalto',sub:'Roubo e fuga, em equipe',btn:[],tool:'gun',tilt:'Aponte como uma arma',keys:{},opt:['Parceiro robô',['sim','não']],help:'Sem celular: W A S D anda, mouse mira, clique atira, R recarrega, Q troca, G granada. Dirigindo: A e D viram, espaço dá turbo.',pic:'<path fill="#c98a4b" d="M17 14h14q11 12 11 21 0 9-18 9T6 35q0-9 11-21z"/><path fill="#8a5a2e" d="M15 5q9 5 18 0l-3 9H18z"/><path stroke="#ffe27a" stroke-width="3.500" fill="none" d="M30 25q-6-4-10 0t4 5 5 5-11 1M24 20v20"/>'},
@@ -220,14 +241,14 @@ if(SOLO)document.body.classList.add('solo');
 const keep=p=>p.on('disconnected',()=>setTimeout(()=>{if(!p.destroyed&&p.disconnected)p.reconnect()},2000));
 const MINI={id:'mini',name:'Minijogo',sub:'',btn:[],tool:'mini',tilt:'Celular em pé',keys:{},help:'',pic:''};
 const REGRAS=[
-  {id:'invertido',nome:'Controle invertido',txt:'Direita vira esquerda.',j:['kart','luta','tiro','zumbi','assalto','sinuca','cozinha']},
+  {id:'invertido',nome:'Controle invertido',txt:'Direita vira esquerda.',j:['moles','corrida','tanque','kart','luta','tiro','zumbi','assalto','sinuca','cozinha']},
   {id:'gigante',nome:'Tudo gigante',txt:'Todo mundo cresceu demais.',j:['kart','luta','tiro','cozinha']},
-  {id:'turbo',nome:'Velocidade turbo',txt:'Tudo acontece mais rápido.',j:['kart','luta','tiro','zumbi','assalto','sinuca','tenis','boliche','cozinha']},
-  {id:'lua',nome:'Gravidade da Lua',txt:'Os pulos vão longe.',j:['kart','luta']},
-  {id:'escuro',nome:'Apagão',txt:'Só dá para ver o meio da tela.',j:['kart','luta','tiro','zumbi','assalto']},
+  {id:'turbo',nome:'Velocidade turbo',txt:'Tudo acontece mais rápido.',j:['moles','corrida','tanque','kart','luta','tiro','zumbi','assalto','sinuca','tenis','boliche','cozinha']},
+  {id:'lua',nome:'Gravidade da Lua',txt:'Os pulos vão longe.',j:['moles','corrida','kart','luta']},
+  {id:'escuro',nome:'Apagão',txt:'Só dá para ver o meio da tela.',j:['corrida','kart','luta','tiro','zumbi','assalto']},
   {id:'ponta',nome:'Ponta-cabeça',txt:'A tela virou de cabeça para baixo.',j:['luta','sinuca']},
   {id:'vidro',nome:'Todo mundo de vidro',txt:'Cada golpe vale o dobro.',j:['luta','tiro']}];
-CAT.sort((a,b)=>{const o=['kart','luta','cozinha','zumbi','assalto','tiro','sinuca'],n=g=>(o.indexOf(g.id)+10)%10;return n(a)-n(b)});
+{const o=['kart','luta','zumbi','moles','tanque','corrida','dupla','cozinha','assalto','tiro','sinuca','tenis','boliche','ps1'];CAT.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 // tela cheia: entra no primeiro toque e volta sozinha no toque seguinte se o celular sair dela
 const EL=document.documentElement,pedeCheia=EL.requestFullscreen||EL.webkitRequestFullscreen,emCheia=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const vira=m=>{try{screen.orientation?.lock?.(m)?.catch?.(()=>{})}catch{}};
@@ -248,7 +269,7 @@ function controller(){
   const push=x=>{if(conn?.open)try{conn.send({q:++q,p:{...me,...x}})}catch{}};
   $('nm').oninput=e=>{me.nm=e.target.value.trim();try{localStorage.nm=me.nm}catch{}push()};
   const skin=g=>{G=g;item=undefined;for(let i=0;i<4;i++){$('b'+i).textContent=g.btn[i]||'';$('b'+i).hidden=!g.btn[i]}$('b0').className=g.btn[3]?'':'all'};skin(CAT[0]);
-  const modo=()=>G&&(G.tool)?'portrait':'landscape';
+  let jx=null;const modo=()=>G&&G.tool&&jx!=='joy'?'portrait':'landscape';
   if(!SOLO){
     addEventListener('pointerup',e=>{if(e.target.closest?.('input,#dica'))return;if(!emCheia()&&!PWA)cheia(modo)},true);
     try{localStorage.cod=code}catch{}
@@ -284,8 +305,8 @@ function controller(){
     const x=p.x||{},ant=live;live=p.st==='race'||p.st==='count';if(SOLO)document.body.classList.toggle('jogando',!!p.x&&live);if(live&&!ant)zero=raw;
     if(g.id==='kart'&&x.it!==item){item=x.it;const I=Object.hasOwn(ITEMS,item||'')&&ITEMS[item];$('b1').innerHTML=I?icon(item)+I[0]+`<small>${I[1]}</small>`:item==='?'?'Sorteando…':'Item'}
     $('ps').hidden=!live||!x.t1;$('ps').textContent=x.t1||'';$('nm').hidden=live;$('b4').hidden=!live||!x.sp;
-    const rd=seen||noSensor||g.id==='ps1';tool(g,p,x);$('run').hidden=$('oth').hidden=live||!rd;$('run').textContent=p.nt?p.nt[1]:p.st==='end'?'Jogar de novo':'Começar';if(p.nt)$('oth').hidden=true;
-    $('fig').hidden=live||!g.fig;if(g.fig)$('fig').textContent=(g.fn||'Lutador')+': '+g.fig[p.f%g.fig.length];$('wheel').style.display=(live||!rd)&&g.id!=='ps1'&&!g.tool?'':'none';
+    {const j=live?x.mode:g.joy&&g.jm?'joy':null;if(j!==jx&&live){jx=j;if(!SOLO&&(emCheia()||PWA))vira(modo())}}joy(live&&x.mode==='joy',x);$('go').hidden=seen||noSensor||!!g.joy&&!g.tool;const rd=seen||noSensor||g.id==='ps1'||g.joy&&!g.tool;tool(g,p,x);$('run').hidden=$('oth').hidden=live||!rd;$('run').textContent=p.nt?p.nt[1]:p.st==='end'?'Jogar de novo':'Começar';if(p.nt)$('oth').hidden=true;
+    $('fig').hidden=live||!g.fig;if(g.fig)$('fig').textContent=(g.fn||'Lutador')+': '+g.fig[p.f%g.fig.length];$('wheel').style.display=(live||!rd)&&g.id!=='ps1'&&!g.tool&&!g.joy?'':'none';
     const pad=g.id==='ps1'&&live;if(pad!==!$('pad').hidden){$('pad').hidden=!pad;if(!pad){touches.clear();paint()}}
     if(pad)$('who').textContent=x.n?`Jogador ${x.n}`+(x.on?'':'. Escolha o jogo no PC.'):'Só 2 jogam. Espere a vez.';
     say(p.nt&&!live&&rd?p.nt[0]:g.id==='ps1'&&!live?'PlayStation. Toque em Começar.':!rd?'Conectado. Ligue o sensor.':live?(x.t2||'Espere a próxima partida.'):noSensor?'Sem sensor. Arraste o dedo no centro.':g.name+'. '+g.tilt+'.');
@@ -297,7 +318,7 @@ function controller(){
     if(SOLO){if(!inclina||G.tool)return}
     else if(!seen){seen=true;$('go').hidden=true;$('cal').hidden=false}
     if(mode==='mini'){if(mSh)gesture(e)}else if(mode&&mode!=='drive'){gesture(e);return}
-    const z=e.acceleration?.z;if(live&&G.id!=='ps1'&&!G.tool&&z!=null&&Math.abs(z)>13&&Date.now()-shake>900){shake=Date.now();tap(G.shake);push()}
+    const z=e.acceleration?.z;if(live&&G.id!=='ps1'&&!G.tool&&!G.joy&&z!=null&&Math.abs(z)>13&&Date.now()-shake>900){shake=Date.now();tap(G.shake);push()}
     if(Math.hypot(a.x,a.y)<2.5)return;
     raw=Math.atan2(a.y,a.x);if(zero===null)zero=raw; // gravidade no plano da tela
     let d=raw-zero;d=Math.atan2(Math.sin(d),Math.cos(d))*180/Math.PI;d=Math.sign(d)*Math.max(0,Math.abs(d)-2);
@@ -339,7 +360,7 @@ function controller(){
   }
   let mSh=0;const ACT={coz:['Pegar',''],mini:['Já!',''],cue:['Segure e dê a tacada','Segure o botão e empurre o celular para a frente.'],bowl:['Segure, balance e solte','Balance o braço e solte o botão no fim.'],swing:['Sacar / rebater','Balance o celular como uma raquete.'],drive:['Turbo','Segure o celular em pé e gire como um volante.'],gun:['Atirar','Dê um tranco como o coice. Aponte para baixo para recarregar.']};
   function tool(g,p,x){
-    const on=!!g.tool&&live&&!!x.mode;$('tool').hidden=!on;document.body.classList.toggle('ferr',on);if(!on){mode=null;hold=null;myTurn=false;return}
+    const on=!!g.tool&&live&&!!x.mode&&x.mode!=='joy';$('tool').hidden=!on;document.body.classList.toggle('ferr',on||!!g.joy);if(!on){mode=null;hold=null;myTurn=false;return}
     if(mode!==x.mode){mode=x.mode;center();zero=raw=null;me.s=0;$('turn').textContent=mode==='drive'?'Sem sensor: arraste aqui para virar':'Arraste aqui para girar a mira';$('act').textContent=ACT[mode][0];$('stick').hidden=mode!=='gun'&&mode!=='coz';$('rl').hidden=mode!=='gun';$('a2').hidden=mode!=='coz';me.h[0]=me.h[1]=0;me.mx=me.my=0;$('turn').hidden=mode==='swing'||mode==='bowl'||mode==='mini'||mode==='coz';$('c2').hidden=mode==='swing'||mode==='coz'}
     if(mode==='mini'){mSh=x.sh;$('act').textContent=x.b;$('c2').hidden=$('turn').hidden=!x.tl;$('turn').textContent='Sem sensor: arraste aqui para inclinar'}$('act').style.flex=mode==='mini'?'1':'';
     const cz=mode==='coz';$('wp').hidden=$('gn').hidden=!x.z&&!cz;$('wp').textContent=cz?'Correr':'Trocar arma';if(x.z)$('gn').textContent='Granada ('+x.z.g+')';if(cz){$('gn').textContent='Jogar';$('act').textContent=x.b;$('a2').textContent=x.b2;$('a2').style.opacity=x.on?1:.55}loja(x);
@@ -347,6 +368,15 @@ function controller(){
     $('t1').textContent=x.t1||'';$('t2').textContent=x.t2||ACT[mode][1];
     if(SOLO){$('turn').hidden=mode==='swing'||mode==='coz'||mode==='mini';$('t2').textContent={gun:'Arraste para mirar',cue:'Arraste para mirar. Segure o botão para a força e solte.',bowl:'Arraste para mirar. Segure o botão para a força e solte.',drive:'Arraste para os lados para virar',swing:'Toque para bater'}[mode]||''}$('act').style.opacity=x.turn===false?.4:1;
   }
+  // joystick: a alavanca nasce onde o dedo toca
+  const JB=[...$('jb').children],alav=(z,f)=>{const o=z.firstChild,k=o.firstChild;let id=null,cx=0,cy=0;
+    const mv=e=>{const R=o.offsetWidth*.42;let x=(e.clientX-cx)/R,y=(e.clientY-cy)/R;const d=Math.hypot(x,y);if(d>1){if(d>1.5){cx=e.clientX-x/d*R*1.5;cy=e.clientY-y/d*R*1.5;pos()}x/=d;y/=d}k.style.transform=`translate(${x*85}%,${y*85}%)`;f(+x.toFixed(2),+(-y).toFixed(2));push()},pos=()=>{const r=z.getBoundingClientRect();o.style.left=cx-r.left+'px';o.style.right='auto';o.style.marginRight='';o.style.top=cy-r.top+'px'};
+    z.onpointerdown=e=>{e.preventDefault();id=e.pointerId;z.setPointerCapture(id);cx=e.clientX;cy=e.clientY;pos();mv(e)};z.onpointermove=e=>{if(e.pointerId===id)mv(e)};
+    const fim=e=>{if(e&&e.pointerId!==id)return;id=null;o.style.left=o.style.right=o.style.top=k.style.transform='';f(0,0);push()};z.onpointerup=z.onpointercancel=fim;return fim};
+  const j1=alav($('jz'),(x,y)=>{me.mx=x;me.my=y}),j2=alav($('jr'),(x,y)=>{me.ax=x;me.ay=y;me.h[0]=Math.hypot(x,y)>.3?1:0});
+  JB.forEach((b,i)=>{const n=()=>i+($('joy').className?1:0);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.classList.add('on');me.h[n()]=1;tap(n());push()};b.onpointerup=b.onpointercancel=()=>{b.classList.remove('on');me.h[n()]=0;push()}});
+  function joy(on,x){const J=$('joy');if(J.hidden===on){J.hidden=!on;me.h=[0,0,0,0,0];me.mx=me.my=me.ax=me.ay=0;if(!on){j1();j2()}}if(!on)return;
+    J.className=x.dois?'dois':'';$('jr').hidden=!x.dois;JB.forEach((b,i)=>{const t=x.b?.[i]||'';b.hidden=!t;if(b.textContent!==t)b.textContent=t});$('jt').firstChild.textContent=x.t1||'';$('jt').lastChild.textContent=x.t2||''}
   let ljk='';
   function loja(x){const L=x.loja;$('loja').hidden=!L;if(!L){ljk='';return}$('lj').textContent=`$ ${x.z.d} · ${L.t}s`;$('lp').textContent=L.p?'Esperando os outros…':'Pronto, pode vir';
     const k=JSON.stringify(L.i)+x.z.d;if(k===ljk)return;ljk=k;$('li').replaceChildren(...L.i.map(([id,n,d,c])=>{const b=document.createElement('button'),m=document.createElement('small'),p=document.createElement('b');b.append(n);m.textContent=d;p.textContent=c?'$ '+c:'No máximo';b.append(m,p);if(!c||c>x.z.d)b.className='no';b.onclick=()=>{me.bi=id;me.by++;navigator.vibrate?.(30);push()};return b}))}
@@ -425,7 +455,7 @@ async function screenSide(){
       $('rk').replaceChildren(...rows.map((k,n)=>{const l=document.createElement('li'),b=document.createElement('b'),i=document.createElement('i'),s=document.createElement('span');b.textContent=n+1+'º';i.style.background=COL[k.c];s.textContent=k.name;l.append(b,i,s,k.val);if(k.me)l.className='h';return l}));
       $('end').hidden=false;$('hud').replaceChildren();if(noite)placar(title,rows);
     },menu:()=>menu(),get noite(){return!!noite},get regra(){return noite?.regra?.id},
-    live:p=>p&&(p.id==='kb'||!!p.conn),
+    live:p=>p&&(p.id==='kb'||!!p.conn),solo:SOLO,
   world(bg,o={}){const S=new T.Scene();X.sky(S,{a:bg,b:bg,nuvem:0,sol:0,dir:[20,50,30],...o});return S},
     hiss(d=.2,g=.2,f=1200){const{AC,vol}=U;if(!AC||AC.state!=='running')return;const n=AC.sampleRate*d|0,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**2;const s=AC.createBufferSource(),q=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;q.type='lowpass';q.frequency.value=f;v.gain.value=g;s.connect(q).connect(v).connect(vol);s.start()},
     mesh(S,L,x=0,y=0,z=0){const m=new T.Mesh(mg(L),VM);m.position.set(x,y,z);S.add(m);return m},
@@ -445,9 +475,9 @@ async function screenSide(){
 
   /* ---- noite de jogos ---- */
   const ex={mini:true,malu:true},limpaRegra=()=>{for(const g of REGRAS)document.body.classList.remove('r-'+g.id);GENTE.cab=1};
-  const fora={},NR=[3,5,7];let nr=5;
+  const fora={dupla:true},NR=[3,5,7];let nr=5;
   const noitePainel=()=>{$('lobby').hidden=true;$('noite').hidden=false;
-    $('ng').replaceChildren(...CAT.filter(g=>g.id!=='ps1').map(g=>{const b=document.createElement('button');fora[g.id]??=['tenis','boliche'].includes(g.id);b.textContent=g.name;b.className=fora[g.id]?'':'on';b.onclick=()=>{fora[g.id]=!fora[g.id];b.className=fora[g.id]?'':'on';$('nv').disabled=CAT.every(g=>g.id==='ps1'||fora[g.id])};return b}));
+    $('ng').replaceChildren(...CAT.filter(g=>g.id!=='ps1'&&g.id!=='dupla').map(g=>{const b=document.createElement('button');fora[g.id]??=false;b.textContent=g.name;b.className=fora[g.id]?'':'on';b.onclick=()=>{fora[g.id]=!fora[g.id];b.className=fora[g.id]?'':'on';$('nv').disabled=CAT.every(g=>g.id==='ps1'||fora[g.id])};return b}));
     $('nb').replaceChildren(...[['mini','Minijogos'],['malu','Regras malucas']].map(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=ex[k]?'on':'';b.onclick=()=>{ex[k]=!ex[k];noitePainel()};return b}));
     $('nr').replaceChildren(...NR.map(n=>{const b=document.createElement('button');b.textContent=n;b.className=n===nr?'on':'';b.onclick=()=>{nr=n;noitePainel()};return b}))};
   function noiteComeca(){
@@ -455,9 +485,9 @@ async function screenSide(){
     const l=[];while(l.length<nr){const m=[...G].sort(()=>Math.random()-.5);if(l.length&&m.length>1&&m[0]===l[l.length-1])m.push(m.shift());l.push(...m)}
     noite={l:l.slice(0,nr),i:0,p:{},fase:'',t:0};sorteio()}
   function sorteio(){
-    const g=noite.l[noite.i],ult=noite.i===noite.l.length-1;for(const i of['noite','end','lobby','camp'])$(i).hidden=true;U.state='lobby';if(g.opt&&g.id!=='zumbi'&&g.id!=='assalto')g.on=Math.floor(Math.random()*g.opt[1].length);select(g);cur.option?.(g.on);
+    const g=noite.l[noite.i],ult=noite.i===noite.l.length-1;for(const i of['noite','end','lobby','camp'])$(i).hidden=true;U.state='lobby';if(g.id==='tanque')g.on=1;else if(g.opt&&!['zumbi','assalto','tenis'].includes(g.id))g.on=Math.floor(Math.random()*(g.id==='moles'?3:g.opt[1].length));select(g);cur.option?.(g.on);
     noite.fase='sorteio';noite.t=Date.now()+10000;noite.roda=Date.now()+1900;noite.ult=ult;limpaRegra();{const v=REGRAS.filter(q=>q.j.includes(g.id)&&q.id!==noite.ra&&!(q.id==='lua'&&g.id==='luta'&&g.on===3));noite.regra=ex.malu&&v.length&&Math.random()<.65?U.pick(v):null;noite.ra=noite.regra?.id}$('sx').hidden=true;$('sr').textContent=(noite.mg?noite.mg+' ':'')+`Rodada ${noite.i+1} de ${noite.l.length}`+(ult&&noite.i?'. Vale o dobro!':'');noite.mg='';$('sorte').hidden=false;giraSorte()}
-  function giraSorte(){if(!noite||noite.fase!=='sorteio')return;const g=noite.l[noite.i],r=noite.roda-Date.now(),q=r>0?U.pick(CAT.filter(c=>c.id!=='ps1')):g;$('sp').innerHTML=`<svg viewBox="0 0 48 48">${q.pic}</svg>`;$('sn').textContent=q.name;
+  function giraSorte(){if(!noite||noite.fase!=='sorteio')return;const g=noite.l[noite.i],r=noite.roda-Date.now(),q=r>0?U.pick(CAT.filter(c=>c.id!=='ps1'&&!fora[c.id])):g;$('sp').innerHTML=`<svg viewBox="0 0 48 48">${q.pic}</svg>`;$('sn').textContent=q.name;
     if(r>0){$('st2').textContent=$('sc2').textContent='';sfx(500,520,.05,'square',.05);setTimeout(giraSorte,70+(1900-r)*.09)}else{sfx(500,1200,.4,'triangle',.2);const q=noite.regra;$('sx').hidden=!q;if(q)$('sx').textContent='Regra maluca: '+q.nome+'! '+q.txt;fala((noite.ult&&noite.i?'Última rodada, vale o dobro! ':'')+g.name+'!'+(q?' Regra maluca: '+q.nome+'! '+q.txt:''));$('st2').textContent=(g.opt&&g.opt[0]!=='Parceiro robô'?g.opt[0]+': '+g.opt[1][g.on||0]+'. ':'')+'Celular '+(g.tool?'em pé':'deitado')+'. '+g.tilt+'.'}}
   function placar(title,rows){
     limpaRegra();noite.regra=null;
@@ -538,8 +568,8 @@ async function screenSide(){
 
   /* ---- teclado, botões e som ---- */
   const K={},kbP=()=>players.find(p=>p.id==='kb'),kn=e=>e.key.length===1?e.key.toLowerCase():e.key;
-  const keyIn=()=>{const p=kbP();if(!p)return;const h=[0,0,0,0,0];for(const k in cat.keys)if(K[k])h[cat.keys[k]]=1;p.inp={...p.inp,s:((K.ArrowRight?1:0)-(K.ArrowLeft?1:0))*(U.regra==='invertido'?-1:1),h}};
-  addEventListener('keydown',e=>{const k=kn(e);if(!(k in cat.keys)&&!/^Arrow/.test(k))return;if(!idle())e.preventDefault();K[k]=1;keyIn();const p=kbP();if(!e.repeat&&p&&!idle()&&k in cat.keys)cur.press(p,cat.keys[k])});
+  const keyIn=()=>{const p=kbP();if(!p)return;const h=[0,0,0,0,0];for(const k in cat.keys)if(K[k])h[cat.keys[k]]=1;if(cat.joy){let mx=(K.d||K.ArrowRight?1:0)-(K.a||K.ArrowLeft?1:0),my=(K.w||K.ArrowUp?1:0)-(K.s||K.ArrowDown?1:0);const l=Math.max(1,Math.hypot(mx,my))*(U.regra==='invertido'?-1:1);p.inp.mx=mx/l;p.inp.my=my/l}p.inp={...p.inp,s:((K.ArrowRight?1:0)-(K.ArrowLeft?1:0))*(U.regra==='invertido'?-1:1),h}};
+  addEventListener('keydown',e=>{const k=kn(e);if(!(k in cat.keys)&&!/^Arrow/.test(k)&&!(cat.joy&&/^[wasd]$/.test(k)))return;if(!idle())e.preventDefault();K[k]=1;keyIn();const p=kbP();if(!e.repeat&&p&&!idle()&&k in cat.keys)cur.press(p,cat.keys[k])});
   addEventListener('keyup',e=>{K[kn(e)]=0;keyIn()});addEventListener('blur',()=>{for(const k in K)K[k]=0;keyIn()});
   const ms=(type,e)=>{const p=kbP();if(p&&!idle()&&cur.mouse&&e.target===$('cv'))cur.mouse(p,type,e)};
   for(const t of['pointerdown','pointermove','pointerup'])addEventListener(t,e=>ms(t.slice(7),e));
@@ -553,7 +583,7 @@ async function screenSide(){
   $('snd').textContent=som.nome();$('snd').onclick=()=>{$('snd').textContent=som.troca();$('snd').blur()};
 
   // música de cada momento
-  const TRI={tenis:'esporte',boliche:'esporte'};
+  const TRI={tenis:'esporte',boliche:'esporte',moles:'moles'};
   function trilha(){const j=U.state==='race'||U.state==='count';if(cat.id==='ps1'&&j&&cur===made.ps1)return som.musica(null);if(cur===made.podio)return som.musica('podio');const t=j?(cur.trilha!==undefined?cur.trilha:TRI[cat.id]||cat.id):noite?'noite':'menu';if(t===null)return;som.musica(t,j&&cur.tensao?1.13:1)}
   let last=performance.now(),slow=0;
   function frame(now){
