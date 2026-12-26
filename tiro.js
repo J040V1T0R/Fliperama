@@ -39,8 +39,8 @@ GAMES.tiro=U=>{
       for(const q of pl){if(q===k||q.dead>0)continue;const dx=q.x-o.x,dz=q.z-o.z,h2=d.x*d.x+d.z*d.z,t=(dx*d.x+dz*d.z)/h2;if(t<=0||t>=dist)continue;const y=o.y+d.y*t,off=Math.hypot(o.x+d.x*t-q.x,o.z+d.z*t-q.z);
         if(off<1.05&&y>0&&y<4.5){dist=t;vic=q;head=y>3}}
       const end=o.clone().addScaledVector(d,dist),l=new T.Mesh(tg,VM);l.position.copy(boca);l.lookAt(end);l.scale.z=boca.distanceTo(end);S.add(l);tracers.push({l,t:.05});FX.emit(end.x,end.y,end.z,{n:vic?5:3,cor:vic?0xffd23a:0xe8e0d0,esp:3,vida:.3,tam:.4,grav:10});
-      if(vic&&!vic.shield&&vic.hp>0){vic.hp-=a.d*(head?2:1)*(U.regra==='vidro'?2:1);vic.hurt=.35;vic.from=k;k.hit=.12;if(vic.p)vic.p.bz++;sfx(900,500,.08,'square',.12);
-        if(vic.hp<=0){vic.dead=2.5;vic.killer=k.name;k.kills++;FX.emit(vic.x,2.5,vic.z,{n:20,cor:new T.Color(COL[vic.c]).getHex(),esp:7,vida:.7,tam:.8,grav:12});if(k.p){k.msg='Você acertou '+vic.name+'!';k.mt=1.5;U.fala(k.name+' acertou '+vic.name+'!',false)}sfx(500,80,.4,'sawtooth',.2);if(k.kills>=GOAL){end_();return}}}}
+      if(vic&&!vic.shield&&vic.hp>0){vic.hp-=a.d*(head?2:1)*(U.regra==='vidro'?2:1);vic.hurt=.35;vic.from=k;k.hit=.12;if(vic.p)vic.p.bz++;if(k.p)U.acertou(head,vic.hp<=0);
+        if(vic.hp<=0){vic.dead=2.5;vic.killer=k.name;k.kills++;if(k.p)k.p.bz++;U.impacto(.7,.05);FX.emit(vic.x,2.5,vic.z,{n:20,cor:new T.Color(COL[vic.c]).getHex(),esp:7,vida:.7,tam:.8,grav:12});if(k.p){k.msg='Você acertou '+vic.name+'!';k.mt=1.5;U.fala(k.name+' acertou '+vic.name+'!',false)}sfx(500,80,.4,'sawtooth',.2);if(k.kills>=GOAL){end_();return}}}}
     if(k.ammo<=0)reload(k)
   }
   function end_(){const o=[...pl].sort((a,b)=>b.kills-a.kills);U.finish(o[0].kills===o[1].kills?'Empate!':o[0].name+' venceu!',o.map(k=>({c:k.c,name:k.name,val:k.kills+(k.kills===1?' acerto':' acertos'),me:!!k.p})))}

@@ -63,7 +63,7 @@ GAMES.corrida=U=>{
 
   /* ---- acontecimentos ---- */
   const vivo=k=>!k.fim&&!k.fora;
-  function pancada(k,x,y,z,st=.55){if(k.inv>0||!vivo(k)||t<0)return;k.vx=x;k.vy=y;k.vz=z;k.chao=null;k.tonto=st;k.inv=st+.45;k.mer=0;FX.emit(k.x,k.y+1.200,k.z,{n:10,cor:0xffffff,esp:6,vida:.4,tam:.5});sfx(260,70,.2,'square',.16);if(k.p)k.p.bz++}
+  function pancada(k,x,y,z,st=.55){if(k.inv>0||!vivo(k)||t<0)return;k.vx=x;k.vy=y;k.vz=z;k.chao=null;k.tonto=st;k.inv=st+.45;k.mer=0;FX.emit(k.x,k.y+1.200,k.z,{n:10,cor:0xffffff,esp:6,vida:.4,tam:.5});if(k.p){U.impacto(.35,.035);k.p.bz++}else sfx(260,70,.2,'square',.1)}
   function volta(k){const c=segs.filter(s=>s.z1>=k.zmin-0&&k.zmin<=s.z1-.5).pop(),q=c?c.cp:[0,0,2];k.x=q[0]+rand(-3,3);k.y=q[1]+3;k.z=q[2];k.vx=k.vy=k.vz=0;k.tonto=0;k.mer=0;k.inv=1.200;k.ry=Math.PI;k.chao=null;k.cam=0;FX.emit(k.x,k.y,k.z,{n:14,cor:pick(tm.p),esp:4,vida:.5,tam:.6})}
   function pular(k){if(k.tonto>0||k.mer>0)return;k.buf=.13}
   function mergulha(k){if(k.tonto>0||k.mer>0||t<0||k.dm>0)return;k.mer=.9;k.dm=.9;const s=Math.sin(k.ry),c=Math.cos(k.ry);k.vx=s*13;k.vz=c*13;k.vy=k.chao?6:Math.max(k.vy,3.500);k.chao=null;sfx(420,200,.18,'triangle',.12)}
@@ -126,7 +126,7 @@ GAMES.corrida=U=>{
     if(inst.length)for(const[q,l]of inst){for(const s of l){if(s.off&&s.qy<-12)q.setMatrixAt(s.i,sai);else q.setMatrixAt(s.i,M4.makeTranslation(s.x,s.y+(s.off?s.qy:s.tq>0?Math.sin(now/14)*.06-.12:0),s.z))}q.instanceMatrix.needsUpdate=true}
     for(const k of K){const m=k.m,v=Math.hypot(k.vx,k.vz);m.g.position.set(k.x,k.y,k.z);m.g.rotation.y=k.ry;k.wk+=v*dt*1.250;let p;
       if(k.fim&&k.vit>.5){p=PO.vit;m.g.position.y+=Math.abs(Math.sin(now/160+k.c))*.5;m.g.rotation.y=0}else if(k.tonto>0)p=PO.tonto;else if(k.mer>0)p=PO.mergulho;else if(k.em>0)p=PO.empurra;else if(!k.chao)p=k.vy>-6?PO.ar:PO.cai;else p=v>.8?B.anda(k.wk,Math.min(1,v/7)):PO.parado;
-      B.pose(m,p,dt,k.mer>0?30:18);const tr=k.mer>0?H*.92:k.tonto>0?-.9:Math.min(.22,v*.022);m.b.rotation.x+=(tr-m.b.rotation.x)*Math.min(1,dt*14);m.b.rotation.z=k.tonto>0?Math.sin(now/60)*.25:0;m.b.position.y=k.mer>0&&k.chao?.7:1.520;
+      {const e=1+(k.esm||0),l=1/Math.sqrt(e);m.g.scale.set(l,e,l)}B.pose(m,p,dt,k.mer>0?30:18);const tr=k.mer>0?H*.92:k.tonto>0?-.9:Math.min(.22,v*.022);m.b.rotation.x+=(tr-m.b.rotation.x)*Math.min(1,dt*14);m.b.rotation.z=k.tonto>0?Math.sin(now/60)*.25:0;m.b.position.y=k.mer>0&&k.chao?.7:1.520;
       m.g.visible=!k.fora&&!(k.inv>0&&k.tonto<=0&&(now/80|0)%2&&!k.fim);const c=!k.fora&&chaoEm(sol,k.x,k.z,k.y,.1);k.so.visible=!!c;if(c)k.so.position.set(k.x,topo(c)+.07,k.z)}
     if(U.state!=='race'){const a=U.full();cam.aspect=a;cam.fov=52;cam.updateProjectionMatrix();if(ult){cam.position.set(Math.sin(now/6000)*26,11,Math.cos(now/6000)*26);cam.lookAt(0,-3,0)}else{const z=((now/260)%Math.max(30,-fimZ-10)),s=segs.find(s=>-z<=s.z0&&-z>s.z1-6);cam.position.set(13,15+(s?.y0||0),-z+13);cam.lookAt(0,(s?.y0||0),-z-4)}R.render(S,cam);return}
     const hs=K.filter(k=>k.p),ord=[...K].sort((a,b)=>(a.pos||99)-(b.pos||99)||a.z-b.z);

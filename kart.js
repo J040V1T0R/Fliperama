@@ -191,7 +191,7 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
   let obj=[],clock=0,cd=0,endAt=0,flash=0;
   const spawn=(t,g,o)=>{const m=out(new T.Mesh(g,VM));m.position.set(o.x,t==='rojao'?1.4:0,o.z);S.add(m);obj.push({t,m,age:0,...o})};
   const kill=o=>{o.dead=true;S.remove(o.m)};
-  const tell=(k,t)=>{k.msg=t;k.mt=1.5},buzz=k=>{if(k.p)k.p.bz++};
+  const tell=(k,t)=>{k.msg=t;k.mt=1.5},buzz=k=>{if(k.p){k.p.bz++;k.bat=.45}};
   function hit(k,t,src){
     if(k.safe>0||k.spin>0||k.est>0||k.fora)return;if(k.shield>0){k.shield=0;k.safe=1;if(k.p)sfx(500,250,.2,'triangle');return}
     k.mo=Math.max(0,k.mo-3);FX.emit(k.x,1.5,k.z,{n:12,cor:0xffd23a,esp:9,vida:.6,tam:.7,grav:18});k.spin=1.1*TIPO[k.f].b;k.safe=2.6;k.v*=.25;k.turbo=0;k.dr=0;k.ch=0;buzz(k);if(t)tell(k,t);if(k.p)sfx(400,60,.6,'sawtooth');
@@ -386,7 +386,7 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
         view(...vs[i]);k.fv=(k.fv||0)+((k.turbo>0?12:0)-(k.fv||0))*kf;cam.fov=(cam.aspect>1.2?64:Math.min(82,2*Math.atan(.75/cam.aspect)*57.3))+k.fv;
         k.cy=(k.cy||0)+(k.y-(k.cy||0))*kf;
         if(k.p.vol&&!k.fora){const h=k.h+(k.dr?-k.dr*.14:0),y=(k.f===3?3.35:2.9)*k.m.g.scale.x,c0=real?{g:{}}:cabine(k,i,now),v=k.m.g.visible,sx=Math.sin(h),cx=Math.cos(h),z=k.spin>0?Math.sin(k.spin*14)*.5:0;cam.fov+=6;cam.position.set(k.x-sx*.3,y+k.y,k.z-cx*.3);olha(k.x+sx*10+cx*z*8,y-1.25+k.y-clamp(k.vy*.05,-1,.6)*(k.y>0?-1:0),k.z+cx*10-sx*z*8);cam.rotateZ(-k.st*.035+z*.3);cam.updateProjectionMatrix();k.m.g.visible=false;c0.g.visible=true;rend('dentro',k);c0.g.visible=false;k.m.g.visible=v;return}
-        const tr=k.turbo>0?.08:0;cam.position.set(k.cx+rand(-tr,tr),5.8+k.cy*.8,k.cz);olha(k.x+Math.sin(k.h)*7,1.9+k.cy*.8,k.z+Math.cos(k.h)*7);cam.rotateZ(-k.st*.03);cam.updateProjectionMatrix();rend('atras',k)});
+        k.bat=Math.max(0,(k.bat||0)-dt);const tr=(k.turbo>0?.06:0)+k.bat*k.bat*2.2;cam.position.set(k.cx+Math.sin(now*.071)*tr,5.8+k.cy*.8+Math.sin(now*.089+1)*tr*.7,k.cz);olha(k.x+Math.sin(k.h)*7,1.9+k.cy*.8,k.z+Math.cos(k.h)*7);cam.rotateZ(-k.st*.03);cam.updateProjectionMatrix();rend('atras',k)});
     }
     $('map').hidden=!live||!!rep;flash=Math.max(0,flash-dt*3);$('big').style.background=flash>0?`rgba(255,255,255,${flash*.8})`:'';
     if(live&&!rep&&now-hud>66){hud=now;

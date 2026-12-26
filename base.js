@@ -30,7 +30,7 @@ const BASE=U=>{
     for(const s of sol){if(s.off||!dentro(s,k.x,k.z,r*.55))continue;const t=topo(s),b=s.y-s.h/2,dy=s.dy||0;
       if(k.vy<=Math.max(0,dy/dt)+.01&&y0>=t-dy-.37&&k.y<=t+(c===s?.12:0)&&(!ch||t>topo(ch)))ch=s;
       else if(k.vy>0&&y0+h<=b+.1&&k.y+h>b){k.y=b-h;k.vy=0}}
-    if(ch){k.y=topo(ch);k.queda=k.chao?0:-k.vy;k.vy=0;k.coy=.1}else k.coy=(k.coy||0)-dt;k.chao=ch;return ch}
+    k.esm=k.esm||0;k.esv=(k.esv||0)+(-k.esm*460-(k.esv||0)*20)*dt;k.esm=Math.max(-.32,Math.min(.25,k.esm+k.esv*dt));if(ch&&!k.chao)k.esv-=Math.min(20,-k.vy)*.3;if(!k.noar&&!ch&&k.vy>8)k.esv+=4;k.noar=!ch;if(ch){k.y=topo(ch);k.queda=k.chao?0:-k.vy;k.vy=0;k.coy=.1}else k.coy=(k.coy||0)-dt;k.chao=ch;return ch}
   // correr na direção pedida, com aceleração no chão e no ar
   function corre(k,mx,mz,v,dt,gelo){const a=(k.chao?(gelo?7:46):22)*dt,tx=mx*v,tz=mz*v,dx=tx-k.vx,dz=tz-k.vz,d=Math.hypot(dx,dz);if(d>a){k.vx+=dx/d*a;k.vz+=dz/d*a}else{k.vx=tx;k.vz=tz}
     if(Math.hypot(mx,mz)>.15){const t=Math.atan2(mx,mz);let q=t-k.ry;q=Math.atan2(Math.sin(q),Math.cos(q));k.ry+=q*Math.min(1,dt*13)}}

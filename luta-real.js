@@ -176,7 +176,7 @@ const LREAL=(U,cx)=>{
   const dirB=(J,b,f,lx,ly,lz)=>{vd.set(lx,ly,lz).normalize().applyQuaternion(QT);mira(J,b,f,vd.x,vd.y,vd.z)};
   function lutador(k,t,dt){const n=NOME[k.f],J=MOD[n].J,q=k.pose,e=k.boss?2.5:[1,1,1,1.03,1,1.05,1][k.f],out_=k.dead&&k.volta>0&&k.volta<8;let g=GEN.get(k);if(!g){g=roupa(k.f,k.c);g.gy=1;GEN.set(k,g)}g.ok=true;
     const pisca=k.inv>0&&!k.mv&&!k.dead&&!k.pega&&(t*8.3%1)<.4;g.visible=!pisca&&!out_;if(out_)return;
-    const an=k.m.g.rotation.y,idle=k.po===cx.PO.idle&&!k.dead,res=Math.sin(t*2.4+k.c*1.7),deit=q[11];raiz(k.x,k.y,k.boss?-.8:0,an,e);
+    const an=k.m.g.rotation.y,idle=k.po===cx.PO.idle&&!k.dead,res=Math.sin(t*2.4+k.c*1.7),deit=q[11];raiz(k.x+(k.tm||0),k.y,k.boss?-.8:0,an,e);
     base(J,deit,0,0);QB.setFromEuler(e1.set(deit,0,0,'XYZ'));QT.setFromEuler(e1.set(q[0]+(idle?res*.03:0),q[1],(q[14]||0),'XYZ')).premultiply(QB);
     ge(J,1,q[0]*.5,q[1]*.35);ge(J,2,q[0]*.5+(idle?res*.03:0),q[1]*.65);ge(J,3,-q[0]*.3+.04,-q[1]*.35);ge(J,4,-q[0]*.3+(k.dead?-.2:0),-q[1]*.35+(k.stun>0?Math.sin(t*20)*.1:0));ge(J,5,k.mv&&k.mv[0]==='e'||k.stun>0||k.win?.3:0);
     // braços: d=-1 é o direito, +1 o esquerdo
@@ -186,6 +186,7 @@ const LREAL=(U,cx)=>{
     let mi=1e9;const P=(b,pai,r)=>{pp.copy(J[b]).applyMatrix4(Mt[pai]);mi=Math.min(mi,pp.y-r*e)};P(14,14,.17);P(17,17,.17);for(const b of[14,17]){pp.set(J[b].x,.03,J[b].z+.42).applyMatrix4(Mt[b]);mi=Math.min(mi,pp.y)}if(deit<-.2||q[10]<-.5){P(13,13,.2);P(16,16,.2);P(0,0,.34);P(2,2,.36);P(4,4,.2);P(7,7,.14);P(10,10,.14);P(8,8,.2);P(11,11,.2)}
     const ch=k.air&&!k.dead&&!k.preso?0:1;g.gy+=(ch-g.gy)*Math.min(1,dt*(ch?16:9));const sob=k.preso?0:(k.y-mi)*g.gy;for(let b=0;b<18;b++)Mt[b].elements[13]+=sob;
     const cb_=typeof GENTE==='undefined'?1:GENTE.cab||1;if(cb_!==1)for(const b of[4,5])Mt[b].multiply(m1.makeTranslation(J[4].x,J[4].y-.1,J[4].z)).multiply(m2.makeScale(cb_,cb_,cb_)).multiply(m1.makeTranslation(-J[4].x,-J[4].y+.1,-J[4].z));
+    if(!k.tp)k.tp=[V3(),V3(),V3(),V3()];[[11,0],[8,1],[17,2],[14,3]].forEach(([b,i])=>k.tp[i].copy(J[b]).applyMatrix4(Mt[b]));
     um.set(COL[k.c]).convertSRGBToLinear();if(k.f===2)um.lerp(bran,.72).multiplyScalar(1.5);else if(k.f===6||k.f===5||k.f===4)um.setRGB(1,1,1);else um.multiplyScalar(1.3);const fx=k.fur>0?.35+.2*Math.sin(t*14):k.pim>0?.3:k.fogoT>0?.6:0;
     if(!pisca)poe(n,um,k.stun>.1&&k.hp>0&&(k.stf||0)>0?1.2:fx,true);for(const p of g.p){p.matrix.copy(Mt[p.b]);p.matrixWorldNeedsUpdate=true}
     // itens na mão

@@ -18,7 +18,7 @@ GAMES.tenis=U=>{
   function hit(k,tx,tz,time,ef=0,tp=''){
     last=k.side;bounces=0;live=true;b.ax=ef;b.vx=(tx-b.x)/time-.5*ef*time;b.vz=(tz-b.z)/time;b.vy=(-b.y+.7+.5*G*time*time)/time;b.tp=tp;b.alvo=[tx,tz];
     const tn=-b.z/b.vz;if(tn>0){const y=b.y+b.vy*tn-.5*G*tn*tn;if(y<4.100)b.vy+=(4.100-y)/tn}
-    k.sw=.34;k.arm=null;troca++;sfx(tp==='super'?160:tp==='lob'?380:520,tp==='super'?60:200,tp==='super'?.3:.09,'triangle',.32);hiss(.06,.25,3000);FX.emit(b.x,b.y,b.z,{n:tp==='super'?26:7,cor:tp==='super'?0xff8a2a:0xffffff,esp:tp==='super'?12:6,vida:.35,tam:.7});if(k.p)k.p.bz+=tp==='super'?1:0}
+    k.sw=.34;k.arm=null;troca++;sfx(tp==='super'?160:tp==='lob'?380:520,tp==='super'?60:200,tp==='super'?.3:.09,'triangle',.32);U.impacto(tp==='super'?.9:.3,tp==='super'?.09:.022);FX.emit(b.x,b.y,b.z,{n:tp==='super'?26:7,cor:tp==='super'?0xff8a2a:0xffffff,esp:tp==='super'?12:6,vida:.35,tam:.7});if(k.p)k.p.bz++}
   function serve(k,dx=0,pw=.6){const d=dir(k.side);b.x=k.x;b.y=7;b.z=k.z-d*1.500;troca=0;hit(k,clamp(dx*11+rand(-3,3),-12,12),-d*rand(20,30),1.250-pw*.45);k.z-=d;wait=0}
   // resolve um golpe: tp = forte, efeito, lob ou super; dx = para onde (-1 a 1, já na visão do mundo)
   function golpe(k,pw,tp,dx,fundo=0){
