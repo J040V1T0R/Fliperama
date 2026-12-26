@@ -17,10 +17,10 @@ const BASE3D=(U,op)=>{
   if(lant>.0){vec3 L=(viewMatrix*vec4(lanP,1.)).xyz+vViewPosition;float d2=dot(L,L),d=sqrt(d2);L/=d;float k=dot(-L,(viewMatrix*vec4(lanD,0.)).xyz);float a=lant*(smoothstep(.72,.95,k)*.55+smoothstep(.93,.995,k)*1.1)/(1.+d2*.0028);a*=smoothstep(.2,3.,d)*.9+.1;if(a>.003){q.color=vec3(1.,.95,.84)*a*2.3;q.direction=L;RE_Direct(q,geometry,material,reflectedLight);}}
   if(clar.w>.0){vec3 L=(viewMatrix*vec4(clar.xyz,1.)).xyz+vViewPosition;float d2=dot(L,L);q.color=vec3(1.,.66,.3)*clar.w/(1.+d2*.03);q.direction=normalize(L);RE_Direct(q,geometry,material,reflectedLight);}
   }`;
-  const GL_UN=`uniform vec3 lP[${NL}];uniform vec3 lC[${NL}];uniform float lF[${NL}];uniform float lant;uniform vec3 lanP,lanD;uniform vec4 clar;uniform float tempo,molha;\n`;let chN=0;
+  const GL_UN=`uniform vec3 lP[${NL}];uniform vec3 lC[${NL}];uniform float lF[${NL}];uniform float lant;uniform vec3 lanP,lanD;uniform vec4 clar;uniform float tempo,molha;\n`;
   function ilumina(m,ex){m.onBeforeCompile=s=>{Object.assign(s.uniforms,un,m.un||{});let f=GL_UN+s.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+GL_LUZ);
       if(m.normalMap)f=f.replace('#include <roughnessmap_fragment>','vec4 nr=texture2D(normalMap,vUv);float roughnessFactor=roughness*nr.b;').replace('#include <normal_fragment_maps>','vec3 mapN;mapN.xy=(nr.rg*2.-1.)*normalScale;mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));normal=perturbNormal2Arb(-vViewPosition,normal,mapN,faceDirection);');
-      s.fragmentShader=f;ex?.(s)};const c=ex?'b'+NL+(op.alcance||'')+'x'+chN++:'b'+NL+(op.alcance||'')+!!m.normalMap;m.customProgramCacheKey=()=>m.chave||c;return m}
+      s.fragmentShader=f;ex?.(s)};const c=ex?'b'+NL+(op.alcance||'')+'x'+(BASE3D.chN=(BASE3D.chN||0)+1):'b'+NL+(op.alcance||'')+!!m.normalMap;m.customProgramCacheKey=()=>m.chave||c;return m}
   const mat=(n,o={},ex)=>ilumina(new T.MeshStandardMaterial({vertexColors:true,map:n?tx(n,true):null,normalMap:n?tx(n+'_n'):null,roughness:1,metalness:0,envMapIntensity:1,...o}),ex);
   // materiais só são criados quando alguém usa
   const FM={calcada:()=>mat('calcada'),tijolo:()=>mat('tijolo'),tijolo2:()=>mat('tijolo2'),reboco:()=>mat('reboco'),concreto:()=>mat('concreto'),pintado:()=>mat('pintado',{metalness:.25}),casca:()=>mat('casca'),tabua:()=>mat('tabua'),aco:()=>mat('aco',{metalness:.85}),polimero:()=>mat('polimero'),madeira:()=>mat('madeira',{roughness:.75}),rocha:()=>mat('rocha'),arenito:()=>mat('arenito'),musgo:()=>mat('musgo'),neve:()=>mat('neve'),terra:()=>mat('terra'),areia:()=>mat('areia'),relva:()=>mat('relva'),
@@ -125,4 +125,4 @@ const BASE3D=(U,op)=>{
   return{S,V3,lin,H,celular,tx,LZ,un,ilumina,mat,MT,TILE,cx_,bx,cl,esf,tr,lat,pf,cano,junta,monta,luz,lote,copias,sol,sd,hemi,segue,MOD,personagem,modelo,Mt,raiz,ge,base,mira,grava,poe,comeca,fechaLote,PAI,BR,FX,solta,marca,poeMarca,clarao,halo,liga,alivia,get nivel(){return nivel},carrega,conta,relogio,aca,fxT,set alt(f){alt=f}}};
 BASE3D.onde={};
 for(const n of'ceudia ceufogo ceuneve grama rocha arenito neve musgo areia relva terra lava lava_b pneu folhas torcida piloto'.split(' '))BASE3D.onde[n]='kreal/';
-for(const n of'aventureiro ela'.split(' '))BASE3D.onde[n]='dreal/';
+for(const n of'aventureiro ela maoR maoP'.split(' '))BASE3D.onde[n]='dreal/';
