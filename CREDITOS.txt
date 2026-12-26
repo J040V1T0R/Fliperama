@@ -1,0 +1,4 @@
+Corpos, pele, roupas e cabelos do visual realista: MakeHuman e o pacote ara3d-data, domínio público (CC0).
+Texturas de casca de árvore, madeira e tábua: ambientCG e Poly Haven, domínio público (CC0).
+Bibliotecas: three.js r128, PeerJS 1.5.4 e qrcode-generator 1.4.4 (licença MIT).
+Todo o resto foi feito para este jogo.
