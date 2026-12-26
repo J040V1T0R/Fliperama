@@ -66,6 +66,8 @@ ul,ol{list-style:none;margin:0 0 14px;padding:0}
 body.replay:after,body.replay:before,body.final:before{z-index:2}body.final #big{transform:translateY(-30vh)}
 body.real:not(.r-escuro) .v:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0000 52%,#000000b0 118%)}body.real .v,body.real .hint{text-shadow:0 1px 4px #000c,0 0 2px #000}body.real .vida{border:1px solid #ffffff55;border-radius:3px;height:12px;background:#0009}body.real .cross{width:16px;height:16px;margin:-8px;border-width:1.5px;opacity:.85;box-shadow:none}body.real .cross:after{left:5.500px;top:5.500px}body.real .lista{background:#0b0d11d9;border-radius:4px}
 #vi{color:var(--y);font-size:14px}
+.nit{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(34%,250px);height:18px;border-radius:9px;background:#0008;overflow:hidden;border:2px solid #fff8}.nit i{position:absolute;inset:0;background:linear-gradient(90deg,#2f7fe0,#5be6ff);transform-origin:left;transform:scaleX(0)}.nit b{position:absolute;inset:0;text-align:center;font-size:11px;line-height:15px;letter-spacing:.1em}.nit.on{border-color:#ffd23a;animation:nitp .5s infinite alternate}.nit.on i{background:linear-gradient(90deg,#ff8a20,#ffe27a)}@keyframes nitp{to{box-shadow:0 0 18px #ffb52a}}
+.lam{position:absolute;inset:0;opacity:0;overflow:hidden}.lam i{position:absolute;background:#38230f;box-shadow:inset 3px 4px 7px #7a532b66,inset -4px -5px 8px #1a0f06aa}body.solo .nit{bottom:46px}
 body.r-ponta #cv{transform:rotate(180deg)}body.r-escuro .v:before,body.r-escuro #hud:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,#0000 16%,#05030df2 46%)}body.r-escuro:has(.v) #hud:before{display:none}#sx{font-size:22px;font-weight:800;color:#7dff9a}
 body.replay:after{content:'REPLAY';position:fixed;left:24px;top:20px;font-weight:800;font-size:clamp(22px,4vh,40px);color:#fff;background:#e8352c;border-radius:10px;padding:4px 16px;animation:pis 1s infinite}body.replay:before{content:'';position:fixed;inset:0;border:solid #0f0c16;border-width:7vh 0;pointer-events:none}@keyframes pis{50%{opacity:.45}}
 body.final:before{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 52%,#fff0 0 4deg,#ffffff55 4.500deg 6deg,#fff0 7deg 11deg);-webkit-mask:radial-gradient(circle at 50% 52%,#0000 32%,#000 68%);mask:radial-gradient(circle at 50% 52%,#0000 32%,#000 68%);animation:gir .5s steps(4) infinite}@keyframes gir{to{transform:rotate(12deg) scale(1.15)}}
@@ -159,7 +161,7 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
   <div id="lobby" class="panel"><h1>Fliperama</h1><div id="gm"></div><div class="two">
     <div id="qr"></div>
     <div><p id="net">Conectando…</p><p id="cod" hidden></p><ul id="pl"></ul>
-      <div class="row"><button id="start">Começar</button><button id="nj" style="background:#ff4fa3;color:#fff">Noite de jogos</button><button id="so" class="alt" hidden>Jogar só neste celular</button><button id="kb" class="alt">Entrar com teclado</button><button id="dif" class="alt">Rivais: normal</button><button id="opt" class="alt" hidden></button><button id="vis" class="alt" hidden>Visual</button></div>
+      <div class="row"><button id="start">Começar</button><button id="nj" style="background:#ff4fa3;color:#fff">Noite de jogos</button><button id="so" class="alt" hidden>Jogar só neste celular</button><button id="kb" class="alt">Entrar com teclado</button><button id="dif" class="alt">Rivais: normal</button><button id="opt" class="alt" hidden></button><button id="opt2" class="alt" hidden></button><button id="vis" class="alt" hidden>Visual</button></div>
       <p id="vi" hidden></p><p id="keys"></p><p id="off" hidden></p></div></div></div>
   <div id="end" class="panel" hidden><p id="wr" hidden></p><h1 id="win"></h1><ol id="rk"></ol><div class="row"><button id="again">Jogar de novo</button><button id="back" class="alt">Voltar ao menu</button></div></div>
   <div id="noite" class="panel" hidden><h1>Noite de jogos</h1><p>Vários jogos sorteados, um placar só. A última rodada vale o dobro. No fim, o campeão sobe no pódio.</p><p><b>Quais jogos entram?</b></p><div id="ng"></div><p><b>Extras entre as rodadas</b></p><div class="row" id="nb" style="margin-bottom:12px"></div><p><b>Quantas rodadas?</b></p><div class="row" id="nr"></div><div class="row" style="margin-top:16px"><button id="nv">Começar a noite</button><button id="nx" class="alt">Voltar</button></div></div>
@@ -198,7 +200,7 @@ body.solo .v .mun,body.solo .hint{display:none}body.solo #map{left:8px!important
 <div id="dica" hidden><h2>Tela cheia no iPhone</h2><p>O iPhone só tira a barra do navegador quando o jogo abre por um ícone. É uma vez só:</p><ol><li><b>1.</b> No Safari, toque em Compartilhar.</li><li><b>2.</b> Toque em Adicionar à Tela de Início.</li><li><b>3.</b> Abra o Fliperama pelo ícone novo.</li><li><b>4.</b> Digite o código <b id="dc"></b></li></ol><button id="dk">Jogar assim mesmo</button></div>
 <div id="sb"><button id="sm">Menu</button><button id="si">Inclinar: não</button></div><div id="gira">Vire o celular de lado</div>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script>const GAMES={};</script><script src="gfx.js"></script><script src="som.js"></script><script src="gente.js"></script><script src="base.js"></script><script src="kart.js"></script><script src="luta.js"></script><script src="ps1.js"></script><script src="sinuca.js"></script><script src="tenis.js"></script><script src="boliche.js"></script><script src="tiro.js"></script><script src="real.js"></script><script src="zumbi.js"></script><script src="assalto.js"></script><script src="cozinha.js"></script><script src="moles.js"></script><script src="tanque.js"></script><script src="corrida.js"></script><script src="dupla.js"></script><script src="podio.js"></script><script src="mini.js"></script>
+<script>const GAMES={};</script><script src="gfx.js"></script><script src="som.js"></script><script src="gente.js"></script><script src="base.js"></script><script src="base3d.js"></script><script src="kart-real.js"></script><script src="kart.js"></script><script src="luta.js"></script><script src="ps1.js"></script><script src="sinuca.js"></script><script src="tenis.js"></script><script src="boliche.js"></script><script src="tiro.js"></script><script src="real.js"></script><script src="zumbi.js"></script><script src="assalto.js"></script><script src="cozinha.js"></script><script src="moles.js"></script><script src="tanque.js"></script><script src="corrida.js"></script><script src="dupla.js"></script><script src="podio.js"></script><script src="mini.js"></script>
 <script>{
 const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),num=v=>Number.isFinite(+v)?+v:0;
 const PRE='kart-jv-',OPT=window.__peerOpts||{},COL=['#ffc531','#2f7fe0','#e23b2e','#3fae49','#9b5de0','#f07fb0'];
@@ -210,6 +212,9 @@ const ITEMS={ // nome, o que faz, desenho
   trio:['Trio','três mísseis','<path fill="#e23b2e" d="M12 14q5 8 4 22H8q-1-14 4-22zM36 14q5 8 4 22h-8q-1-14 4-22z"/><path fill="#fff" d="M24 5q6 10 5 26H19Q18 15 24 5z"/><path fill="#ffc531" d="M9 38h6l-3 7zM33 38h6l-3 7zM20 33h8l-4 10z"/>'],
   bomba:['Bomba','joga lá na frente','<circle cx="22" cy="29" r="15" fill="#2b2f3a" stroke="#fff" stroke-width="2"/><path stroke="#fff" stroke-width="3" fill="none" d="M31 17q3-8 9-7"/><circle cx="41" cy="9" r="5" fill="#ffc531"/>'],
   estrela:['Estrela','invencível e mais rápido','<path fill="#ffd23a" stroke="#fff" stroke-width="2" d="m24 3 6 14 15 1-11 10 3 15-13-8-13 8 3-15L3 18l15-1z"/>'],
+  lama:['Lama','suja a tela de quem está na frente','<path fill="#8a5a34" d="M8 22q-4-10 7-11 3-9 12-4 10-4 12 6 8 5 1 13 3 11-8 10-5 9-12 2-12 3-9-8-6-3-3-8z"/><circle cx="18" cy="20" r="3" fill="#b07a4a"/><circle cx="30" cy="27" r="4" fill="#b07a4a"/><circle cx="41" cy="39" r="3" fill="#8a5a34"/>'],
+  gancho:['Gancho','puxa você até o da frente e rouba o item','<path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M24 14v17q0 9-8 9t-8-8"/><path fill="#fff" d="m2 34 7-11 6 11z"/><circle cx="24" cy="9" r="5" fill="none" stroke="#ffc531" stroke-width="4"/><path stroke="#ffc531" stroke-width="3" stroke-dasharray="4 3" d="M29 9h17"/>'],
+  choque:['Choque','derruba quem estiver perto','<circle cx="24" cy="24" r="19" fill="none" stroke="#5be6ff" stroke-width="4" stroke-dasharray="9 5"/><circle cx="24" cy="24" r="12" fill="#2f7fe0"/><path fill="#ffd23a" d="m26 13-9 13h6l-2 9 10-13h-6z"/>'],
   raio:['Raio','encolhe todos os outros','<path fill="#ffc531" stroke="#b5441f" stroke-width="2" d="M28 2 9 27h12l-4 19 21-27H26z"/>']};
 const icon=k=>`<svg viewBox="0 0 48 48">${ITEMS[k][2]}</svg>`;
 // Para somar um jogo novo: crie o arquivo dele e uma linha aqui.
@@ -220,7 +225,7 @@ const CAT=[
   {id:'corrida',name:'Obstáculos',sub:'Corra, pule e empurre',btn:[],joy:1,tilt:'Corra até a chegada',keys:{' ':0,j:1,k:2},opt:['Percurso',['Doces','Gelo','Vulcão','Último de pé']],help:'Teclado: W A S D corre, Espaço pula, J mergulha, K empurra. As pistas mudam a cada partida.',pic:'<path fill="#ff5fa8" d="M4 36h12v8H4zM18 29h12v15H18zM32 21h12v23H32z"/><circle cx="24" cy="9" r="5" fill="#ffc531"/><path stroke="#ffc531" stroke-width="4.500" stroke-linecap="round" d="M23 14l-3 8 7 4M20 22l-8 4M22 16l8 1"/>'},
   {id:'dupla',name:'Dupla',sub:'Aventura para dois',btn:[],joy:1,tilt:'Um ajuda o outro',keys:{' ':0,j:1,k:2},opt:['Capítulo',['1. Oficina','2. Jardim gelado','3. Nas nuvens','4. Rei Sucata']],help:'Teclado: W A S D anda, Espaço pula, segure J para usar o poder, K chama o parceiro. Sozinho, um robô joga com você.',pic:'<circle cx="16" cy="13" r="7" fill="#4fc3ff"/><circle cx="33" cy="13" r="7" fill="#ff8a3a"/><path fill="#4fc3ff" d="M8 40V28q0-7 8-7t8 7v12z"/><path fill="#ff8a3a" d="M25 40V28q0-7 8-7t8 7v12z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M20 31h9"/>'},
 
-  {id:'kart',name:'Kart',opt:['Pista',['Vale','Deserto','Cidade','Batalha']],sub:'Corrida com itens',btn:['Freio','Item','Drift','Câmera'],shake:1,tilt:'Incline para virar',fig:['Normal','Veloz','Demolidor','Bruto'],fn:'Kart',keys:{ArrowDown:0,' ':1,Shift:2,c:3},help:'Teclado: setas dirigem, Shift faz drift, Espaço usa o item, C troca para a visão do volante. No ar, Espaço faz manobra. Clique no jogador para trocar o kart.',
+  {id:'kart',name:'Kart',opt:['Pista',['Vale','Deserto','Cidade','Batalha','Neve','Vulcão']],opt2:['Modo',['Corrida','Eliminação','Copa']],sub:'Corrida com itens',btn:['Freio','Item','Drift','Câmera','Nitro'],shake:1,tilt:'Incline para virar',fig:['Normal','Veloz','Demolidor','Bruto'],fn:'Kart',keys:{ArrowDown:0,' ':1,Shift:2,c:3,x:4},help:'Teclado: setas dirigem, Shift faz drift, Espaço usa o item, X solta o nitro, C troca para a visão do volante. Drift, moedas e manobras enchem o nitro. Clique no jogador para trocar o kart.',
    pic:'<path fill="#e23b2e" d="M6 26h36l-4-9H22l-4-6h-6l2 6H6z"/><circle cx="14" cy="32" r="7" fill="#222"/><circle cx="35" cy="32" r="7" fill="#222"/><circle cx="14" cy="32" r="2.500" fill="#fff"/><circle cx="35" cy="32" r="2.500" fill="#fff"/><circle cx="19" cy="10" r="5" fill="#ffc531"/>'},
   {id:'luta',name:'Luta',sub:'Todos contra todos',btn:['Pular','Soco','Chute','Defender','Especial'],shake:4,tilt:'Incline para andar',fig:['Max','Bia','Léo','Bruno','Kira','Titã'],opt:['Arena',['Praça','Telhado','Vulcão','Chefão']],keys:{ArrowUp:0,z:1,x:2,ArrowDown:3,' ':4},help:'Teclado: setas andam e pulam, seta para baixo defende, Z soco, X chute, Espaço especial. Defender + soco agarra. Clique no jogador para trocar o lutador.',
    pic:'<path fill="#e23b2e" d="M10 14q0-9 10-9h10q10 0 10 10v8q0 8-8 9H16q-6 0-6-6z"/><path fill="#b52a20" d="M10 18q-6 0-6 5t7 5h9v-6h-8z"/><path fill="#fff" d="M14 34h20v9H14z"/><path stroke="#2f7fe0" stroke-width="3" d="M14 38.500h20"/>'},
@@ -306,7 +311,7 @@ function controller(){
     if(bz!==null&&p.bz!==bz)navigator.vibrate?.([80,30,60]);bz=p.bz;
     const x=p.x||{},ant=live;live=p.st==='race'||p.st==='count';if(SOLO)document.body.classList.toggle('jogando',!!p.x&&live);if(live&&!ant)zero=raw;
     if(g.id==='kart'&&x.it!==item){item=x.it;const I=Object.hasOwn(ITEMS,item||'')&&ITEMS[item];$('b1').innerHTML=I?icon(item)+I[0]+`<small>${I[1]}</small>`:item==='?'?'Sorteando…':'Item'}
-    $('ps').hidden=!live||!x.t1;$('ps').textContent=x.t1||'';$('nm').hidden=live;$('b4').hidden=!live||!x.sp;
+    $('ps').hidden=!live||!x.t1;$('ps').textContent=x.t1||'';$('nm').hidden=live;$('b4').hidden=!live||!x.sp;$('b4').textContent=x.sn||'Especial';
     {const j=live?x.mode:g.joy&&g.jm?'joy':null;if(j!==jx&&live){jx=j;if(!SOLO&&(emCheia()||PWA))vira(modo())}}joy(live&&x.mode==='joy',x);$('go').hidden=seen||noSensor||!!g.joy&&!g.tool;const rd=seen||noSensor||g.id==='ps1'||g.joy&&!g.tool;tool(g,p,x);$('run').hidden=$('oth').hidden=live||!rd;$('run').textContent=p.nt?p.nt[1]:p.st==='end'?'Jogar de novo':'Começar';if(p.nt)$('oth').hidden=true;
     $('fig').hidden=live||!g.fig;if(g.fig)$('fig').textContent=(g.fn||'Lutador')+': '+g.fig[p.f%g.fig.length];$('wheel').style.display=(live||!rd)&&g.id!=='ps1'&&!g.tool&&!g.joy?'':'none';
     const pad=g.id==='ps1'&&live;if(pad!==!$('pad').hidden){$('pad').hidden=!pad;if(!pad){touches.clear();paint()}}
@@ -465,23 +470,24 @@ async function screenSide(){
     board(rows){let e=$('bd');if(!e){e=document.createElement('div');e.id='bd';$('hud').append(e)}const h=JSON.stringify(rows);if(e._h===h)return;e._h=h;e.replaceChildren(...rows.map(k=>{const d=document.createElement('div'),n=document.createElement('small'),b=document.createElement('b'),s=document.createElement('small');n.textContent=k.name;n.style.color=COL[k.c];b.textContent=k.val;s.textContent=k.sub||'';d.className=k.on?'on':'';d.append(n,b,s);return d}))},
     hint(t){let e=$('hud').querySelector(':scope>.hint');if(!e){e=document.createElement('div');e.className='hint';$('hud').append(e)}if(e.textContent!==t)e.textContent=t}};
   const size=()=>{R.setSize(innerWidth,innerHeight,false);cur?.layout?.()};addEventListener('resize',size);
-  const opt=()=>{$('opt').hidden=!cat.opt;if(cat.opt)$('opt').textContent=cat.opt[0]+': '+cat.opt[1][cat.on||=0]};
+  const opt=()=>{$('opt').hidden=!cat.opt;if(cat.opt)$('opt').textContent=cat.opt[0]+': '+cat.opt[1][cat.on||=0];$('opt2').hidden=!cat.opt2;if(cat.opt2)$('opt2').textContent=cat.opt2[0]+': '+cat.opt2[1][cat.on2||=0]};$('opt2').onclick=()=>{cat.on2=((cat.on2||0)+1)%cat.opt2[1].length;opt();$('opt2').blur()};
   $('opt').onclick=()=>{cat.on=(cat.on+1)%cat.opt[1].length;opt();cur.option?.(cat.on);$('opt').blur()};
   function select(g){cur?.stop();$('hud').replaceChildren();cat=g;cur=made[g.id]||(made[g.id]=GAMES[g.id](U));$('keys').textContent=g.help;opt();if(SOLO)$('keys').textContent='Os botões aparecem por cima do jogo. Deite o celular.'+(g.fig?' Toque no seu nome para trocar '+(g.fn?'o kart':'o lutador')+'.':'');[...$('gm').children].forEach((b,i)=>b.className=CAT[i]===g?'on':'');list();size();visual()}
   $('gm').replaceChildren(...CAT.map(g=>{const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 48 48">${g.pic}</svg><span>${g.name}<small>${g.sub}</small></span>`;b.onclick=()=>{select(g);b.blur()};return b}));
   // visual dos Zumbis: realista ou desenho, guardado neste aparelho. Os arquivos só são baixados quando esse jogo é escolhido
-  let visAt='desenho',visQuer='desenho',carregando=false;const gl2=R.capabilities.isWebGL2;
+  const visAt={};let visQuer='desenho',carregando=false;const gl2=R.capabilities.isWebGL2;
   {let g='';try{g=localStorage.zvisual}catch{}visQuer=g||(gl2&&!SOLO&&!matchMedia('(pointer:coarse)').matches?'real':'desenho')}
-  function visTxt(t){const z=cat.id==='zumbi';$('vis').hidden=!z;$('vis').textContent='Visual: '+(visQuer==='real'?'Realista':'Desenho');$('vi').hidden=!z||!t;$('vi').textContent=t||''}
+  const progresso=(a,b)=>visTxt(b?'Preparando o visual realista… '+Math.round(a/b*100)+'%':'');
+  function visTxt(t){const z=!!made[cat.id]?.visual;$('vis').hidden=!z;$('vis').textContent='Visual: '+(visQuer==='real'?'Realista':'Desenho');$('vi').hidden=!z||!t;$('vi').textContent=t||''}
   async function aplicaVis(){
-    if(carregando)return;const n=visQuer,z=made.zumbi;if(!z||n===visAt)return visTxt();carregando=true;
-    try{if(n==='real'){visTxt('Preparando o visual realista…');await new Promise(ok=>setTimeout(ok,60));await z.visual('pre',(a,b)=>visTxt('Preparando o visual realista… '+Math.round(a/b*100)+'%'))}
-      while(!idle())await new Promise(ok=>setTimeout(ok,500)); // só troca fora da partida
-      if(visQuer===n){await z.visual(n);visAt=n;pr=Math.min(devicePixelRatio,1.5);R.setPixelRatio(pr);size();slow=0}visTxt()}
-    catch(e){console.error(e);visQuer=visAt;visTxt(gl2?'Não deu para carregar o visual realista. Tente de novo com internet.':'Este aparelho não aguenta o visual realista.')}
-    carregando=false;if(visQuer!==visAt)aplicaVis()}
-  function visual(){visTxt();if(cat.id==='zumbi')aplicaVis()}
-  const mudaVis=()=>{visQuer=visQuer==='real'?'desenho':'real';try{localStorage.zvisual=visQuer}catch{}aplicaVis()};
+    const id=cat.id,z=made[id];if(!z?.visual)return visTxt();if(carregando)return;const n=visQuer;if(n===(visAt[id]||'desenho'))return visTxt();carregando=true;z.aviso=progresso;
+    try{if(n==='real'){visTxt('Preparando o visual realista…');await new Promise(ok=>setTimeout(ok,60));await z.visual('pre',progresso)}
+      while(!idle()&&id==='zumbi')await new Promise(ok=>setTimeout(ok,500)); // os zumbis só trocam fora da partida
+      if(visQuer===n){await z.visual(n);visAt[id]=n;pr=Math.min(devicePixelRatio,1.5);R.setPixelRatio(pr);size();slow=0}visTxt()}
+    catch(e){console.error(e);visQuer='desenho';try{await z.visual('desenho')}catch{}visAt[id]='desenho';visTxt(gl2?'Não deu para carregar o visual realista. Tente de novo com internet.':'Este aparelho não aguenta o visual realista.')}
+    carregando=false;if(made[cat.id]?.visual&&visQuer!==(visAt[cat.id]||'desenho'))aplicaVis()}
+  function visual(){visTxt();aplicaVis()}
+  const mudaVis=()=>{visQuer=visQuer==='real'?'desenho':'real';try{localStorage.zvisual=visQuer}catch{}visTxt();aplicaVis()};
   $('vis').onclick=()=>{mudaVis();$('vis').blur()};
   const menu=()=>{noite=null;limpaRegra();U.state='lobby';for(const i of['noite','sorte','camp','wr'])$(i).hidden=true;$('again').textContent='Jogar de novo';$('back').textContent='Voltar ao menu';if(cur&&cur!==made[cat.id])select(cat);$('end').hidden=true;$('lobby').hidden=false;list()};
   function begin(){
@@ -558,7 +564,7 @@ async function screenSide(){
       if(d.ev!==p.ev){p.ev=d.ev;if(!idle())cur.shot?.(p)}
       const old=p.n;p.n=n;if(!idle())for(let i=0;i<5;i++)if(n[i]!==old[i])cur.press(p,i);
       if(d.f!==p.fc){p.fc=d.f;if(idle()){p.f=(p.f+1)%(cat.fig?.length||4);list()}}
-      if((d.vs||0)!==p.vs){p.vs=d.vs||0;if(idle()&&!noite&&cat.id==='zumbi')mudaVis()}
+      if((d.vs||0)!==p.vs){p.vs=d.vs||0;if(idle()&&!noite&&made[cat.id]?.visual)mudaVis()}
       if(d.u!==p.u){p.u=d.u;if(idle()&&!noite){menu();select(CAT[(CAT.indexOf(cat)+1)%CAT.length])}}
       if(d.g!==p.g){p.g=d.g;if(idle())avanca()}
       if(typeof d.pong==='number'){const r=performance.now()-d.pong;if(r>=0&&r<3000){p.rtt.push(r);if(p.rtt.length>30)p.rtt.shift()}}
@@ -570,7 +576,7 @@ async function screenSide(){
       if(p.id==='kb')continue;
       if(p.conn&&Date.now()-p.at>4000){const c=p.conn;dropP(p);c.close()}
       if(!p.conn){if(idle()&&Date.now()-p.at>5000){players=players.filter(x=>x!==p);list()}continue}
-      if(p.conn.open)try{p.conn.send({q:++p.q,p:{ping:Math.round(performance.now()),gm:cur===made.mini?'mini':cat.id,st:U.state,c:COL[p.c],f:p.f,bz:p.bz,nt:recado(),vi:cat.id==='zumbi'?visQuer:'',x:idle()?null:cur.info(p)}})}catch{}
+      if(p.conn.open)try{p.conn.send({q:++p.q,p:{ping:Math.round(performance.now()),gm:cur===made.mini?'mini':cat.id,st:U.state,c:COL[p.c],f:p.f,bz:p.bz,nt:recado(),vi:made[cat.id]?.visual?visQuer:'',x:idle()?null:cur.info(p)}})}catch{}
     }
   },100);
   const newCode=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(v=>'abcdefghjkmnpqrstuvwxyz'[v%23]).join('');
@@ -606,7 +612,7 @@ async function screenSide(){
   function frame(now){
     requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;
     if(fli.hold)return;
-    slow=dt>.024?slow+1:Math.max(0,slow-1);if(slow>60&&pr>.7){pr=Math.max(.7,pr-.25);R.setPixelRatio(pr);size();slow=0}else if(slow>90&&cat.id==='zumbi'&&cur.real){cur.real.alivia();slow=0}
+    slow=dt>.024?slow+1:Math.max(0,slow-1);if(slow>60&&pr>.7){pr=Math.max(.7,pr-.25);R.setPixelRatio(pr);size();slow=0}else if(slow>90&&cur.real){cur.real.alivia();slow=0}
     const vv=U.regra==='turbo'&&U.state==='race'?1.35:1;cur.step(dt*vv);cur.draw(now,dt);trilha();
   }
   window.fli={};select(CAT[0]);
