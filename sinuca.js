@@ -61,7 +61,7 @@ GAMES.sinuca=U=>{
   const eixo=new T.Vector3(),qq=new T.Quaternion();
   return{
     begin(ps){rivais.forEach(k=>{S.remove(k.g);k.livre()});rivais.length=0;pl=ps.map(p=>p.k={p,c:p.c,name:nameOf(p),pts:0});if(pl.length<2)pl.push({c:[2,1,0,3].find(c=>c!==ps[0].c),name:'Computador',pts:0});turn=0;N=U.noite?5:9;
-      pl.forEach((k,i)=>{const m=boneco({pele:[0xf0b48a,0xb87748,0xf2c39a,0x8d5a3b][i],cab:['bone','rabo','espeto','black'][i],cabelo:[COL[k.c],0x2b1712,0xd97a2a,0x1c1410][i],blusa:new T.Color(COL[k.c]).getHex(),calca:0x2b3048},U.FINA);m.g.scale.setScalar(15.5);const t=out(new T.Mesh(mg([[cyl(.05,.09,4.2),0xe8bd7a,0,.5,0]]),VM));t.position.set(.95,1.6,.35);m.g.add(t);S.add(m.g);k.m=m;rivais.push(m)});
+      pl.forEach((k,i)=>{const m=boneco(U.meu(k.p,{pele:[0xf0b48a,0xb87748,0xf2c39a,0x8d5a3b][i],cab:['bone','rabo','espeto','black'][i],cabelo:[COL[k.c],0x2b1712,0xd97a2a,0x1c1410][i],blusa:new T.Color(COL[k.c]).getHex(),calca:0x2b3048}),U.FINA);m.g.scale.setScalar(15.5);const t=out(new T.Mesh(mg([[cyl(.05,.09,4.2),0xe8bd7a,0,.5,0]]),VM));t.position.set(.95,1.6,.35);m.g.add(t);S.add(m.g);k.m=m;rivais.push(m)});
       const set=[[0,0],[1,-1],[1,1],[2,-2],[2,0],[2,2],[3,-1],[3,1],[4,0]],order=[1,2,3,4,9,5,6,7,8];
       balls.forEach(b=>{b.out=true;b.fall=0;b.vx=b.vz=0});balls[0].out=false;balls[0].x=-25;balls[0].z=rand(-.5,.5);set.slice(0,N===5?6:9).forEach(([i,j],n)=>{if(N===5&&n===3)return;const b=balls[order[n]];b.out=false;b.x=18+i*r*1.76;b.z=j*r*1.02});
       U.state='race';$('hud').replaceChildren();startTurn()},

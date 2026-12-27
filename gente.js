@@ -12,6 +12,8 @@ const GENTE=X=>{
     bone:c=>[[touca(.57,1.45),c,0,.44,-.03],[egg(.36,.05,.34),c,0,.6,.56,.12,0,0],[ball(.07),0xffffff,0,1,-.03]],
     capacete:c=>[[touca(.64,1.6),c,0,.42,-.02],[tor(.62,.06),0x222831,0,.42,-.02,H,0,0]],
     palha:c=>[[cyl(.95,.95,.07,20),c,0,.68,-.02],[cyl(.42,.55,.42),c,0,.9,-.02],[cyl(.56,.56,.12),0xb23a2a,0,.76,-.02]]};
+  // o personagem que a pessoa montou entra por cima da roupa do jogo; sem personagem, fica o boneco do jogo
+  const meu=(p,o,m)=>p?.av?AVA.veste(X,p.av,o,m):o;
   // geometria de cada parte do corpo
   function partes(o){
     o={pele:0xf0b48a,cabelo:0x3a2418,cab:'curto',blusa:0x3b7be0,calca:0x2e3a55,sapato:0x22242c,luva:null,manga:1,w:1,olho:0x20232c,...o};const{w,pele:s,blusa:b,calca:p}=o,hand=o.luva??s;
@@ -54,5 +56,5 @@ const GENTE=X=>{
         const a=new T.Vector3(x+s*.12,y-.06,z+.12),b=new T.Vector3(...cot),p=a.clone().lerp(b,.4),q=a.clone().lerp(b,1.9);L.push([tubo(p.toArray(),q.toArray(),.17,.25),manga],[tubo(a.clone().lerp(b,.34).toArray(),a.clone().lerp(b,.42).toArray(),.185,.185),0x4a3322])};
     mao(d,1,[d[0]+.3,d[1]-.42,d[2]+.5]);mao(e,-1,[e[0]-.42,e[1]-.42,e[2]+.5]);return mcache[id]=mg(L)};
   const cache={},arma=n=>cache[n]||(cache[n]=mg(ARMA[n]));
-  return{partes,boneco,arma,maos};
+  return{meu,partes,boneco,arma,maos};
 };

@@ -83,7 +83,7 @@ GAMES.corrida=U=>{
   function begin(ps){$('hud').replaceChildren();cena(ME.on||0);t=-3.400;cont=4;chegou=0;acabou=0;primeiro=0;
     const cs=ps.map(p=>p.c),li=[...ps];for(let c=0;li.length<6;c++)if(!cs.includes(c))li.push({c,bot:1});
     K=li.map((p,i)=>{const h=!p.bot,k={p:h?p:null,c:p.c,name:h?nameOf(p):B.NOMES[(p.c+i)%8],x:(i-2.500)*1.900,y:.02,z:1.500,vx:0,vy:0,vz:0,ry:Math.PI,r:.45,h:1.900,tonto:0,inv:0,mer:0,dm:0,de:0,em:0,buf:0,coy:0,wk:0,zmin:2,pista:(i-2.500)*1.300+rand(-.5,.5),no:[.55,.78,.95][U.level]*rand(.92,1.04),pn:0,vel:h?1:[.84,.93,1][U.level]*rand(.95,1.03),cam:0,cy:0,chao:null};
-      if(ult){const a=i/6*6.283;k.x=Math.sin(a)*7;k.z=Math.cos(a)*7;k.ry=a+Math.PI;k.y=.1}k.m=B.pessoa(p.c,.5);k.so=B.sombra(S,.55);S.add(k.m.g);if(h)p.k=k;return k});
+      if(ult){const a=i/6*6.283;k.x=Math.sin(a)*7;k.z=Math.cos(a)*7;k.ry=a+Math.PI;k.y=.1}k.m=B.pessoa(p.c,.5,{},h?p:null);k.so=B.sombra(S,.55);S.add(k.m.g);if(h)p.k=k;return k});
     V=B.telas(ps.length);U.state='race';mov.forEach(s=>mexe(s,0))}
   function mexe(s,dt){const x=s.x,y=s.y,z=s.z;s.mov?.(s);if(dt){s.dx=s.x-x;s.dy=s.y-y;s.dz=s.z-z;s.giro=(s.vel||0)*dt}s.m.position.set(s.x,s.y,s.z);if(s.vel)s.m.rotation.y+=s.vel*dt}
   function termina(){const o=[...K].sort((a,b)=>(a.pos||99)-(b.pos||99)||(ult?b.vida-a.vida:a.z-b.z));o.forEach((k,i)=>k.pos||=i+1);U.finish(o[0].name+(ult?' ficou de pé!':' venceu!'),o.map(k=>({c:k.c,name:k.name,val:ult?(k.fora?Math.round(k.vida)+' s':'Até o fim'):k.fim?k.tf.toFixed(1)+' s':'Não chegou',me:!!k.p})))}
@@ -125,7 +125,7 @@ GAMES.corrida=U=>{
     if(!S){cena(ME.on||0)}mar.material.map.offset.y=now/90000;
     if(inst.length)for(const[q,l]of inst){for(const s of l){if(s.off&&s.qy<-12)q.setMatrixAt(s.i,sai);else q.setMatrixAt(s.i,M4.makeTranslation(s.x,s.y+(s.off?s.qy:s.tq>0?Math.sin(now/14)*.06-.12:0),s.z))}q.instanceMatrix.needsUpdate=true}
     for(const k of K){const m=k.m,v=Math.hypot(k.vx,k.vz);m.g.position.set(k.x,k.y,k.z);m.g.rotation.y=k.ry;k.wk+=v*dt*1.250;let p;
-      if(k.fim&&k.vit>.5){p=PO.vit;m.g.position.y+=Math.abs(Math.sin(now/160+k.c))*.5;m.g.rotation.y=0}else if(k.tonto>0)p=PO.tonto;else if(k.mer>0)p=PO.mergulho;else if(k.em>0)p=PO.empurra;else if(!k.chao)p=k.vy>-6?PO.ar:PO.cai;else p=v>.8?B.anda(k.wk,Math.min(1,v/7)):PO.parado;
+      if(k.fim&&k.vit>.5){const da=k.p?.av?AVA.danca(k.p.av,now/1000):null;p=da?da.j:PO.vit;m.g.position.y+=da?da.y*.5:Math.abs(Math.sin(now/160+k.c))*.5;m.g.rotation.y=da?da.g:0}else if(k.tonto>0)p=PO.tonto;else if(k.mer>0)p=PO.mergulho;else if(k.em>0)p=PO.empurra;else if(!k.chao)p=k.vy>-6?PO.ar:PO.cai;else p=v>.8?B.anda(k.wk,Math.min(1,v/7)):PO.parado;
       {const e=1+(k.esm||0),l=1/Math.sqrt(e);m.g.scale.set(l,e,l)}B.pose(m,p,dt,k.mer>0?30:18);const tr=k.mer>0?H*.92:k.tonto>0?-.9:Math.min(.22,v*.022);m.b.rotation.x+=(tr-m.b.rotation.x)*Math.min(1,dt*14);m.b.rotation.z=k.tonto>0?Math.sin(now/60)*.25:0;m.b.position.y=k.mer>0&&k.chao?.7:1.520;
       m.g.visible=!k.fora&&!(k.inv>0&&k.tonto<=0&&(now/80|0)%2&&!k.fim);const c=!k.fora&&chaoEm(sol,k.x,k.z,k.y,.1);k.so.visible=!!c;if(c)k.so.position.set(k.x,topo(c)+.07,k.z)}
     if(U.state!=='race'){const a=U.full();cam.aspect=a;cam.fov=52;cam.updateProjectionMatrix();if(ult){cam.position.set(Math.sin(now/6000)*26,11,Math.cos(now/6000)*26);cam.lookAt(0,-3,0)}else{const z=((now/260)%Math.max(30,-fimZ-10)),s=segs.find(s=>-z<=s.z0&&-z>s.z1-6);cam.position.set(13,15+(s?.y0||0),-z+13);cam.lookAt(0,(s?.y0||0),-z-4)}R.render(S,cam);return}

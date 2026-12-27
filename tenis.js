@@ -47,7 +47,7 @@ GAMES.tenis=U=>{
   return{
     begin(ps){for(const k of pl){S.remove(k.m.g,k.so);k.m.livre()}$('hud').replaceChildren();VIT=U.noite?1:2;
       pl=ps.map(p=>p.k={p,c:p.c,name:nameOf(p)});const free=[0,1,2,3].filter(c=>!ps.some(p=>p.c===c)),need=pl.length===1?1:pl.length%2;for(let i=0;i<need;i++)pl.push({c:free[i],name:B.NOMES[free[i]]});
-      pl.forEach((k,i)=>{k.side=i%2;const two=pl.length>2;k.home=two?(i<2?-7:7):0;Object.assign(k,{x:k.home,z:dir(k.side)*32,vx:0,vz:0,sw:0,sup:0,arm:null,er:0,mer:0,wk:0,ft:0,hu:0,seg:0});k.m=B.pessoa(k.c,1.250,{calca:0xffffff,bermuda:1});k.m.j[1].add(out(new T.Mesh(raq,VM)));k.so=B.sombra(S,1.300);S.add(k.m.g)});
+      pl.forEach((k,i)=>{k.side=i%2;const two=pl.length>2;k.home=two?(i<2?-7:7):0;Object.assign(k,{x:k.home,z:dir(k.side)*32,vx:0,vz:0,sw:0,sup:0,arm:null,er:0,mer:0,wk:0,ft:0,hu:0,seg:0});k.m=B.pessoa(k.c,1.250,{calca:0xffffff,bermuda:1},k.p);k.m.j[1].add(out(new T.Mesh(raq,VM)));k.so=B.sombra(S,1.300);S.add(k.m.g)});
       V=B.telas(Math.min(2,ps.length)===2?2:1);pts=[0,0];games=[0,0];sv=0;live=false;wait=2;troca=0;fest=0;t=0;J=0;U.state='race';U.hint('')},
     layout(){if(U.state==='race')V=B.telas(pl.filter(k=>k.p).length>1?2:1)},
     shot(p){if(p.k)bate(p.k,p.inp.pw,'forte',0,0)},
@@ -72,9 +72,9 @@ GAMES.tenis=U=>{
       if(Math.abs(b.z)>54)point(bounces?last:1-last,bounces?'':'Fora!')},
     draw(now,dt){
       pub.forEach((m,i)=>m.position.y=fest>0?Math.abs(Math.sin(now/110+i*1.500))*.8:Math.abs(Math.sin(now/600+i*2))*.12);
-      for(const k of pl){const m=k.m,d=dir(k.side);m.g.position.set(k.x,0,k.z);k.so.position.set(k.x,.1,k.z);let p=k.v>3?B.anda(k.wk,Math.min(1,k.v/18)):[...PO.parado];const f=1-k.sw/.34;if(k.mer>0)p=PO.mergulho;else if(fest>0&&k.hu>0)p=PO.vit;else if(fest>0)p=PO.tonto;else{p=[...p];if(k.sw>0){p[0]=-1.600+Math.sin(f*Math.PI)*-.7;p[1]=-.1}else if(k.arm||live&&last!==k.side&&mine(k)&&Math.abs(k.z-b.z)<16){p[0]=-1.100;p[1]=-.4}}
+      for(const k of pl){const m=k.m,d=dir(k.side);m.g.position.set(k.x,0,k.z);k.so.position.set(k.x,.1,k.z);let da=null,p=k.v>3?B.anda(k.wk,Math.min(1,k.v/18)):[...PO.parado];const f=1-k.sw/.34;if(k.mer>0)p=PO.mergulho;else if(fest>0&&k.hu>0)p=(da=k.p?.av?AVA.danca(k.p.av,now/1000):null)?da.j:PO.vit;else if(fest>0)p=PO.tonto;else{p=[...p];if(k.sw>0){p[0]=-1.600+Math.sin(f*Math.PI)*-.7;p[1]=-.1}else if(k.arm||live&&last!==k.side&&mine(k)&&Math.abs(k.z-b.z)<16){p[0]=-1.100;p[1]=-.4}}
         B.pose(m,p,dt,k.sw>0?40:16);const br=m.j[0],alvY=k.sw>0?1.500-f*2.900:k.arm?1.500:.35;br.rotation.y+=(alvY-br.rotation.y)*Math.min(1,dt*(k.sw>0?45:12));m.t.rotation.y+=((k.sw>0?.7-f*1.500:k.arm?.6:0)-m.t.rotation.y)*Math.min(1,dt*25);
-        const ab=k.side?0:Math.PI;m.g.rotation.y=k.mer>0?k.dv??ab:ab+(k.v>6?clamp((k.x-(k.lx??k.x))/dt*.03*d,-.6,.6):0);k.lx=k.x;m.b.rotation.x+=((k.mer>0?1.400:0)-m.b.rotation.x)*Math.min(1,dt*14);m.b.position.y=k.mer>0?.7:1.520;if(fest>0&&k.hu>0)m.g.position.y=Math.abs(Math.sin(now/130))*1.400}
+        const ab=k.side?0:Math.PI;m.g.rotation.y=k.mer>0?k.dv??ab:ab+(k.v>6?clamp((k.x-(k.lx??k.x))/dt*.03*d,-.6,.6):0);k.lx=k.x;m.b.rotation.x+=((k.mer>0?1.400:0)-m.b.rotation.x)*Math.min(1,dt*14);m.b.position.y=k.mer>0?.7:1.520;if(fest>0&&k.hu>0){m.g.position.y=da?da.y*1.250:Math.abs(Math.sin(now/130))*1.400;if(da)m.g.rotation.y+=da.g}}
       ball.position.set(b.x,b.y,b.z);ball.scale.setScalar(b.tp==='super'&&live?1.500:1);ball.rotation.x+=dt*9;sh.position.set(b.x,.12,b.z);alv.visible=U.state==='race'&&live&&bounces===0&&!!b.alvo;if(alv.visible){alv.position.set(clamp(b.alvo[0],-30,30),.13,b.alvo[1]);alv.scale.setScalar(1+Math.sin(now/90)*.12);alv.material.color.setHex(b.tp==='super'?0xff5a2a:0xffffff)}
       if(U.state!=='race'){const a=U.full();cam.aspect=a;cam.position.set(Math.sin(now/7000)*50,24,Math.cos(now/7000)*62);cam.lookAt(0,2,0);cam.updateProjectionMatrix();R.render(S,cam);return}
       const hs=pl.filter(k=>k.p),q=J*.7;V.forEach((v,i)=>{const s=V.length>1?i:hs[0]?.side||0,d=dir(s),k=hs.find(k=>k.side===s)||hs[0],e=Math.max(1,1.250/(v.w/v.h));cam.fov=46;const cx=(k?.x||0)*.35;cam.position.set(cx+rand(-q,q),19*e+3,d*(63*(.55+e*.45)));cam.lookAt(cx*.5,0,d*3);

@@ -1,11 +1,11 @@
 // Base dos jogos de joystick: bonecos, física de plataforma, telas divididas e placares
 const BASE=U=>{
-  const{T,R,$,VM,mg,rb,ball,egg,cyl,limb,out,glow,leve,boneco,COL,flat,clamp,nameOf}=U;
+  const{T,R,$,VM,mg,rb,ball,egg,cyl,limb,out,glow,leve,boneco,meu,COL,flat,clamp,nameOf}=U;
   const H=Math.PI/2,cor=c=>new T.Color(COL[c%6]).getHex(),SOL=()=>U.solo;
   const NOMES=['Zeca','Nina','Tutu','Lola','Juca','Mel','Duda','Beto'];
   // boneco de cada cor: roupa e chapéu diferentes
   const VISU=[{pele:0xf0b48a,cab:'bone'},{pele:0xb87748,cab:'rabo',cabelo:0x2b1712},{pele:0xf2c39a,cab:'espeto',cabelo:0xd97a2a},{pele:0x8d5a3b,cab:'black',cabelo:0x1c1410},{pele:0xe8a880,cab:'moicano',cabelo:0x5a2fd0},{pele:0xf6cfae,cab:'curto',cabelo:0x7a3a1a}];
-  const pessoa=(c,esc=.5,o={})=>{leve.on=true;const v=VISU[c%6],m=boneco({cabelo:cor(c),...v,...(c%6===0?{cabelo:cor(0)}:{}),blusa:cor(c),calca:0x2b3048,sapato:0xffffff,...o});leve.on=false;m.g.scale.setScalar(esc);return m};
+  const pessoa=(c,esc=.5,o={},dono,mo)=>{leve.on=true;const v=VISU[c%6],m=boneco(meu(dono,{cabelo:cor(c),...v,...(c%6===0?{cabelo:cor(0)}:{}),blusa:cor(c),calca:0x2b3048,sapato:0xffffff,...o},mo));leve.on=false;m.g.scale.setScalar(esc);return m};
   
   // poses por juntas: [braço D, cotovelo D, braço E, cotovelo E, perna D, joelho D, perna E, joelho E]
   const PO={parado:[.05,-.25,.05,-.25,0,.04,0,.04],ar:[-2.500,-.3,-2.500,-.3,-.75,1.1,.35,.8],cai:[-2.800,-.2,-2.800,-.2,.2,.3,-.2,.3],mergulho:[-3,0,-3,0,.15,.1,.15,.1],empurra:[-1.500,-.1,-1.500,-.1,.35,.3,-.4,.4],vit:[-2.900,-.3,-2.900,-.3,0,.05,0,.05],tonto:[.5,-.3,-.5,-.3,.3,.5,-.3,.5],poder:[-1.500,0,.2,-.4,0,.04,0,.04],senta:[-.6,-.8,-.6,-.8,-1.500,1.5,-1.500,1.5]};
