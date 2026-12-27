@@ -3,11 +3,13 @@ GAMES.kart=U=>{ // cada pista é montada só quando é usada
   const ME=U.CAT.find(g=>g.id==='kart'),feitas=[],pega=i=>feitas[i]||(feitas[i]=PISTA(U,i,{get copa(){return copa}}));let a=pega(ME.on||0),quer='desenho',copa=null,aviso=null,vez=0;
   const ETAPAS=[0,1,2,4,5];
   // visual realista: carrega o da pista atual; a troca pode acontecer até no meio da corrida
-  async function poeReal(av){const p=a,n=++vez;if(quer!=='real')return;if(!p.temReal)await p.carregaReal(av||aviso||(()=>{}));aviso?.(0,0);if(quer==='real')p.usaReal(true)}
-  const troca=i=>{const p=pega(i);if(p!==a){a.stop();a=p}if(quer==='real')poeReal().catch(e=>console.error(e))};
-  return{async visual(n,av){if(n==='pre'){quer='real';await poeReal(av);return}quer=n;if(n==='desenho')for(const p of feitas)p?.usaReal(false);else await poeReal(av)},set aviso(f){aviso=f},get real(){return a.real},
-    begin(p){a.stop();const c=ME.on2===2&&!U.noite;if(!c)copa=null;else if(!copa||copa.fim||U.state==='lobby')copa={i:0,n:ETAPAS.length,p:{}};troca(copa?ETAPAS[copa.i]:ME.on||0);a.begin(p)},step:d=>a.step(d),draw:(n,d)=>a.draw(n,d),layout:()=>a.layout(),press:(p,i)=>a.press(p,i),stop:()=>a.stop(),info:p=>a.info(p),option(i){if(U.state==='lobby'||U.state==='end'){troca(i);a.layout()}},get karts(){return a.karts},get trilha(){return a.trilha},get tensao(){return a.tensao},get rep(){return a.rep},get pista(){return a}}};
-const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
+  async function poeReal(av){const p=a,n=++vez;if(quer==='desenho')return;if(!p.temReal)await p.carregaReal(av||aviso||(()=>{}));aviso?.(0,0);if(quer!=='desenho'&&p===a)p.usaReal(true)}
+  // o visual ultra tem uma pista só dele
+  const ULTRA=6,qual=i=>quer==='ultra'?ULTRA:i===ULTRA?0:i;
+  const troca=i=>{const p=pega(qual(i));if(p!==a){a.stop();a=p}if(quer!=='desenho')poeReal().catch(e=>console.error(e))};
+  return{async visual(n,av,qr='real'){const muda=()=>{const p=pega(qual(ME.on||0));if(p!==a&&U.state!=='race'&&U.state!=='count'){a.stop();a=p;a.layout()}};if(n==='pre'){quer=qr;muda();await poeReal(av);return}quer=n;muda();if(n==='desenho')for(const p of feitas)p?.usaReal(false);else await poeReal(av)},set aviso(f){aviso=f},get real(){return a.real},
+    begin(p){a.stop();const c=ME.on2===2&&!U.noite&&quer!=='ultra';if(!c)copa=null;else if(!copa||copa.fim||U.state==='lobby')copa={i:0,n:ETAPAS.length,p:{}};troca(copa?ETAPAS[copa.i]:ME.on||0);a.begin(p)},step:d=>a.step(d),draw:(n,d)=>a.draw(n,d),layout:()=>a.layout(),press:(p,i)=>a.press(p,i),stop:()=>a.stop(),info:p=>a.info(p),option(i){if(U.state==='lobby'||U.state==='end'){troca(i);a.layout()}},get karts(){return a.karts},get trilha(){return a.trilha},get tensao(){return a.tensao},get rep(){return a.rep},get pista(){return a}}};
+const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,TK=NE?2:TK0,BT=TK===3,RA=78; // BT: arena de batalha
   let LAPS=3;const ME=U.CAT.find(g=>g.id==='kart');const{$,T,R,VM,flat,mg,box,rb,ball,cyl,egg,limb,glow,out,sky,tex,spots,parts,clamp,rand,pick,sfx,COL,ITEMS,icon,nameOf}=U,{leve}=U,TOTAL=6,H=Math.PI/2;
   let karts=[],humans=[];
   const engines=[];
@@ -16,7 +18,7 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
     engines.forEach((e,i)=>e.g.gain.setTargetAtTime(U.state==='race'&&i<humans.length?.09/humans.length:0,AC.currentTime,.1))};
 
   const S=new T.Scene(),FXD=parts(S,500);let real=null,RL=null;const FX={emit:(...a)=>real?real.emite(...a):FXD.emit(...a),step:d=>real?real.FX.step(d):FXD.step(d)};
-  const DEF=[
+  const DEF=NE?{pts:[[0,0],[0,112],[18,142],[58,150],[96,142],[116,114],[114,62],[128,30],[160,12],[172,-24],[156,-60],[112,-68],[76,-84],[58,-114],[22,-124],[2,-92]],ceu:{a:0x15153e,b:0x4a3060,sol:0,nuvem:0,estrela:0,chao:0x3a2a48},fog:[0x2a1c38,120,480],chao:['#1c1a28',['#201e2e','#181622']],beira:0x34323f,rua:['#23232c','#282833'],zeb:[glow(0x4fe0ff),glow(0xff4fa3)],ramp:[58,240],atalho:null}:[
     {pts:[[0,0],[0,90],[35,140],[95,130],[105,75],[70,35],[95,-15],[150,-40],[135,-100],[70,-110],[35,-75],[5,-60]],ceu:{dir:[60,60,-40],nuvem:1.3},fog:[0xcdeefc,170,560],chao:['#7ed159',['#8bdc63','#74c850','#96e36d']],beira:0xe8cf94,rua:['#6b7080','#747a8b'],zeb:[0xffffff,0xff5a4a],ramp:[30,255],atalho:[215,280]},
     {pts:[[0,0],[0,80],[-30,130],[-90,140],[-122,100],[-85,55],[-110,10],[-155,-35],[-125,-95],[-60,-105],[-12,-65]],ceu:{a:0x4aa6e8,b:0xffe2b0,dir:[-60,45,60],nuvem:.4,chao:0xc98a5a},fog:[0xffe2b0,170,560],chao:['#f2c67e',['#f6d08e','#ecba6e','#f9d99c']],beira:0xd99a5a,rua:['#8d7468','#987f72'],zeb:[0xfff3da,0xe8823a],ramp:[25,130],atalho:[145,245]},
     {pts:[[0,0],[0,100],[15,125],[45,130],[110,130],[130,110],[130,60],[110,40],[70,35],[55,15],[60,-15],[85,-30],[125,-40],[135,-70],[115,-100],[30,-105],[5,-80]],ceu:{a:0x15153e,b:0x6a48a0,sol:0xfdf6d8,dir:[-50,45,50],nuvem:.5,nc:0x4a3f7e,nb:0x3a3168,estrela:350,luz:.55,amb:.75,chao:0x6a5aa8,cor:0xd8dcff},fog:[0x4a3a80,150,520],chao:['#3a3f6a',['#40466f','#353a63','#444a78']],beira:0x565c8c,rua:['#3c4058','#444963'],zeb:[glow(0x4fe0ff),glow(0xff4fa3)],ramp:[130,310],atalho:[15,105]},
@@ -91,6 +93,7 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
     const roc=mg([[new T.IcosahedronGeometry(2.6,0),0x3a2e34,0,1,0],[new T.IcosahedronGeometry(1.5,0),0x4a3a40,2.2,.6,.8],[new T.ConeGeometry(1,3,5),0x2e2428,-1.8,1.6,.6]]);inst(roc,solto(150,6,()=>.7+rnd()*1.7));
     inst(mg([[cyl(3.6,4,.3,14),glow(0xff6a1a),0,.12,0],[cyl(2.4,2.4,.34,12),glow(0xffc040),0,.14,0]]),solto(46,7,()=>.6+rnd()*1.1,5));inst(mg([[cyl(.3,.5,5,6),0x2a2226,0,2.4,0],[limb(.2,.1,2.4),0x2a2226,0,4,0,0,0,2.2],[limb(.2,.1,2),0x2a2226,0,4.4,0,0,0,-2.3]]),solto(60,6,()=>.8+rnd()*.6));
     aro(16,mg([[new T.ConeGeometry(60,100,8),0x3a2a34,0,40,0]]),420,()=>.7+rnd()*.7);const v=new T.Mesh(mg([[cyl(26,120,120,14),0x4a3238,0,60,0],[cyl(24,24,4,14),glow(0xff7a20),0,119,0],[cyl(5,9,90,6),glow(0xff5a1a),40,70,42,.6,0,-.6]]),VM);v.position.set(mx+80,-4,mz+330);S.add(v);
+  }else if(NE){
   }else if(BT){
     const L=[],cc=[0xe8584a,0x4a90e8,0xffc531,0x5fc86a,0xb06af0,0xff8ac0],ac=(n,r,y,f)=>{for(let i=0;i<n;i++){const a=i/n*6.283;f(Math.cos(a)*r,y,Math.sin(a)*r,-a+H,i)}};
     ac(44,RA+2,0,(x,y,z,a,i)=>{L.push([rb(11.6,3.4,2.2,.7),i%2?0xffffff:0xff5a8a,x,1.4,z,0,a,0]);if(i%4===0)L.push([cyl(.35,.45,13),0x3a2a6a,x*1.04,6,z*1.04],[ball(1.1),glow([0xffd23a,0x4fe0ff,0xff4fa3][i/4%3]),x*1.04,13,z*1.04])});
@@ -264,6 +267,7 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
     if(j-k.i<-N/2){k.lap++;if(k.lap>1&&k.lap<=LAPS&&k.p){tell(k,k.lap===LAPS?'Última volta!':'Volta '+k.lap);if(k.lap===LAPS)U.fala('Última volta!',false);sfx(600,900,.2)}}else if(j-k.i>N/2)k.lap--;
     k.i=j;k.lat=(k.x-P[j].x)*D[j].z-(k.z-P[j].z)*D[j].x;
     if(m>38*38){place(k,j,0);k.safe=2}
+    if(NE&&Math.abs(k.lat)>W+7){const f=k.lat-Math.sign(k.lat)*(W+7);k.x-=D[j].z*f;k.z+=D[j].x*f;k.lat-=f;const a=Math.atan2(D[j].x,D[j].z)-k.h;k.h+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-2.4*dt,2.4*dt);k.v*=Math.exp(-1.6*dt)}
     resto(k)}
   function resto(k){
     if(k.lap>LAPS&&!k.done){k.done=clock;k.item=null;k.roll=0;if(k.p&&!clip)marca(k);if(k.p){U.torcida(k.rank===1?1:.6,2.4);U.fala(k.name+' chegou em '+k.rank+'º lugar!');tell(k,k.rank+'º lugar!');k.mt=4;buzz(k);sfx(500,1200,.6,'triangle')}}
@@ -280,7 +284,7 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
     if(U.state==='count'){const o=Math.ceil(cd);cd-=dt;const n=Math.ceil(cd);if(n!==o)n>0?sfx(440,430,.2):sfx(880,870,.5);U.big(cd>0?n:'Vai!');if(cd<=0){U.state='race';for(const k of karts){const p=k.p?performance.now()-k.ant<450:Math.random()<.25+U.level*.2;if(p){k.turbo=1.1;if(k.p)tell(k,'Largada perfeita!')}}setTimeout(()=>U.big(''),700)}return}
     if(U.state!=='race')return;if(rep)return;clock+=dt;festa=Math.max(0,festa-dt);
     for(const k of karts){if(k.cho>0)k.cho-=dt;if(!k.fora)drive(k,dt)}temporal(dt);grava();
-    for(let a=0;a<karts.length;a++)for(let b=a+1;b<karts.length;b++){const p=karts[a],q=karts[b];if(p.fora||q.fora)continue;const dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz)||.01;if(d<2.9&&Math.abs(p.y-q.y)<2){if(p.est>0&&!q.est)hit(q,'Atropelado!',p);if(q.est>0&&!p.est)hit(p,'Atropelado!',q);if(BT){const f=(p.x===q.x)?0:1;if(p.turbo>.1&&q.turbo<=0&&p.v>44&&f)hit(q,'Trombada!',p);else if(q.turbo>.1&&p.turbo<=0&&q.v>44&&f)hit(p,'Trombada!',q)}const o=(2.9-d)/d,w=p.f===q.f?.5:p.f===3?.2:q.f===3?.8:.5;p.x-=dx*o*w;p.z-=dz*o*w;q.x+=dx*o*(1-w);q.z+=dz*o*(1-w);const f=Math.sin(p.h)*dx+Math.cos(p.h)*dz>0?1:-1;p.v-=f*6*dt;q.v+=f*6*dt}}
+    for(let a=0;a<karts.length;a++)for(let b=a+1;b<karts.length;b++){const p=karts[a],q=karts[b];if(p.fora||q.fora)continue;const dx=q.x-p.x,dz=q.z-p.z,l_=Math.hypot(dx,dz)||.01,d=NE?l_/(1+.85*((dx*Math.sin(p.h)+dz*Math.cos(p.h))/l_)**2):l_;if(d<2.9&&Math.abs(p.y-q.y)<2){if(p.est>0&&!q.est)hit(q,'Atropelado!',p);if(q.est>0&&!p.est)hit(p,'Atropelado!',q);if(BT){const f=(p.x===q.x)?0:1;if(p.turbo>.1&&q.turbo<=0&&p.v>44&&f)hit(q,'Trombada!',p);else if(q.turbo>.1&&p.turbo<=0&&q.v>44&&f)hit(p,'Trombada!',q)}const o=(2.9-d)/d,w=p.f===q.f?.5:p.f===3?.2:q.f===3?.8:.5;p.x-=dx*o*w;p.z-=dz*o*w;q.x+=dx*o*(1-w);q.z+=dz*o*(1-w);const f=Math.sin(p.h)*dx+Math.cos(p.h)*dz>0?1:-1;p.v-=f*6*dt;q.v+=f*6*dt}}
     for(const o of obj){
       o.age+=dt;
       if(o.t==='rojao'){
@@ -402,5 +406,5 @@ const PISTA=(U,TK,PAI)=>{const BT=TK===3,RA=78; // BT: arena de batalha
 
   return{begin,step,draw,layout,get trilha(){return rep?null:'kart'+TK},get tensao(){return U.state==='race'&&(BT?karts.filter(k=>!k.fora).length<3:humans.some(k=>k.lap===LAPS&&!k.done))},press(p,i){if(rep&&rep.t>.6)return fimRep();if(!p.k)return;if(i===1&&U.state==='race')p.k.use=true;if(i===2)p.k.ant=performance.now();if((i===1||i===4)&&p.k.lama>0)p.k.lama=Math.max(0,p.k.lama-.9);if(i===4&&U.state==='race')soltaNitro(p.k);if(i===3){p.vol=!p.vol;sfx(500,800,.08)}},stop(){rep=clip=null;document.body.classList.remove('replay');$('map').hidden=true;humans=[];engine();RL?.liga(false)},
     info:({k})=>k?{t1:BT?(k.fora?'Fora!':k.vid+(k.vid===1?' balão':' balões')):k.rank+'º',t2:rep?'Replay':BT?'Acerte os outros!':`Volta ${clamp(k.lap,1,LAPS)} de ${LAPS}`,it:k.roll>0?'?':k.item,sp:k.nt>=1&&!k.fora,sn:'NITRO!',b2:k.lama>0}:null,get karts(){return karts},near,P,ramps,ATQ,get rep(){return rep},fimRep,get real(){return real},get temReal(){return!!RL?.ok},
-    async carregaReal(av){if(!RL)RL=KREAL(U,{TK,BT,RA,P,D,N,W,E,at,near,ATQ,DEF,OBS,boxes,coins,pads,ramps,mov,quebra,gelo,train,lamps,comTrem,X,CX,TZ,TX0,TX1,mx,mz,TIPO,get met(){return met},get karts(){return karts},get humans(){return humans},get obj(){return obj},get clima(){return clima},get festa(){return festa},get cd(){return cd},get rep(){return rep},get clock(){return clock}});await RL.carrega(av);RL.ok=true},usaReal(on){real=on&&RL?.ok?RL:null;if(!real)RL?.liga(false);obj.forEach(kill);obj=[]}};
+    async carregaReal(av){if(!RL)RL=(NE?KULTRA:KREAL)(U,{TK,BT,RA,P,D,N,W,E,at,near,ATQ,DEF,OBS,boxes,coins,pads,ramps,mov,quebra,gelo,train,lamps,comTrem,X,CX,TZ,TX0,TX1,mx,mz,TIPO,get met(){return met},get karts(){return karts},get humans(){return humans},get obj(){return obj},get clima(){return clima},get festa(){return festa},get cd(){return cd},get rep(){return rep},get clock(){return clock}});await RL.carrega(av);RL.ok=true},usaReal(on){real=on&&RL?.ok?RL:null;if(!real)RL?.liga(false);obj.forEach(kill);obj=[]}};
 };
