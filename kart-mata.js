@@ -28,7 +28,7 @@ const KMATA=(U,cx)=>{
     for(let j=0;j<=G;j++)for(let i=0;i<=G;i++){const x=GX+i*GP,z=GZ+j*GP;let s=0,e=0,m=1e9,mi=0;pt.forEach((q,k)=>{const d=(q[0]-x)**2+(q[1]-z)**2,w=1/((d+22)*(d+22)*(d+22));s+=w;e+=w*q[2];if(d<m){m=d;mi=k}});m=Math.sqrt(m);const no=vN_(x*.09,z*.09),n2=vN_(x*.24+5,z*.24);
       let y=Math.max(e/s,m<W+2?-9:YR+.8)+sst(W+3,W+26,m)*morro(x,z)*(.45+.55*sst(W+18,W+75,m))+sst(W+1.5,W+7,m)*.7;
       // vale do riacho
-      let r=1e9;const pv=vauI(mi)<11;for(const l of RIO)for(const q of l){const d=(q[0]-x)**2+(q[1]-z)**2;if(d<r)r=d}r=Math.sqrt(r)+(n2-.5)*2.4;if(!pv)r=Math.max(r,W+10-m);const lg=4.4+2*no;y+=(YR+.55+.5*no-y)*sst(26,7,r)*.92*(m<W+1.5?0:1);if(m>W-.5||pv){const k=1-sst(lg-2.4,lg+1.6,r);if(m>W+.6)y+=(YR-.9-y)*k}
+      let r=1e9;const pv=vauI(mi)<11;for(const l of RIO)for(const q of l){const d=(q[0]-x)**2+(q[1]-z)**2;if(d<r)r=d}r=Math.sqrt(r)+(n2-.5)*2.4;if(!pv)r=Math.max(r,W+19-m);const lg=4.4+2*no;y+=(YR+.55+.5*no-y)*sst(26,7,r)*.92*(pv?(m<W+1.5?0:1):sst(W+4,W+20,m));if(m>W-.5||pv){const k=1-sst(lg-2.4,lg+1.6,r);if(m>W+.6)y+=(YR-.9-y)*k}
       // poço e paredão da cachoeira
       const l=Math.hypot(x-LG.x,z-LG.z),e_=lgR(x,z);{const q=Math.hypot(x-CAC.x,z-CAC.z)+(no-.5)*5+(n2-.5)*2,f=(x-CAC.x)*-CAC.nx+(z-CAC.z)*-CAC.nz;if(q<CAC.r*2.6)y=Math.max(y,(CAC.h*(1-sst(CAC.r*.86,CAC.r*(f>0?1.04:2.5),q)))*(.9+.16*no))}
       if(l<e_+15&&m>W+1){const k=1-sst(e_-5,e_+2,l);if(y<9||l<e_)y=y*(1-k)+(YR-1.6)*k}

@@ -36,9 +36,9 @@ const KLAVA=(U,cx)=>{
       if(c>.01){const l=m+(no-.5)*5+(n2-.5)*2.4;y+=sst(.15,.7,c)*(sst(W+12.2,W+15.5,Math.max(l,m-1.5))*(12+6*no)+sst(W+19,W+22,l+n2*2)*(9+7*n2)+sst(W+30,W+35,l)*(8+9*no)-sst(W+55,W+100,m)*22)}
       for(const q of BUT){const d=Math.hypot(x-q[0],z-q[1]);if(d<q[2]*2.2)y+=picoP(d*(1+(no-.5)*.5+(n2-.5)*.2),q[2],q[3],cri(x*.06,z*.06))}
       // distância até a lava: rios que serpenteiam, valas ao lado da estrada e o lago
-      const u=vN_(x*.0085+3.3,z*.0085+8.1)+.22*vN_(x*.031,z*.031)+.05*n2;let L=(Math.abs(u-.61)-.044)*95;L=Math.max(L,W+9.5-m);if(v>.02)L=Math.min(L,Math.abs(m-W-18+(no-.5)*3)-9.4*sst(.25,.8,v)+(n2-.5)*2.4+(1-sst(.1,.5,v))*12);L=Math.min(L,Math.hypot(x-LG.x,z-LG.z)-lgR(x,z)+(n2-.5)*3);if(c>.05)L=Math.max(L,c*30);
+      const u=vN_(x*.0085+3.3,z*.0085+8.1)+.22*vN_(x*.031,z*.031)+.05*n2;let L=(Math.abs(u-.61)-.044)*95;L=Math.max(L,W+17-m);if(v>.02)L=Math.min(L,Math.abs(m-W-18+(no-.5)*3)-9.4*sst(.25,.8,v)+(n2-.5)*2.4+(1-sst(.1,.5,v))*12);L=Math.min(L,Math.hypot(x-LG.x,z-LG.z)-lgR(x,z)+(n2-.5)*3);if(c>.05)L=Math.max(L,c*30);
       const bd=Math.min(x-GX,z-GZ,GX+GL-x,GZ+GL-z);L=Math.max(L,24-bd);if(POSTO)L=Math.max(L,20-Math.hypot(x-POSTO.x,z-POSTO.z)+3);
-      y=Math.max(y,YL+.95+.7*no);{const k=1-sst(-3.2,1.6,L);y+=(YL+.42+.7*no-y)*sst(20,3,L)*.86*sst(W+.5,W+8,m);y+=(YL-2.4-y)*k}
+      y=Math.max(y,YL+.95+.7*no);{const k=1-sst(-3.2,1.6,L);y+=(YL+.42+.7*no-y)*sst(20,3,L)*.86*sst(W+4,W+16,m);y+=(YL-2.4-y)*k}
       if(POSTO){const t=sst(24,13,Math.hypot(x-POSTO.x,z-POSTO.z));y+=(POSTO.y-y)*t}
       GR[j*(G+1)+i]=y;DT_[j*(G+1)+i]=m;LD[j*(G+1)+i]=L}}
   const bil=(A,x,z)=>{const u=clamp((x-GX)/GP,0,G-.001),v=clamp((z-GZ)/GP,0,G-.001),i=u|0,j=v|0,a=u-i,b=v-j,o=j*(G+1)+i;return A[o]*(1-a)*(1-b)+A[o+1]*a*(1-b)+A[o+G+1]*(1-a)*b+A[o+G+2]*a*b},altT=(x,z)=>bil(GR,x,z);
