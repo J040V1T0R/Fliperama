@@ -142,7 +142,9 @@ const KNEVE=(U,cx)=>{
   const ARV=[];{const tenta=(x,z,r,e)=>{if(livre(x,z,r)&&aAt(x,z)>9)ARV.push([x,z,e,rnd()*6.28,e*(.85+rnd()*.35)])};
     for(let i=0;i<N;i+=1.15)for(const s of[-1,1]){if(rnd()<.42)continue;const l=W+9.5+rnd()*rnd()*46,[x,z]=at(i,s*l);tenta(x+rnd()*3,z+rnd()*3,8.6,.62+rnd()*.7)}
     for(let t=0;t<(celular?260:760);t++)tenta(mx+(rnd()-.5)*560,mz+(rnd()-.5)*560,16,.8+rnd()*.7);
-    for(let v=0;v<4;v++){const g=pinheiro(v*13+5,[13,15.5,11,17][v]),l=ARV.filter((_,i)=>i%4===v),m=new T.InstancedMesh(g,folhaM,l.length);l.forEach((p,i)=>m.setMatrixAt(i,m1.compose(v1.set(p[0],alt(p[0],p[1])-.2,p[1]),q1.setFromEuler(e1.set((rnd()-.5)*.05,p[3],(rnd()-.5)*.05)),v2.set(p[2],p[4],p[2]))));m.frustumCulled=false;m.castShadow=m.receiveShadow=true;m.customDepthMaterial=folhaP;S.add(m)}
+    for(let v=0;v<4;v++){const g=pinheiro(v*13+5,[13,15.5,11,17][v]),cel=new Map();ARV.forEach((p,i)=>{if(i%4!==v)return;const k=Math.floor(p[0]/120)+','+Math.floor(p[1]/120);(cel.get(k)||cel.set(k,[]).get(k)).push(p)});
+      // cada trecho da mata é um lote: o que está fora da tela não é desenhado
+      for(const l of cel.values()){const q=new T.BufferGeometry();q.attributes=g.attributes;const bb=new T.Box3();l.forEach(p=>{const y=alt(p[0],p[1]);bb.expandByPoint(v1.set(p[0]-7,y-2,p[1]-7));bb.expandByPoint(v1.set(p[0]+7,y+27,p[1]+7))});q.boundingSphere=bb.getBoundingSphere(new T.Sphere());const m=new T.InstancedMesh(q,folhaM,l.length);l.forEach((p,i)=>m.setMatrixAt(i,m1.compose(v1.set(p[0],alt(p[0],p[1])-.2,p[1]),q1.setFromEuler(e1.set((rnd()-.5)*.05,p[3],(rnd()-.5)*.05)),v2.set(p[2],p[4],p[2]))));m.castShadow=m.receiveShadow=true;m.customDepthMaterial=folhaP;S.add(m)}}
     copias({casca:[[cl(.05,.30,11,8),0x8a7a6c,0,5.2,0]]},ARV.map(p=>[p[0],p[1],p[2],p[3],p[4]]));
     // montinho de neve no pé de cada árvore e a oclusão embaixo da copa
     const pe=new T.SphereGeometry(1,10,6);copias({neve:(()=>{const g=pe.toNonIndexed();const c=new Float32Array(g.attributes.position.count*3).fill(1);g.setAttribute('color',new T.BufferAttribute(c,3));return g})()},ARV.map(p=>[p[0],p[1],p[2]*1.5,p[3],p[2]*.42,-.05]),false);
