@@ -98,7 +98,7 @@ const BASE3D=(U,op)=>{
 
   /* ---- partículas: 0 fumaça, 1 fogo, 2 respingo, 3 luz ---- */
   const fxT=tx('fx',true,false);
-  const MX=900,fg=new T.BufferGeometry(),fP=new Float32Array(MX*3),fC=new Float32Array(MX*4),fZ=new Float32Array(MX*4);fg.setAttribute('position',new T.BufferAttribute(fP,3));fg.setAttribute('k',new T.BufferAttribute(fC,4));fg.setAttribute('z',new T.BufferAttribute(fZ,4));
+  const MX=op.mx||900,fg=new T.BufferGeometry(),fP=new Float32Array(MX*3),fC=new Float32Array(MX*4),fZ=new Float32Array(MX*4);fg.setAttribute('position',new T.BufferAttribute(fP,3));fg.setAttribute('k',new T.BufferAttribute(fC,4));fg.setAttribute('z',new T.BufferAttribute(fZ,4));
   {const m=new T.Points(fg,new T.ShaderMaterial({uniforms:{vh:U.vh,fx:{value:fxT}},transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:'attribute vec4 k,z;uniform float vh;varying vec4 c,w;void main(){c=k;w=z;vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=min(z.x*projectionMatrix[1][1]*vh*.5/max(.3,-p.z),vh*.7);w.w=z.w*smoothstep(.4,2.,-p.z);}',
     fragmentShader:'uniform sampler2D fx;varying vec4 c,w;void main(){vec2 p=gl_PointCoord-.5;float s=sin(w.z),o=cos(w.z);p=mat2(o,-s,s,o)*p;if(max(abs(p.x),abs(p.y))>.5)discard;vec4 t=texture2D(fx,vec2((p.x+.5+(w.y>1.5?3.:floor(w.y+.5)))*.25,p.y+.5));float a=t.a*c.a*w.w;bool f=w.y>.5&&w.y<1.5||w.y>2.5;gl_FragColor=vec4(t.rgb*c.rgb*a,f?0.:a);}'}));m.frustumCulled=false;m.renderOrder=5;S.add(m)}
   let ps=[];const pc=new T.Color(),aca=q=>(Math.random()*2-1)*q,novo=o=>{if(ps.length>=MX)ps.shift();ps.push(o)};

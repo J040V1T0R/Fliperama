@@ -18,7 +18,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,UL=NE||NV,TK=NE?2:NV?4:TK0
     engines.forEach((e,i)=>e.g.gain.setTargetAtTime(U.state==='race'&&i<humans.length?.09/humans.length:0,AC.currentTime,.1))};
 
   const S=new T.Scene(),FXD=parts(S,500);let real=null,RL=null;const FX={emit:(...a)=>real?real.emite(...a):FXD.emit(...a),step:d=>real?real.FX.step(d):FXD.step(d)};
-  const DEF=NE?{pts:[[0,0],[0,112],[18,142],[58,150],[96,142],[116,114],[114,62],[128,30],[160,12],[172,-24],[156,-60],[112,-68],[76,-84],[58,-114],[22,-124],[2,-92]],ceu:{a:0x15153e,b:0x4a3060,sol:0,nuvem:0,estrela:0,chao:0x3a2a48},fog:[0x2a1c38,120,480],chao:['#1c1a28',['#201e2e','#181622']],beira:0x34323f,rua:['#23232c','#282833'],zeb:[glow(0x4fe0ff),glow(0xff4fa3)],ramp:[58,240],atalho:null}:[
+  const DEF=NV?{pts:[[0,0],[0,85],[-16,122],[-56,138],[-92,118],[-96,78],[-120,48],[-156,30],[-170,-8],[-170,-52],[-168,-92],[-146,-124],[-100,-130],[-66,-112],[-34,-112],[-6,-66]],ceu:{a:0x7ab4e0,b:0xeaf4fc,dir:[60,30,-45],nuvem:1.2,chao:0xb8c8dc},fog:[0xeaf4fc,150,520],chao:['#eef4fa',['#ffffff','#dfe9f4','#f6faff']],beira:0xd6e2ee,rua:['#7a8294','#848ca0'],zeb:[0xffffff,0x3a7ae0],ramp:[44,318],atalho:null}:NE?{pts:[[0,0],[0,112],[18,142],[58,150],[96,142],[116,114],[114,62],[128,30],[160,12],[172,-24],[156,-60],[112,-68],[76,-84],[58,-114],[22,-124],[2,-92]],ceu:{a:0x15153e,b:0x4a3060,sol:0,nuvem:0,estrela:0,chao:0x3a2a48},fog:[0x2a1c38,120,480],chao:['#1c1a28',['#201e2e','#181622']],beira:0x34323f,rua:['#23232c','#282833'],zeb:[glow(0x4fe0ff),glow(0xff4fa3)],ramp:[58,240],atalho:null}:[
     {pts:[[0,0],[0,90],[35,140],[95,130],[105,75],[70,35],[95,-15],[150,-40],[135,-100],[70,-110],[35,-75],[5,-60]],ceu:{dir:[60,60,-40],nuvem:1.3},fog:[0xcdeefc,170,560],chao:['#7ed159',['#8bdc63','#74c850','#96e36d']],beira:0xe8cf94,rua:['#6b7080','#747a8b'],zeb:[0xffffff,0xff5a4a],ramp:[30,255],atalho:[215,280]},
     {pts:[[0,0],[0,80],[-30,130],[-90,140],[-122,100],[-85,55],[-110,10],[-155,-35],[-125,-95],[-60,-105],[-12,-65]],ceu:{a:0x4aa6e8,b:0xffe2b0,dir:[-60,45,60],nuvem:.4,chao:0xc98a5a},fog:[0xffe2b0,170,560],chao:['#f2c67e',['#f6d08e','#ecba6e','#f9d99c']],beira:0xd99a5a,rua:['#8d7468','#987f72'],zeb:[0xfff3da,0xe8823a],ramp:[25,130],atalho:[145,245]},
     {pts:[[0,0],[0,100],[15,125],[45,130],[110,130],[130,110],[130,60],[110,40],[70,35],[55,15],[60,-15],[85,-30],[125,-40],[135,-70],[115,-100],[30,-105],[5,-80]],ceu:{a:0x15153e,b:0x6a48a0,sol:0xfdf6d8,dir:[-50,45,50],nuvem:.5,nc:0x4a3f7e,nb:0x3a3168,estrela:350,luz:.55,amb:.75,chao:0x6a5aa8,cor:0xd8dcff},fog:[0x4a3a80,150,520],chao:['#3a3f6a',['#40466f','#353a63','#444a78']],beira:0x565c8c,rua:['#3c4058','#444963'],zeb:[glow(0x4fe0ff),glow(0xff4fa3)],ramp:[130,310],atalho:[15,105]},
@@ -28,7 +28,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,UL=NE||NV,TK=NE?2:NV?4:TK0
   const claro=c=>c?.glow??c;S.fog=new T.Fog(...DEF.fog);const ceu=sky(S,DEF.ceu);
   const gnd=new T.Mesh(new T.PlaneGeometry(1800,1800),new T.MeshBasicMaterial({map:tex(256,spots(DEF.chao[0],DEF.chao[1],70,14),45,45)}));gnd.rotation.x=-H;S.add(gnd);
   // pista
-  const N=400,W=11,E=1.5,curve=new T.CatmullRomCurve3(DEF.pts.map(p=>new T.Vector3(p[0]*E,0,p[1]*E)),true);
+  const N=400,W=NV?8.8:11,E=1.5,curve=new T.CatmullRomCurve3(DEF.pts.map(p=>new T.Vector3(p[0]*E,0,p[1]*E)),true);
   curve.arcLengthDivisions=1200;
   const P=curve.getSpacedPoints(N).slice(0,N),D=P.map((p,i)=>P[(i+1)%N].clone().sub(P[(i+N-1)%N]).normalize());
   const at=(i,l)=>{i=((Math.round(i)%N)+N)%N;return[P[i].x+D[i].z*l,P[i].z-D[i].x*l,Math.atan2(D[i].x,D[i].z)]}; // l>0 = esquerda
@@ -110,7 +110,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,UL=NE||NV,TK=NE?2:NV?4:TK0
   }
   // perigos que cruzam a pista: pedras no deserto, táxis na cidade
   const movG=TK===4?mg([[ball(2.3),0xffffff],[ball(.8),0xdfe9f4,1.5,.8,.9],[ball(.7),0xdfe9f4,-1.2,-1,1.3]]):TK===5?mg([[new T.IcosahedronGeometry(2.3,1),0x3a2a2e],[ball(.9),glow(0xff7a20),1.4,.8,.9],[ball(.8),glow(0xffa030),-1.2,-1,1.2],[ball(.7),glow(0xff7a20),.3,1.6,-1.2]]):TK===1?mg([[new T.IcosahedronGeometry(2.3,1),0xb9683e],[ball(.7),0x9a5230,1.6,.8,.9],[ball(.6),0x9a5230,-1.2,-1,1.3]]):mg([[rb(2.6,1.2,5.4,.4),0xffc531,0,1.2,0],[rb(2.3,1.2,2.8,.4),0xffd96a,0,2.2,-.2],[rb(2.36,.7,2.3,.2),0x2b3056,0,2.25,-.2],[rb(1,.4,.6,.15),glow(0xffffff),0,3,-.2],...[-.8,.8].flatMap(x=>[[ball(.28),glow(0xfff6c0),x,1.2,2.7],[ball(.24),glow(0xff4a3a),x,1.2,-2.7]]),...[-1.3,1.3].flatMap(x=>[-1.6,1.6].map(z=>[cyl(.6,.6,.4),0x20232c,x,.6,z,0,0,H]))]);
-  const mov=!BT&&TK?[110,195,285].map((i,n)=>{const m=new T.Mesh(movG,VM);S.add(m);return{m,i,f:n*2,x:0,z:0}}):[];
+  const mov=!BT&&TK?(NV?[96,160,285]:[110,195,285]).map((i,n)=>{const m=new T.Mesh(movG,VM);S.add(m);return{m,i,f:n*2,x:0,z:0}}):[];
   // turbo, caixas, moedas e rampas
   const pads=(BT?[[0,0],[100,0],[200,0],[300,0]]:[[95,-5],[205,5],[300,0]]).map(([i,l])=>{const[x,z,h]=at(i,l),m=new T.Mesh(mg([[rb(6,.12,7,.05),0x2b3056,0,.14,0],...[0,1,2].flatMap(j=>[[rb(3.2,.14,.9,.06),glow(0xffd23a),-1.2,.24,j*2-2,0,.65,0],[rb(3.2,.14,.9,.06),glow(0xffd23a),1.2,.24,j*2-2,0,-.65,0]])]),VM);m.position.set(x,0,z);m.rotation.y=h;S.add(m);return{x,z}});
   const bg=mg([[rb(2.4,2.4,2.4,.4),0x8a6bff],[rb(2.6,.55,2.6,.2),0xffd23a],[rb(.55,2.6,2.6,.2),0xffd23a],...[0,1,2,3].map(k=>[ball(.34),0xffffff,Math.sin(k*H)*1.32,0,Math.cos(k*H)*1.32])]),boxes=[];
@@ -268,7 +268,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,UL=NE||NV,TK=NE?2:NV?4:TK0
     k.i=j;k.lat=(k.x-P[j].x)*D[j].z-(k.z-P[j].z)*D[j].x;
     if(m>38*38){place(k,j,0);k.safe=2}
     if(NE&&Math.abs(k.lat)>W+7){const f=k.lat-Math.sign(k.lat)*(W+7);k.x-=D[j].z*f;k.z+=D[j].x*f;k.lat-=f;const a=Math.atan2(D[j].x,D[j].z)-k.h;k.h+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-2.4*dt,2.4*dt);k.v*=Math.exp(-1.6*dt)}
-    if(NV&&Math.abs(k.lat)>W+8&&nearA(k.x,k.z)[0]>9){const f=k.lat-Math.sign(k.lat)*(W+8);k.x-=D[j].z*f;k.z+=D[j].x*f;k.lat-=f;const a=Math.atan2(D[j].x,D[j].z)-k.h;k.h+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-2.4*dt,2.4*dt);k.v*=Math.exp(-1.6*dt)}
+    if(NV&&Math.abs(k.lat)>W+6){const f=k.lat-Math.sign(k.lat)*(W+6);k.x-=D[j].z*f;k.z+=D[j].x*f;k.lat-=f;const a=Math.atan2(D[j].x,D[j].z)-k.h;k.h+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-2.4*dt,2.4*dt);k.v*=Math.exp(-1.6*dt)}
     resto(k)}
   function resto(k){
     if(k.lap>LAPS&&!k.done){k.done=clock;k.item=null;k.roll=0;if(k.p&&!clip)marca(k);if(k.p){U.torcida(k.rank===1?1:.6,2.4);U.fala(k.name+' chegou em '+k.rank+'º lugar!');tell(k,k.rank+'º lugar!');k.mt=4;buzz(k);sfx(500,1200,.6,'triangle')}}
