@@ -10,6 +10,8 @@ const SOM=()=>{
     kart1:{bpm:140,ton:64,esc:'frigio',ac:[0,1,0,1,3,1,0,0],A:'0.1.2.1.0..-4.2.',B:'4.3.2.1.2.1.0...',bx:'0..0..0.0..0.4..',k:'x..x....x..x....',s:'....x..x....x...',h:'x.x.xxx.x.x.xxx.',ld:'sawtooth',bs:'sawtooth',arp:0},
     kart2:{bpm:154,ton:57,esc:'menor',ac:[0,0,5,6,0,0,3,4],A:'7.4.2.4.7.8.9.7.',B:'6.4.2.4.6...4...',bx:'0.00.00.0.00.00.',k:'x...x...x...x...',s:'....x.......x...',h:'..x...x...x...xx',ld:'sawtooth',bs:'sawtooth',arp:2},
     kart3:{bpm:150,ton:59,esc:'dorico',ac:[0,0,3,3,0,0,6,4],A:'0.0.2.3.4.3.2.0.',B:'4.4.6.4.3.2.3...',bx:'00.0.00.00.0.4.6',k:'x..x..x...x.x...',s:'....x.......x..x',h:'xxx.xxx.xxx.xxx.',ld:'square',bs:'sawtooth',arp:2},
+    kart4:{bpm:144,ton:57,esc:'dorico',ac:[0,0,3,4,0,6,3,4],A:'4...2.4.6.4.2.0.',B:'7.6.4.6.4.2.3...',bx:'0..0.00.0..0.04.',k:'x..x..x.x..x..x.',s:'....x.......x...',h:'x.xxx.x.x.xxx.x.',ld:'triangle',bs:'sawtooth',arp:2},
+    kart5:{bpm:152,ton:50,esc:'frigio',ac:[0,0,1,0,5,5,1,1],A:'0.0.1.0.4.3.1.0.',B:'7.5.4.5.4.3.1...',bx:'000.0.00.000.0.1',k:'x..xx...x..xx...',s:'....x.......x.xx',h:'x.x.x.x.x.x.x.xx',ld:'sawtooth',bs:'sawtooth',arp:0},
     luta:{bpm:132,ton:52,esc:'menor',ac:[0,0,5,6,0,0,3,4],A:'7..7.6.7.9.7.6.4',B:'5..5.4.5.7.-.4..',bx:'0.0.00.00.0.00.4',k:'x..x..x.x.x...x.',s:'....x.......x...',h:'x.x.x.x.x.x.x.xx',ld:'sawtooth',bs:'sawtooth',arp:0,amb:1},
     chefe:{bpm:146,ton:50,esc:'frigio',ac:[0,0,1,0,0,0,5,1],A:'7.8.7.4.7.8.9.8.',B:'4.4.5.4.1...0...',bx:'000.000.000.0.1.',k:'x.x...x.x.x...x.',s:'....x.......x.xx',h:'xxxxxxxxxxxxxxxx',ld:'sawtooth',bs:'sawtooth',arp:2,amb:1},
     zumbi:{bpm:96,ton:48,esc:'frigio',ac:[0,0,1,1,0,0,5,4],A:'7.....8...7.4...',B:'4...5...4.1.0...',bx:'0.......0.0.....',k:'x.......x.x.....',s:'........x.......',h:'....x.......x...',ld:'triangle',bs:'sawtooth',arp:0,pad:1.6},
@@ -47,7 +49,7 @@ const SOM=()=>{
   function agenda(ate){const q=TR[tocando];if(!q)return;while(prox<ate){const sp=60/(q.bpm*vel)/4;toca(q,passo,prox+(passo&1?sp*(q.swing||0):0),sp);passo++;prox+=sp}}
   setInterval(()=>{if(!C||C.state!=='running'||!tocando||modo>1)return;if(prox<C.currentTime-.3)prox=C.currentTime+.05;agenda(C.currentTime+.25)},60);
   function musica(n,v=1){vel=v;if(n===tocando)return;tocando=TR[n]?n:null;if(!C)return;passo=0;const t=C.currentTime;prox=t+.12;musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(.0001,t);musG.gain.linearRampToValueAtTime(vol(),t+.5);amb(TR[n]?.amb)}
-  const vol=()=>modo>1?0:falando?.2:.5,nivel=()=>{if(C)musG.gain.setTargetAtTime(vol(),C.currentTime,.12)};
+  const vol=()=>(modo>1?0:falando?.2:.5)*(/^kart/.test(tocando||'')?.62:1),nivel=()=>{if(C)musG.gain.setTargetAtTime(vol(),C.currentTime,.12)};
   // murmúrio de plateia ao fundo
   function amb(l){if(am){am.g.gain.setTargetAtTime(0,C.currentTime,.3);const a=am;setTimeout(()=>a.s.stop(),1500);am=null}if(!l||modo>2)return;const s=C.createBufferSource(),f=C.createBiquadFilter(),g=C.createGain(),o=C.createOscillator(),og=C.createGain();s.buffer=nz;s.loop=true;f.type='bandpass';f.frequency.value=520;f.Q.value=.7;g.gain.value=.045;o.frequency.value=.23;og.gain.value=.018;o.connect(og).connect(g.gain);s.connect(f).connect(g).connect(bus);s.start();o.start();am={s,g}}
   // torcida: vozes de ruído com assobios e palmas; f de 0 a 1
