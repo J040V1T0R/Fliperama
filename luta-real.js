@@ -1,5 +1,5 @@
 // Visual realista da Luta: seis arenas vivas, lutadores com esqueleto, objetos que quebram, clima e efeitos.
-for(const n of'max bia leo bruno kira tita fera golias'.split(' '))BASE3D.onde[n]='lreal/';
+for(const n of'max bia leo bruno kira tita feracorpo feraarma golias'.split(' '))BASE3D.onde[n]='lreal/';
 const LREAL=(U,cx)=>{
   const{T,R,rand,pick,clamp,COL}=U,AX=cx.ar,CH=cx.ch,PY=cx.PY,alt=()=>0;
   const CF=[
@@ -9,7 +9,7 @@ const LREAL=(U,cx)=>{
     {ceu:'ceufogo',ceuY:-.1,ceuF:1.15,sol:{dir:[-.7,.42,.5],cor:0xffc08a,f:2.3},amb:{c:0x9a90b0,b:0x6a5444,f:.8},nevoa:[0xa8807a,.0038],exp:.95,envF:1.5,alcance:1600},
     {sol:{dir:[.2,.9,.4],cor:0xe8f0ff,f:.45},amb:{c:0xb8c4d8,b:0x5a5a60,f:.55},nevoa:[0x1a2028,.012],exp:.74,alcance:900,envX:1},
     {ceu:'ceu',ceuF:1.5,sol:{dir:[.45,.62,.55],cor:0xb4c8ff,f:1.0},amb:{c:0x5a6a9a,b:0x4a4a5a,f:.8},nevoa:[0x26304a,.0065],exp:1.35,envF:2.2,alcance:1200}][AX];
-  const B=BASE3D(U,{...CF,nl:6,sol:{...CF.sol,raio:26,longe:260,nb:.06},...(CF.envX?{envX:E=>{const m=(c,x,y,z,w,h,d)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));q.position.set(x,y,z);E.add(q)};m(0x3a4048,0,0,0,60,24,40);for(let i=-2;i<3;i++)m(new T.Color(6,6.4,7),i*11,10,0,7,.4,1.2);m(0x5a5852,0,-8,0,60,.4,40)}}:{})}),{S,V3,lin,H,celular,tx,LZ,un,ilumina,mat,MT,TILE,cx_,bx,cl,esf,tr,lat,pf,cano,junta,monta,luz,lote,copias,segue,MOD,personagem,Mt,raiz,ge,base,mira,poe,comeca,fechaLote,FX,solta,poeMarca,clarao,halo,relogio}=B;
+  const B=BASE3D(U,{...CF,nl:6,ossos:80,linhas:20,sol:{...CF.sol,raio:26,longe:260,nb:.06},...(CF.envX?{envX:E=>{const m=(c,x,y,z,w,h,d)=>{const q=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));q.position.set(x,y,z);E.add(q)};m(0x3a4048,0,0,0,60,24,40);for(let i=-2;i<3;i++)m(new T.Color(6,6.4,7),i*11,10,0,7,.4,1.2);m(0x5a5852,0,-8,0,60,.4,40)}}:{})}),{S,V3,lin,H,celular,tx,LZ,un,ilumina,mat,MT,TILE,cx_,bx,cl,esf,tr,lat,pf,cano,junta,monta,luz,lote,copias,segue,MOD,personagem,Mt,raiz,ge,base,mira,poe,comeca,fechaLote,FX,solta,poeMarca,clarao,halo,relogio}=B;
   let sd=11+AX*7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,num=n=>[...Array(n).keys()],som=(i=1)=>{let s=i*7919%233280;return()=>(s=(s*9301+49297)%233280)/233280},pick2=(r,a)=>a[Math.floor(r()*a.length)];
   const v1=V3(),v2=V3(),v3=V3(),m1=new T.Matrix4(),m2=new T.Matrix4(),q1=new T.Quaternion(),e1=new T.Euler(),o3=new T.Object3D();
   const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t};
@@ -155,7 +155,7 @@ const LREAL=(U,cx)=>{
   // o que cada lutador veste, preso ao osso (medidas na pose original do modelo)
   const NOME=['max','bia','leo','bruno','kira','tita','fera','golias'],ACC=[];
   const pul=(J,h,a)=>{const d=J[h].clone().sub(J[a]).normalize(),m=J[h].clone().addScaledVector(d,.2);return{d,m}},naMao=(J,h,g,off,c)=>{const{d}=pul(J,h,h-1),k=g.clone();k.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(V3(0,1,0),d)));const p=J[h].clone().addScaledVector(d,off);return[k,c,p.x,p.y,p.z]};
-  async function acessorios(){for(let f=0;f<8;f++){const n=NOME[f],J=MOD[n].J,md=await B.modelo(n),{p,h}=md,mn=h.mn,mx=h.mx,X=i=>mn[0]+(mx[0]-mn[0])*p[i*4]/65535,Y=i=>mn[1]+(mx[1]-mn[1])*p[i*4+1]/65535,Z=i=>mn[2]+(mx[2]-mn[2])*p[i*4+2]/65535;
+  async function acessorios(){for(let f=0;f<8;f++){if(f===6){ACC[6]={};continue}const n=NOME[f],J=MOD[n].J,md=await B.modelo(n),{p,h}=md,mn=h.mn,mx=h.mx,X=i=>mn[0]+(mx[0]-mn[0])*p[i*4]/65535,Y=i=>mn[1]+(mx[1]-mn[1])*p[i*4+1]/65535,Z=i=>mn[2]+(mx[2]-mn[2])*p[i*4+2]/65535;
       // cinta: elipse do corpo na altura y; ant: raio do antebraço perto da mão
       const cinta=(y,lx=.75,e=.07,c0)=>{let a=0,z0=9,z1=-9;for(let i=0;i<h.n;i++)if(Math.abs(Y(i)-y)<e&&Math.abs(X(i))<lx){a=Math.max(a,Math.abs(X(i)));z0=Math.min(z0,Z(i));z1=Math.max(z1,Z(i))}return{a,b:(z1-z0)/2,z:(z0+z1)/2,z1}},
         ant=(hh,d0,d1)=>{const{d}=pul(J,hh,hh-1);let r=0;for(let i=0;i<h.n;i++){v1.set(X(i),Y(i),Z(i)).sub(J[hh]);const a=v1.dot(d);if(a<d1&&a>d0&&v1.length()<.7)r=Math.max(r,Math.sqrt(Math.max(0,v1.lengthSq()-a*a)))}return Math.min(r,.2)};
@@ -174,7 +174,14 @@ const LREAL=(U,cx)=>{
   const roupa=(f,c)=>{const g=new T.Group();g.p=[];for(const b in ACC[f]){const o={};for(const m in ACC[f][b])o[m]=ACC[f][b][m].map(([a,k,...r])=>[a,k==='c'?COL[c]:k==='C'?luz(COL[c],2.4):k,...r]);const q=monta(o,true,0,false);q.matrixAutoUpdate=false;q.b=+b;g.p.push(q);g.add(q)}S.add(g);return g};
   const QT=new T.Quaternion(),QB=new T.Quaternion(),vd=V3(),pp=V3(),GEN=new Map(),um=new T.Color(),bran=new T.Color(1,1,1);
   const dirB=(J,b,f,lx,ly,lz)=>{vd.set(lx,ly,lz).normalize().applyQuaternion(QT);mira(J,b,f,vd.x,vd.y,vd.z)};
-  function lutador(k,t,dt){const n=NOME[k.f],J=MOD[n].J,q=k.pose,e=k.boss?2.5:[1,1,1,1.03,1,1.05,1,1][k.f],out_=k.dead&&k.volta>0&&k.volta<8;let g=GEN.get(k);if(!g){g=roupa(k.f,k.c);g.gy=1;GEN.set(k,g)}g.ok=true;
+  let FERA=null;
+  function fera(k,t,dt){const vis=!(k.inv>0&&!k.mv&&!k.dead&&!k.pega&&(t*8.3%1)<.4)&&!(k.dead&&k.volta>0&&k.volta<8),e=FERA,{M,J,ID,X}=e;e.passo(k,t,dt,cx,cx.MV);if(k.dead&&k.volta>0&&k.volta<8)return;
+    const fx=k.fur>0?.35+.2*Math.sin(t*14):k.pim>0?.3:k.fogoT>0?.6:0;um.setRGB(1,1,1);if(vis)poe(['feracorpo','feraarma'],um,k.stun>.1&&k.hp>0&&(k.stf||0)>0?1.2:fx,true,M);
+    const im=k.arma,mR=ID.maoR;if(im==='taco'||im==='bomba'){const o=usa(k.pose,im);o.matrixAutoUpdate=false;v3.copy(J[ID.d31R]).sub(J[mR]);const hh=v1.copy(J[mR]).addScaledVector(v3,1.1);v2.set(-.15,.35,.9).normalize();o.matrix.compose(hh,q1.setFromUnitVectors(v3.set(0,1,0),v2),v2.setScalar(1));o.matrix.multiply(m1.makeTranslation(0,im==='taco'?-.25:-.1,0)).premultiply(M[mR]);o.matrixWorldNeedsUpdate=true}
+    if(im==='obj'){const o=usa(k.pose,k.ot),a=k.tp[0],b=k.tp[1];o.position.set((a.x+b.x)/2,Math.max(a.y,b.y)+.1,(a.z+b.z)/2);o.rotation.set(0,k.mr,0)}
+    if(k.bolha){const o=usa(k.in,'bolha');o.position.set(k.x,k.y+2.1,0);o.rotation.y=t}
+    const de=k.dead||k.cai>.3;cap.setMatrixAt(capN++,m1.compose(v1.set((X[0].x+k.x)/2,piY(k)+.03,0),q1.set(0,0,0,1),v2.set(clamp(1.35-(k.y-piY(k))*.1,.4,1.35)*(de?1.6:1),1,clamp(1.25-(k.y-piY(k))*.1,.4,1.25))))}
+  function lutador(k,t,dt){if(k.f===6&&FERA)return fera(k,t,dt);const n=NOME[k.f],J=MOD[n].J,q=k.pose,e=k.boss?2.5:[1,1,1,1.03,1,1.05,1,1][k.f],out_=k.dead&&k.volta>0&&k.volta<8;let g=GEN.get(k);if(!g){g=roupa(k.f,k.c);g.gy=1;GEN.set(k,g)}g.ok=true;
     const pisca=k.inv>0&&!k.mv&&!k.dead&&!k.pega&&(t*8.3%1)<.4;g.visible=!pisca&&!out_;if(out_)return;
     const an=k.m.g.rotation.y*(k.f===6&&Math.abs(k.m.g.rotation.y)<1?.82:1),idle=k.po===cx.PO.idle&&!k.dead,res=Math.sin(t*2.4+k.c*1.7),deit=q[11];raiz(k.x+(k.tm||0),k.y,k.boss?-.8:0,an,e);
     base(J,deit,0,0);QB.setFromEuler(e1.set(deit,0,0,'XYZ'));QT.setFromEuler(e1.set(q[0]+(idle?res*.03:0),q[1],(q[14]||0),'XYZ')).premultiply(QB);
@@ -206,7 +213,7 @@ const LREAL=(U,cx)=>{
     un.fest.value+=((live&&(cx.vit||cx.phase==='over'||cx.F.some(k=>k.stun>.3))?1:.25)-un.fest.value)*Math.min(1,dt*4);for(const f of VIDA)f(t,dt);
     for(const k of cx.F){lutador(k,t,dt);if(k.mv==='e5'&&k.t>.3&&k.t<.95){feixe.visible=true;feixe.position.set(k.x+k.d*9.6,k.y+2.6,.2);feixe.b.scale.set(1+Math.random()*.5,1,1+Math.random()*.5);clarao(k.x+k.d*5,k.y+3,2,26,.12);solta(k.x+k.d*rand(1,17),k.y+2.6,.4,{n:3,q:3,c:0x7ad8ff,f:3,esp:3,vida:.3,tam:.14})}
       if(k.mv==='e2'&&Math.random()<.6)solta(k.x+rand(-1.6,1.6),k.y+rand(1,3),rand(-1,1),{q:0,c:0xd8d0c0,esp:2,vida:.4,tam:.7,cresce:2,alfa:.25});if(k.mv==='e4')solta(k.x,k.y+rand(.5,3.4),rand(-.3,.3),{n:3,q:0,c:0x2a1a3a,esp:1,vida:.6,tam:.9,cresce:1.6,alfa:.5});if(k.fur>0&&Math.random()<.25)solta(k.x,k.y+3,.2,{q:0,c:0xd8d0d0,v:[0,2,0],esp:.6,vida:.7,tam:.4,cresce:1.4,alfa:.16})}
-    for(const[k,g]of GEN)if(!g.ok){S.remove(g);GEN.delete(k)}cap.count=Math.max(1,Math.min(16,capN));if(!capN)cap.setMatrixAt(0,m1.makeScale(0,0,0));cap.instanceMatrix.needsUpdate=true;
+    FERA&&FERA.limpa();for(const[k,g]of GEN)if(!g.ok){S.remove(g);GEN.delete(k)}cap.count=Math.max(1,Math.min(16,capN));if(!capN)cap.setMatrixAt(0,m1.makeScale(0,0,0));cap.instanceMatrix.needsUpdate=true;
     if(cx.cine){const k=cx.cine.k,c=[0xff8a2a,0x8fe4ff,0xffe07a,0xff5a2a,0xa06aff,0x5be6ff,0xffb03a,0xff5a1a][k.f],y=k.y+(k.boss?6:2.6);for(let i=0;i<4;i++){const a=rand(0,6.28),r=rand(2,3.5)*(k.boss?2:1);solta(k.x+Math.cos(a)*r,y+Math.sin(a)*r,.4,{q:3,c,f:3,v:[-Math.cos(a)*r*3,-Math.sin(a)*r*3,0],esp:.2,vida:.3,tam:.18})}clarao(k.x,y,2.4,7,.1)}
     for(const o of cx.objs){const g=usa(o,o.t);g.position.set(o.x+Math.sin(t*60)*o.tr*.5,0,-1.5);g.rotation.set(0,o.ry,(o.d||0)*-o.tr*.4);o.tr=Math.max(0,o.tr-dt)}
     if(cx.food){const g=usa(cx.food,cx.food.t);g.position.set(cx.food.x,cx.food.y+.15+Math.sin(t*3)*.1,.1);g.rotation.y=t*1.6;if(Math.random()<.12)solta(cx.food.x,cx.food.y+.7,.2,{q:3,c:0xffe0a0,f:2,esp:1,vida:.5,tam:.12})}
@@ -241,5 +248,5 @@ const LREAL=(U,cx)=>{
   const KG={m:()=>({madeira:[[cx_(.9,.24,.07,.02),0xa87850]]}),l:()=>({pintado:[[cx_(.6,.5,.05,.02),0xa03022]]}),c:()=>({pintado:[[pedraG(3,.24,.4,1),0xa85a3a]]}),v:()=>({pintado:[[cx_(.6,.7,.06,.02),0x8a1a1a]],vidro:[[bx(.4,.3,.03),0xa8d0e8,.4,.2,0]]}),p:()=>({rocha:[[pedraG(5,.32,.8,1),0x8a7a76]]})},KC={},CAC=[];
   function cacos(x,y,z,g){const c=KC[g]||(KC[g]=monta(KG[g](),true));for(let i=0;i<9;i++){const m=c.clone();m.position.set(x+rand(-.5,.5),y+rand(-.7,.7),z+rand(-.4,.4));m.rotation.set(rand(0,6),rand(0,6),rand(0,6));m.scale.setScalar(rand(.6,1.2));S.add(m);CAC.push({m,v:[rand(-7,7),rand(4,10),rand(-2,5)],w:[rand(-9,9),rand(-9,9),rand(-9,9)],t:rand(2.4,4)})}while(CAC.length>45)S.remove(CAC.shift().m)}
   function passo(dt){FX.step(dt);for(const c of CAC){c.t-=dt;const m=c.m,p=m.position;c.v[1]-=22*dt;p.x+=c.v[0]*dt;p.y+=c.v[1]*dt;p.z+=c.v[2]*dt;if(p.y<.12){p.y=.12;if(c.v[1]<-1.5)c.v[1]*=-.36;else c.v[1]=0;for(const i of[0,2])c.v[i]*=.72;for(let i=0;i<3;i++)c.w[i]*=.6;if(Math.abs(c.v[0])<.4){m.rotation.x+=(Math.round(m.rotation.x/H)*H-m.rotation.x)*.2}}m.rotation.x+=c.w[0]*dt;m.rotation.y+=c.w[1]*dt;m.rotation.z+=c.w[2]*dt;if(c.t<.5)m.scale.multiplyScalar(.9)}for(let i=CAC.length;i--;)if(CAC[i].t<=0){S.remove(CAC[i].m);CAC.splice(i,1)}}
-  return{S,ver,quadro,emite,impacto,tira(k){const g=GEN.get(k);if(g){S.remove(g);GEN.delete(k)}},FX:{step:passo},liga:B.liga,alivia:B.alivia,B,get nivel(){return B.nivel},carrega:f=>B.carrega(f,async()=>{const l=CH?NOME:NOME;await Promise.all(l.map(n=>B.conta(personagem(n,n==='golias'?2:6))));await acessorios();MOD.bruno.M.color.setRGB(.86,.76,.68);MOD.leo.M.color.setRGB(.95,.88,.82)})};
+  return{S,ver,quadro,emite,impacto,tira(k){const g=GEN.get(k);if(g){S.remove(g);GEN.delete(k)}},FX:{step:passo},liga:B.liga,alivia:B.alivia,B,get nivel(){return B.nivel},carrega:f=>B.carrega(f,async()=>{const l=[...NOME.filter(n=>n!=='fera'),'feracorpo','feraarma'];await Promise.all(l.map(n=>B.conta(personagem(n,n==='golias'?2:6))));FERA=await LFERA(U,B);await acessorios();MOD.bruno.M.color.setRGB(.86,.76,.68);MOD.leo.M.color.setRGB(.95,.88,.82)})};
 };

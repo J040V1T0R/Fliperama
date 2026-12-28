@@ -63,7 +63,7 @@ const BASE3D=(U,op)=>{
   const segue=(x,y,z)=>{const p=RS*2/sol.shadow.mapSize.x*8;x=Math.round(x/p)*p;z=Math.round(z/p)*p;sol.target.position.set(x,y,z);sol.position.copy(sol.target.position).addScaledVector(sd,150);sol.target.updateMatrixWorld()};segue(0,0,0);
 
   /* ---- gente e zumbis: malha com esqueleto, desenhada em lote; os ossos de todos vão numa textura ---- */
-  const NB=18,LIN_=72,OD=new Float32Array(NB*3*LIN_*4),OT=new T.DataTexture(OD,NB*3,LIN_,T.RGBAFormat,T.FloatType);un.ossos.value=OT;
+  const NB=18,LG=op.ossos||NB,LIN_=op.linhas||72,OD=new Float32Array(LG*3*LIN_*4),OT=new T.DataTexture(OD,LG*3,LIN_,T.RGBAFormat,T.FloatType);un.ossos.value=OT;
   const PELE_V=`attribute vec4 si,sw;attribute float aF;attribute float aS;attribute vec4 aT;uniform sampler2D ossos;uniform vec3 pmn,pmx;varying vec4 vT;varying float vF;
   mat4 osso(float b){int x=int(b+.5)*3,y=int(aS+.5);vec4 a=texelFetch(ossos,ivec2(x,y),0),c=texelFetch(ossos,ivec2(x+1,y),0),d=texelFetch(ossos,ivec2(x+2,y),0);return mat4(a.x,c.x,d.x,0.,a.y,c.y,d.y,0.,a.z,c.z,d.z,0.,a.w,c.w,d.w,1.);}\n`;
   const pele=(s,m)=>{Object.assign(s.uniforms,un,m.un);s.vertexShader=PELE_V+s.vertexShader.replace('void main() {','void main() {\nmat4 K=osso(si.x)*sw.x+osso(si.y)*sw.y+osso(si.z)*sw.z+osso(si.w)*sw.w;').replace('#include <beginnormal_vertex>','vec3 objectNormal=mat3(K)*normal.xyz;').replace('#include <begin_vertex>','vec3 transformed=(K*vec4(mix(pmn,pmx,position),1.)).xyz;vT=aT;vF=floor(aF*127.+.5);')};
@@ -90,9 +90,9 @@ const BASE3D=(U,op)=>{
   function base(J,x,y=0,z=0,dy=0,dz=0){const q=q1.setFromEuler(eu.set(x,y,z));Rm[0].copy(q);v1.copy(J[0]);v3.copy(v1).applyQuaternion(q);m1.makeRotationFromQuaternion(q);m1.setPosition(v1.x-v3.x,v1.y-v3.y+dy,v1.z-v3.z+dz);Mt[0].multiply(m1)}
   // aponta o osso b (de b até a junta f) para a direção (x,y,z) do modelo
   function mira(J,b,f,x,y,z,k=1){v1.subVectors(J[f],J[b]).normalize().applyQuaternion(Rm[PAI[b]]);v2.set(x,y,z).normalize();q2.setFromUnitVectors(v1,v2);if(k<1)q2.slerp(RQ.identity(),1-k);RQ.copy(Rm[PAI[b]]).invert();q1.copy(RQ).multiply(q2).multiply(Rm[PAI[b]]);gira(J,b,q1.clone())}
-  function grava(l){for(let b=0;b<NB;b++){const e=Mt[b].elements,o=(l*NB*3+b*3)*4;OD[o]=e[0];OD[o+1]=e[4];OD[o+2]=e[8];OD[o+3]=e[12];OD[o+4]=e[1];OD[o+5]=e[5];OD[o+6]=e[9];OD[o+7]=e[13];OD[o+8]=e[2];OD[o+9]=e[6];OD[o+10]=e[10];OD[o+11]=e[14]}}
+  function grava(l,Ms=Mt){for(let b=0;b<Ms.length;b++){const e=Ms[b].elements,o=(l*LG*3+b*3)*4;OD[o]=e[0];OD[o+1]=e[4];OD[o+2]=e[8];OD[o+3]=e[12];OD[o+4]=e[1];OD[o+5]=e[5];OD[o+6]=e[9];OD[o+7]=e[13];OD[o+8]=e[2];OD[o+9]=e[6];OD[o+10]=e[10];OD[o+11]=e[14]}}
   let linha=0;const cor3=new T.Color(),BR=new T.Color(1,1,1);
-  function poe(n,c,fogo,perto){if(linha>=LIN_-1)return;grava(linha);const M=MOD[n];for(const k of perto?[0,2]:[1,2]){const l=M.l[k];if(l.n>=l.aS.count)continue;l.aS.array[l.n]=linha;l.aT.array.set([c.r,c.g,c.b,fogo],l.n*4);l.n++}linha++}
+  function poe(n,c,fogo,perto,Ms){if(linha>=LIN_-1)return;grava(linha,Ms);for(const n_ of[].concat(n)){const M=MOD[n_];for(const k of perto?[0,2]:[1,2]){const l=M.l[k];if(l.n>=l.aS.count)continue;l.aS.array[l.n]=linha;l.aT.array.set([c.r,c.g,c.b,fogo],l.n*4);l.n++}}linha++}
   function comeca(){linha=0;for(const n in MOD)for(const l of MOD[n].l)l.n=0}
   function fechaLote(){for(const n in MOD)for(const l of MOD[n].l){l.m.visible=l.n>0;l.g.instanceCount=l.n;if(l.n){l.aS.needsUpdate=l.aT.needsUpdate=true}}OT.needsUpdate=true}
 
