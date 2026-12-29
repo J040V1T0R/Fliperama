@@ -124,7 +124,7 @@ GAMES.moles=U=>{
       for(let i=0;i<n;i++){const g=ch&&i===0||round===4&&i===0;const k=novo({c:2,name:g?'Grandão':'Capanga',cor:g?0x8a3ad0:pick([0x5a6072,0x4a5266,0x6a5a6a]),v:g?1:4,time:1,e:g?(ch?1.750:1.450):1,max:g?(ch?420:220):[45,60,75][U.level]});F.push(k);poe(k,rand(4,11),(i-(n-1)/2)*3,1.500+i*2)}F.filter(k=>!k.time).forEach((k,i)=>poe(k,-8,(i-.5)*3))}
     else F.forEach((k,i)=>{const[x,z]=A.nasce[i];poe(k,x,z)});
     U.big(gangue?(round===5?'Chefão!':'Onda '+round):'Round '+round,14);if(round===1)U.hint(A.dica)}
-  function cai(k){k.fora=true;solta(k);solta2(k);k.m.g.visible=false;const p=k.P[0];FX.emit(p.x,p.y+1,p.z,{n:26,cor:A.gap?0xe8c27a:0xffffff,v:[0,11,0],esp:7,vida:.8,tam:.8,grav:16});sfx(600,70,.6,'sawtooth',.18);U.torcida(.6,1.600);if(k.p)k.p.bz++;if(k.quem&&k.qt>t&&k.quem!==k){k.quem.des2=1;U.hint(k.quem.name+' derrubou '+k.name+'!')}else U.hint(k.name+' caiu!')}
+  function cai(k){k.fora=true;U.narra('festa.queda',k);solta(k);solta2(k);k.m.g.visible=false;const p=k.P[0];FX.emit(p.x,p.y+1,p.z,{n:26,cor:A.gap?0xe8c27a:0xffffff,v:[0,11,0],esp:7,vida:.8,tam:.8,grav:16});sfx(600,70,.6,'sawtooth',.18);U.torcida(.6,1.600);if(k.p)k.p.bz++;if(k.quem&&k.qt>t&&k.quem!==k){k.quem.des2=1;U.hint(k.quem.name+' derrubou '+k.name+'!')}else U.hint(k.name+' caiu!')}
   function step(dt){if(!S)return;FX.step(dt);hit=Math.max(0,hit-dt*1.600);if(U.state!=='race')return;t+=dt;A.passo(dt);
     if(fase==='intro'){ft-=dt;if(ft<=0){fase='luta';U.big('Briga!',14);sfx(700,1000,.3,'square',.16);setTimeout(()=>{if(U.state==='race'&&fase==='luta')U.big('')},700)}}
     for(const k of F)if(!k.fora)logica(k,dt);const n=Math.max(1,Math.ceil(dt/.0085));for(let i=0;i<n;i++)fisica(dt/n);

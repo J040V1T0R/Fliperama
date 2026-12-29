@@ -111,7 +111,7 @@ GAMES.corrida=U=>{
       if(vivo(k))for(const h of hz){if(h.bar){const x=k.x-h.x,z=k.z-h.z,ca=Math.cos(h.a),sa=-Math.sin(h.a),l=x*ca+z*sa,p=x*-sa+z*ca;if(Math.abs(l)<h.L&&Math.abs(p)<h.r+k.r&&k.y<h.y+h.r-.1&&k.y+k.h>h.y-h.r){const v=-h.w*l;pancada(k,-sa*v*1.100+x*.3,7,ca*v*1.100+z*.3,.5)}}
         else{const x=k.x-h.x,y=k.y+.9-h.y,z=k.z-h.z,d=Math.hypot(x,y,z);if(d<h.r+.65){const s=h.vx?Math.sign(h.vx):Math.sign(x);pancada(k,h.vx?s*h.f:x*5,7,h.vz?h.vz*1.100:z*2,.7)}}}
       k.zmin=Math.min(k.zmin,k.z);const lim=ult?-24:(segs.filter(s=>k.z<s.z0).pop()?.y0||0)-9;
-      if(k.y<lim){if(ult){k.fora=1;k.vida=t;k.m.g.visible=k.so.visible=false;k.pos=K.filter(q=>!q.fora).length+1;FX.emit(k.x,-14.500,k.z,{n:30,cor:tm.mar,v:[0,12,0],esp:7,vida:.8,tam:1,grav:20});sfx(500,60,.6,'sawtooth',.15);U.ohh(.5);if(k.p)k.p.bz++}
+      if(k.y<lim){if(ult){U.narra('festa.queda',k);k.fora=1;k.vida=t;k.m.g.visible=k.so.visible=false;k.pos=K.filter(q=>!q.fora).length+1;FX.emit(k.x,-14.500,k.z,{n:30,cor:tm.mar,v:[0,12,0],esp:7,vida:.8,tam:1,grav:20});sfx(500,60,.6,'sawtooth',.15);U.ohh(.5);if(k.p)k.p.bz++}
         else{FX.emit(k.x,-14.500,k.z,{n:20,cor:tm.mar,v:[0,12,0],esp:6,vida:.8,tam:1,grav:20});sfx(400,80,.4,'triangle',.12);volta(k)}}
       if(!ult&&!k.fim&&k.z<fimZ){k.fim=1;k.tf=t;k.pos=++chegou;if(k.p||chegou===1){U.torcida(.7,2);sfx(500,1200,.4,'triangle',.2)}for(const q of[0xffd23a,0xff4fa3,0x4fe0ff,0x7dff9a])FX.emit(k.x,k.y+4,k.z,{n:12,cor:q,esp:8,vida:1.300,tam:.4,grav:9});if(!acabou&&k.p)acabou=t+18}
     }

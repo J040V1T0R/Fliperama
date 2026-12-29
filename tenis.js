@@ -37,7 +37,7 @@ GAMES.tenis=U=>{
     if(!jog()||k.p?.id!=='kb'&&!jog()){const f=(k.z-b.z)*dir(k.side);k.sw=.34;if(last===k.side||!mine(k)||f>13||f<-5||Math.abs(b.x-k.x)>9||b.y>13)return;const tm=clamp((f-3)/8,-1,1);return golpe(k,pw,k.sup>=1&&pw>.75?'super':b.y>8?'forte':pw<.18?'lob':'forte',-tm*dir(k.side))}
     k.arm={pw,tp,t:.42};k.adx=dx;k.afd=fundo}
   function point(s,why){
-    if(!live)return;live=false;pts[s]++;wait=2.200;U.torcida(clamp(.4+troca*.06,.4,1),1.800);sfx(700,1100,.3,'triangle');const rl=troca;if(rl>7)why=(why||'')+` ${rl} trocas!`;fest=1.300;pl.forEach(k=>k.hu=k.side===s?1:-1);
+    if(!live)return;live=false;pts[s]++;wait=2.200;U.torcida(clamp(.4+troca*.06,.4,1),1.800);sfx(700,1100,.3,'triangle');const rl=troca;U.narra(rl>7?'festa.troca':'festa.ponto');if(rl>7)why=(why||'')+` ${rl} trocas!`;fest=1.300;pl.forEach(k=>k.hu=k.side===s?1:-1);
     if(pts[s]>=4&&pts[s]-pts[1-s]>=2){games[s]++;pts=[0,0];sv=(sv+1)%pl.length;why='Game de '+name(s);U.fala(why)}
     U.hint(why||'Ponto de '+name(s));
     if(games[s]>=VIT){const o=[...pl].sort((a,c)=>games[c.side]-games[a.side]);return U.finish(name(s)+' venceu!',o.map(k=>({c:k.c,name:k.name,val:games[k.side]+(games[k.side]===1?' game':' games'),me:!!k.p})))}}

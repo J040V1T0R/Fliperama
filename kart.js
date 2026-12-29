@@ -128,7 +128,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,DU=TK0===8,VU=TK0===9,MA=T
   const CLI=[['Começou a chover!','Pista molhada: o drift enche mais rápido'],['Tempestade de areia!','O vento empurra o kart'],['Temporal na cidade!','Pista molhada: cuidado nas curvas'],0,['Nevasca!','Olhe o gelo na pista'],['O vulcão acordou!','Fuja dos círculos vermelhos']][TK];let clima=0,climaOn=false;
   const agua=()=>TK===0||TK===2?clima:TK===4?.35+clima*.3:0;
   function nitro(k,q){const a=k.nt;k.nt=Math.min(1,k.nt+q);if(a<1&&k.nt>=1&&k.p){tell(k,'Nitro cheio!');buzz(k);sfx(600,1500,.3,'triangle')}}
-  function soltaNitro(k){if(k.nt<1||k.spin>0||k.done||k.fora)return;k.nt=0;k.sn=2.4;k.turbo=2.4;FX.emit(k.x,1.2,k.z,{n:22,cor:0x5bd0ff,esp:10,vida:.5,tam:1.2});if(k.p){tell(k,'NITRO!');buzz(k);sfx(120,1200,.9,'sawtooth',.12);U.hiss(1.1,.2,2600)}}
+  function soltaNitro(k){if(k.nt<1||k.spin>0||k.done||k.fora)return;k.nt=0;k.sn=2.4;k.turbo=2.4;FX.emit(k.x,1.2,k.z,{n:22,cor:0x5bd0ff,esp:10,vida:.5,tam:1.2});if(k.p){tell(k,'NITRO!');U.narra('kart.nitro',k);buzz(k);sfx(120,1200,.9,'sawtooth',.12);U.hiss(1.1,.2,2600)}}
   function temporal(dt){
     if(CLI&&!climaOn&&karts.some(k=>k.lap>=2)&&!U.regra){climaOn=true;U.fala(CLI[0],false);for(const q of humans){tell(q,CLI[0]);q.mt=2.6}sfx(90,40,1.2,'sawtooth',.14);U.hiss(1.6,.2,700)}
     if(climaOn)clima=Math.min(1,clima+dt/5);
@@ -194,7 +194,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,DU=TK0===8,VU=TK0===9,MA=T
   const tell=(k,t)=>{k.msg=t;k.mt=1.5},buzz=k=>{if(k.p){k.p.bz++;k.bat=.45}};
   function hit(k,t,src){
     if(k.safe>0||k.spin>0||k.est>0||k.fora)return;if(k.shield>0){k.shield=0;k.safe=1;if(k.p)sfx(500,250,.2,'triangle');return}
-    k.mo=Math.max(0,k.mo-3);FX.emit(k.x,1.5,k.z,{n:12,cor:0xffd23a,esp:9,vida:.6,tam:.7,grav:18});k.spin=1.1*TIPO[k.f].b;k.safe=2.6;k.v*=.25;k.turbo=0;k.dr=0;k.ch=0;buzz(k);if(t)tell(k,t);if(k.p)sfx(400,60,.6,'sawtooth');
+    k.mo=Math.max(0,k.mo-3);FX.emit(k.x,1.5,k.z,{n:12,cor:0xffd23a,esp:9,vida:.6,tam:.7,grav:18});if(k.p||src?.p)U.narra(BT&&k.vid>1?'kart.balao':/anana/.test(t)?'kart.banana':/íssil/.test(t)?'kart.missil':/omba/.test(t)?'kart.bomba':/trem/.test(t)?'kart.trem':'kart.bate',k);k.spin=1.1*TIPO[k.f].b;k.safe=2.6;k.v*=.25;k.turbo=0;k.dr=0;k.ch=0;buzz(k);if(t)tell(k,t);if(k.p)sfx(400,60,.6,'sawtooth');
     if(BT){k.vid--;festa=1.2;FX.emit(k.x,6,k.z,{n:16,cor:COL[k.c],esp:9,vida:.6,tam:.7,grav:8});if(src&&src!==k){src.pts++;if(src.p){tell(src,'Acertou '+k.name+'!');U.torcida(.35,1.1)}}
       if(k.vid<=0){k.fora=clock;k.item=null;k.roll=0;FX.emit(k.x,2,k.z,{n:34,cor:0xffa52e,esp:14,vida:.7,tam:2.4});sfx(170,30,.8,'sawtooth',.22);U.torcida(.8,2);marca(k);const v=karts.filter(q=>!q.fora);if(k.p){tell(k,'Você saiu!');k.mt=4}if(v.length>1)U.fala(k.name+' está fora! Restam '+v.length,false)}
       else if(k.vid===1&&k.p)tell(k,'Último balão!')}
@@ -257,7 +257,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,DU=TK0===8,VU=TK0===9,MA=T
       for(const q of pads)if(k.pd<=0&&k.y<=0&&Math.hypot(q.x-k.x,q.z-k.z)<4){k.turbo=Math.max(k.turbo,.9);k.pd=1;if(k.p)sfx(300,800,.25,'sawtooth',.07)}
       for(const q of boxes)if(q.t<=0&&(q.x-k.x)**2+(q.z-k.z)**2<9){q.t=5;if(!k.item&&k.roll<=0){k.roll=.8;k.ui=rand(.6,1.6);if(k.p)sfx(400,800,.15)}}return}
     // atalho: dentro dele o progresso anda junto
-    if(DEF.atalho){const[a,b]=DEF.atalho,[l,j]=nearA(k.x,k.z);if(!k.atj&&l<5.5&&j>4&&j<20&&k.i>a-12&&k.i<b&&Math.abs(k.lat)>W-1){k.atj=true;if(k.p){tell(k,'Atalho secreto!');sfx(600,1500,.4,'triangle')}}
+    if(DEF.atalho){const[a,b]=DEF.atalho,[l,j]=nearA(k.x,k.z);if(!k.atj&&l<5.5&&j>4&&j<20&&k.i>a-12&&k.i<b&&Math.abs(k.lat)>W-1){k.atj=true;if(k.p){tell(k,'Atalho secreto!');U.narra('kart.atalho',k);sfx(600,1500,.4,'triangle')}}
       if(k.atj){if(l>13||j>=57||j<2){k.atj=false}else{k.atl=j;k.i=Math.round(a+(b-a)*j/60);k.lat=l<6?0:W+3;return resto(k)}}}
     // posição na pista: só procura perto, então cortar caminho não conta
     let m=1e9,j=k.i;for(let o=-9;o<10;o++){const n=(k.i+o+N)%N,q=(P[n].x-k.x)**2+(P[n].z-k.z)**2;if(q<m){m=q;j=n}}
@@ -279,7 +279,7 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,DU=TK0===8,VU=TK0===9,MA=T
     mov.forEach(q=>{q.f+=dt;const c=q.f%6,l=Math.floor(q.f/6)%2?-1:1,s=l*(-20+c/6*40),[x,z,h]=at(q.i,s);q.x=x;q.z=z;q.m.position.set(x,TK!==2?2.2:0,z);if(TK!==2)q.m.rotation.set(0,h,-l*q.f*3);else q.m.rotation.y=h+l*H});
     for(const q of coins){q.t-=dt;q.m.visible=q.t<=0;q.m.rotation.y+=dt*3}
     FX.step(dt);soltos(dt);for(const b of boxes){b.t-=dt;b.m.visible=b.t<=0;b.m.rotation.y+=dt*1.5}
-    if(U.state==='count'){const o=Math.ceil(cd);cd-=dt;const n=Math.ceil(cd);if(n!==o)n>0?sfx(440,430,.2):sfx(880,870,.5);U.big(cd>0?n:'Vai!');if(cd<=0){U.state='race';for(const k of karts){const p=k.p?performance.now()-k.ant<450:Math.random()<.25+U.level*.2;if(p){k.turbo=1.1;if(k.p)tell(k,'Largada perfeita!')}}setTimeout(()=>U.big(''),700)}return}
+    if(U.state==='count'){const o=Math.ceil(cd);cd-=dt;const n=Math.ceil(cd);if(n!==o)n>0?sfx(440,430,.2):sfx(880,870,.5);U.big(cd>0?n:'Vai!');if(cd<=0){U.state='race';for(const k of karts){const p=k.p?performance.now()-k.ant<450:Math.random()<.25+U.level*.2;if(p){k.turbo=1.1;if(k.p){tell(k,'Largada perfeita!');setTimeout(()=>U.narra('kart.perfeita',k),1500)}}}setTimeout(()=>U.big(''),700)}return}
     if(U.state!=='race')return;if(rep)return;clock+=dt;festa=Math.max(0,festa-dt);
     for(const k of karts){if(k.cho>0)k.cho-=dt;if(!k.fora)drive(k,dt)}temporal(dt);grava();
     for(let a=0;a<karts.length;a++)for(let b=a+1;b<karts.length;b++){const p=karts[a],q=karts[b];if(p.fora||q.fora)continue;const dx=q.x-p.x,dz=q.z-p.z,l_=Math.hypot(dx,dz)||.01,d=UL?l_/(1+.85*((dx*Math.sin(p.h)+dz*Math.cos(p.h))/l_)**2):l_;if(d<2.9&&Math.abs(p.y-q.y)<2){if(p.est>0&&!q.est)hit(q,'Atropelado!',p);if(q.est>0&&!p.est)hit(p,'Atropelado!',q);if(BT){const f=(p.x===q.x)?0:1;if(p.turbo>.1&&q.turbo<=0&&p.v>44&&f)hit(q,'Trombada!',p);else if(q.turbo>.1&&p.turbo<=0&&q.v>44&&f)hit(p,'Trombada!',q)}const o=(2.9-d)/d,w=p.f===q.f?.5:p.f===3?.2:q.f===3?.8:.5;p.x-=dx*o*w;p.z-=dz*o*w;q.x+=dx*o*(1-w);q.z+=dz*o*(1-w);const f=Math.sin(p.h)*dx+Math.cos(p.h)*dz>0?1:-1;p.v-=f*6*dt;q.v+=f*6*dt}}
@@ -296,13 +296,13 @@ const PISTA=(U,TK0,PAI)=>{const NE=TK0===6,NV=TK0===7,DU=TK0===8,VU=TK0===9,MA=T
     }
     obj=obj.filter(o=>!o.dead);
     if(BT){[...karts].sort((a,b)=>(a.fora?a.fora:1e9)<(b.fora?b.fora:1e9)?1:(a.fora||1e9)>(b.fora||1e9)?-1:b.vid-a.vid||b.pts-a.pts).forEach((k,i)=>k.rank=i+1);const v=karts.filter(k=>!k.fora);if(!endAt&&(v.length<2||clock>150||humans.every(k=>k.fora)&&!BTsolo()))endAt=clock+2;if(endAt&&clock>=endAt)fecha();return}
-    [...karts].sort((a,b)=>(b.fora||1e9)-(a.fora||1e9)||(a.done||1e9)-(b.done||1e9)||(b.lap*N+b.i)-(a.lap*N+a.i)).forEach((k,i)=>k.rank=i+1);
+    [...karts].sort((a,b)=>(b.fora||1e9)-(a.fora||1e9)||(a.done||1e9)-(b.done||1e9)||(b.lap*N+b.i)-(a.lap*N+a.i)).forEach((k,i)=>{k.rank=i+1;if(i===0&&!k.done&&clock>7&&lid!==k){lid!==null&&k.p&&U.narra('kart.lider',k);lid=k}});{const a=karts.find(k=>k.rank===1),b=karts.find(k=>k.rank===2);if(a&&b&&(a.p||b.p)&&!a.done&&a.lap===LAPS&&Math.hypot(a.x-b.x,a.z-b.z)<9)U.narra('kart.colado')}
     if(ELI){if(endAt&&clock>=endAt)fecha();return}if(!endAt&&humans.every(k=>k.done))endAt=clock+3.5;
     if(!endAt&&humans.some(k=>k.done))endAt=clock+45;
     if(endAt&&humans.every(k=>k.done))endAt=Math.min(endAt,clock+3.5);
     if(endAt&&clock>=endAt)fecha();
   }
-  const BTsolo=()=>false;
+  let lid=null;const BTsolo=()=>false;
 
   /* ---- replay: guarda os últimos segundos e repete em câmera lenta ---- */
   let fita=[],clip=null,rep=null,gT=0;

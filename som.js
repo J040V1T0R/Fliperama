@@ -61,16 +61,13 @@ const SOM=()=>{
     if(b<=60&&d>=.35){ruido(t,d*1.3,g*2.2,'lowpass',2200,bus,.6,110);bumbo(t,g*3.2,bus);ruido(t,.05,g*1.6,'highpass',2500,bus)}
     else if(b<=60&&tp!=='triangle'){bumbo(t,g*2.4,bus);ruido(t,.06,g*1.8,'bandpass',1500,bus)}
     else if(tp==='triangle'&&b>a*1.5&&d>.15){const h=C.createOscillator(),q=C.createGain();h.type='sine';h.frequency.setValueAtTime(b*1.5,t+d*.55);env(q,t+d*.55,.005,g*.7,.28);h.connect(q).connect(bus);h.start(t+d*.55);h.stop(t+d+.4)}}
-  // narrador em português, com a voz do próprio aparelho
-  const acha=()=>{const v=window.speechSynthesis?.getVoices?.()||[];voz=v.find(x=>/pt[-_]BR/i.test(x.lang)&&/natural|google|francisca|antonio|luciana/i.test(x.name))||v.find(x=>/pt[-_]BR/i.test(x.lang))||v.find(x=>/^pt/i.test(x.lang))||null};
-  try{acha();speechSynthesis.onvoiceschanged=acha}catch{}
-  let ult='',ut=0;
-  function fala(t,fura=true){t=String(t).replace(/\$\s*([\d.]+)/g,'$1 reais').replace(/[·★+]/g,' ').trim();if(!t||modo>0||!window.speechSynthesis)return;if(!voz)acha();if(!voz)return;const n=performance.now();if(t===ult&&n-ut<2500)return;const s=speechSynthesis;if(s.speaking||s.pending){if(!fura)return;s.cancel()}ult=t;ut=n;const u=new SpeechSynthesisUtterance(t);u.voice=voz;u.lang=voz.lang;u.rate=1.2;u.pitch=1.12;u.volume=1;u.onstart=()=>{falando=1;nivel()};u.onend=u.onerror=()=>{falando=0;nivel()};s.speak(u)}
+  // narrador: falas gravadas (narrador.js)
+  const N=NARRADOR(()=>C,()=>out,()=>modo>0,v=>{falando=v;nivel()}),fala=(t,f)=>N.fala(t,f);
   const NM=['Som: tudo','Som: sem narrador','Som: só efeitos','Som: desligado'];
   function troca(){modo=(modo+1)%4;try{localStorage.som=modo}catch{}aplica();return NM[modo]}
-  function aplica(){if(modo>0)try{speechSynthesis.cancel()}catch{}falando=0;if(C){out.gain.value=modo>2?0:.9;nivel();const n=tocando;if(modo<2&&n){tocando=null;musica(n,vel)}else if(modo>2)amb(0)}}
+  function aplica(){if(modo>0)N.cala();falando=0;if(C){out.gain.value=modo>2?0:.9;nivel();const n=tocando;if(modo<2&&n){tocando=null;musica(n,vel)}else if(modo>2)amb(0)}}
   try{modo=clampM(+localStorage.som||0)}catch{}function clampM(v){return v>=0&&v<4?v:0}
-  return{monta:(c,d)=>{const b=monta(c,d);aplica();const n=tocando;tocando=null;if(n)musica(n,vel);return b},musica,torcida,ohh,sfx,fala,troca,nome:()=>NM[modo],faixas:Object.keys(TR),
+  return{narra:N.narra,N,monta:(c,d)=>{const b=monta(c,d);aplica();const n=tocando;tocando=null;if(n)musica(n,vel);return b},musica,torcida,ohh,sfx,fala,troca,nome:()=>NM[modo],faixas:Object.keys(TR),
     // só para conferir as músicas sem alto-falante
     async prova(n,seg){const o=new OfflineAudioContext(1,44100*seg,44100);const s=[C,bus,musG,rev,out,nz,tocando,passo,prox,vel];monta(o,o.destination);tocando=n;passo=128;prox=.05;vel=1;agenda(seg);const r=(await o.startRendering()).getChannelData(0);[C,bus,musG,rev,out,nz,tocando,passo,prox,vel]=s;return r}};
 };

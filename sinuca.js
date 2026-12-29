@@ -51,7 +51,7 @@ GAMES.sinuca=U=>{
   function bot(){const b=melhor();if(!b)return;ang=b.a+rand(-1,1)*[.06,.03,.011][U.level];shoot(clamp(b.d/190,.22,.75))}
   function phys(dt){
     for(const b of balls){if(b.out)continue;b.x+=b.vx*dt;b.z+=b.vz*dt;const v=Math.hypot(b.vx,b.vz);if(v){const f=Math.max(0,v-(8+v*.5)*dt)/v;b.vx*=f;b.vz*=f}
-      if(PK.some(([x,z],i)=>Math.hypot(x-b.x,z-b.z)<(i%3===1?3.4:3.9))){b.out=true;b.fall=.6;hiss(.25,.45,500);sfx(260,70,.25,'sine',.35);if(b===balls[0]){foul=true;U.ohh(.7)}else{pot++;feliz=1.6;U.torcida(.5,1.6);ult=b}continue}
+      if(PK.some(([x,z],i)=>Math.hypot(x-b.x,z-b.z)<(i%3===1?3.4:3.9))){b.out=true;b.fall=.6;hiss(.25,.45,500);sfx(260,70,.25,'sine',.35);if(b===balls[0]){foul=true;U.narra('festa.branca');U.ohh(.7)}else{pot++;U.narra('festa.bola',me());feliz=1.6;U.torcida(.5,1.6);ult=b}continue}
       for(const[k,l,v2]of[['x',W/2-r,'vx'],['z',H/2-r,'vz']])if(Math.abs(b[k])>l){if(Math.abs(b[v2])>12)hiss(.06,Math.min(.3,Math.abs(b[v2])/250),700);b[k]=Math.sign(b[k])*l;b[v2]*=-.8}}
     for(let i=0;i<balls.length;i++)for(let j=i+1;j<balls.length;j++){const a=balls[i],b=balls[j];if(a.out||b.out)continue;let dx=b.x-a.x,dz=b.z-a.z;const d=Math.hypot(dx,dz);if(d>=2*r||!d)continue;dx/=d;dz/=d;const o=(2*r-d)/2;a.x-=dx*o;a.z-=dz*o;b.x+=dx*o;b.z+=dz*o;const p=(a.vx-b.vx)*dx+(a.vz-b.vz)*dz;if(p>0){const q=p*.97;a.vx-=q*dx;a.vz-=q*dz;b.vx+=q*dx;b.vz+=q*dz;if(p>5){sfx(2300,1500,.03,'triangle',Math.min(.35,p/220));hiss(.02,Math.min(.4,p/220),6000)}}}
   }

@@ -106,7 +106,7 @@ GAMES.cozinha=U=>{
     if(it.t!=='prato'||it.sujo||!it.i.length){if(k.p)msg(k,'Só dá para entregar no prato');return}
     const i=ped.findIndex(p=>p.r.i.length===it.i.length&&p.r.i.every(x=>it.i.includes(x)));some(it);k.it=null;volta.push(5);const X=k.x+Math.sin(k.ry)*2;
     if(i<0){combo=0;din=Math.max(0,din-5);msg(k,'Ninguém pediu isso!');sfx(300,110,.4,'sawtooth',.14);U.ohh(.5);return}
-    const p=ped[i],g=Math.round(p.t/p.r.t*8);combo=i===0?Math.min(4,combo+1):Math.max(1,combo);const v=p.r.v+g*Math.max(1,combo);din+=v;feitos++;pts(k,8);ped.splice(i,1);k.fala='+'+v;msg(k,p.r.n+' entregue! +$'+v+(combo>1?' (combo x'+combo+')':''),2);sfx(700,1400,.3,'triangle',.2);U.torcida(.35,1.1);FX.emit(X,3,k.z+1.4,{n:18,cor:0xffd23a,esp:7,vida:.7,tam:.5,grav:12});if(npT>3)npT=3}
+    const p=ped[i],g=Math.round(p.t/p.r.t*8);combo=i===0?Math.min(4,combo+1):Math.max(1,combo);const v=p.r.v+g*Math.max(1,combo);din+=v;feitos++;pts(k,8);ped.splice(i,1);k.fala='+'+v;U.narra('festa.entrega');msg(k,p.r.n+' entregue! +$'+v+(combo>1?' (combo x'+combo+')':''),2);sfx(700,1400,.3,'triangle',.2);U.torcida(.35,1.1);FX.emit(X,3,k.z+1.4,{n:18,cor:0xffd23a,esp:7,vida:.7,tam:.5,grav:12});if(npT>3)npT=3}
   // cortar, lavar e apagar: segurar o botão ou sacudir o celular
   function fazer(k,dt,f){
     const e=frente(k);k.faz=0;if(!f||k.cai>0||!e)return;
